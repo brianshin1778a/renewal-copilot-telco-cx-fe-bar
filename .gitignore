@@ -221,3 +221,23 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Renewal Copilot additions ---
+# Secrets and local config
+*.env
+.databrickscfg
+**/secrets*
+*.pem
+.DS_Store
+
+# Databricks Git folder metadata: ignore everything except the output-commit config
+.databricks/*
+!.databricks/commit_outputs
+
+# Never commit generated data files
+*.parquet
+*.delta
+/data/
+
+# Run proof must always be committed (overrides the template's *.log rule)
+!evidence/**
