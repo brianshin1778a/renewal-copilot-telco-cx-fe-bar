@@ -1,0 +1,118 @@
+run started: 2026-12-29T00:48:39Z
+catalog: serverless_stable_vlngbx_catalog | pipeline_id: 7e8a9e0a-1efa-4d37-a6c9-d97659f22b37 | as_of_date: 2027-01-05
+repo root resolved: True | evidence dir: evidence/
+seller resolved: True | seller_hash: ecbdfd76
+
+== Row counts ==
+bronze.accounts                         12
+bronze.sellers                          10
+bronze.renewals                         13
+bronze.complaints                     2511
+bronze.usage_history                  1070
+bronze.plays                             5
+bronze.invites                          40
+bronze.transcripts                      60
+silver.accounts                         12
+silver.sellers                          10
+silver.renewals                         12
+silver.complaints                     2508
+silver.usage_history                  1070
+silver.plays                             5
+silver.invites                          39
+silver.transcripts                      60
+silver.quarantine_accounts               0
+silver.quarantine_sellers                0
+silver.quarantine_renewals               1
+silver.quarantine_complaints             3
+silver.quarantine_usage_history          0
+silver.quarantine_plays                  0
+silver.quarantine_invites                1
+silver.quarantine_transcripts            0
+gold.account_360                        12
+gold.upcoming_meetings                  37
+
+== Quarantined rows ==
+renewals    ACC-999  invalid or unknown account_id; renewal_end_date is null
+invites     ACC-404  invalid or unknown account_id
+complaints  <blank>  invalid or unknown account_id
+complaints  <blank>  invalid or unknown account_id
+complaints  <blank>  invalid or unknown account_id
+
+== Hero account (ACC-001) ==
+account_name                   Telco Norte MX
+seats                          120
+arr_usd                        215000.00
+renewal_end_date               2027-03-31
+days_to_renewal                85
+proposed_uplift_pct            5.00
+proposed_renewal_arr_usd       225750.00
+competitor_name                Nimbus Contact
+competitor_price_delta_pct     -18.00
+competitor_quote_arr_usd       176300.00
+repeat_rate_billing_dispute    0.3333
+transferred_rate               0.405
+transfer_loop_rate             0.13
+complaints_total               400
+complaints_6m_peak_month       2026-09-01
+complaints_6m_peak_count       99
+complaint_trend_6m_pct_change  -4.2
+as_of_date                     2027-01-05
+data_sufficiency               sufficient
+6m trend: 2026-07:24, 2026-08:30, 2026-09:99, 2026-10:27, 2026-11:40, 2026-12:23
+
+== upcoming_meetings: n=37, first=2027-01-06, last=2027-08-13, excluded=['INV-0008', 'INV-0010'] ==
+data_sufficiency: {'sufficient': 11, 'insufficient': 1}
+
+== Acceptance checks ==
+[PASS] bronze rows = landing rows (12/10/13/2511/1070/5/40/60)
+[PASS] quarantine_renewals = 1 (ACC-999)
+[PASS] quarantine_invites = 1 (ACC-404)
+[PASS] quarantine_complaints = 3 (blank account_id)
+[PASS] silver + quarantine = bronze for every source
+[PASS] gold.account_360 = 12 rows
+[PASS] total valid ARR = 24,915,000
+[PASS] hero Telco Norte MX: 120 seats, $215K ARR, end 2027-03-31
+[PASS] hero +5% uplift -> 225,750
+[PASS] hero competitor Nimbus Contact -18% -> 176,300
+[PASS] hero billing_dispute repeat rate = 33.3%
+[PASS] hero Sep-2026 complaint spike = 99 (6m peak)
+[PASS] hero first meeting INV-0001 on 2027-01-12
+[PASS] as_of_date = 2027-01-05 in account_360 and upcoming_meetings
+[PASS] hero days_to_renewal = 85, INV-0001 days_to_meeting = 7
+[PASS] upcoming_meetings = 37 (39 valid minus 2 before as_of_date)
+[PASS] excluded invites = INV-0008, INV-0010
+[PASS] no email addresses in gold tables
+[PASS] abstain case: exactly 1 account data_sufficiency = insufficient (ACC-012)
+
+== Pipeline updates ==
+None  2026-12-29 00:32:54.863000  state=None  dry_run=None
+bc89d8f0-ab6d-48b5-a8bc-50f012362f46  2026-12-29 00:37:07.071000  state=COMPLETED  dry_run=True
+8e7b9b99-1038-4d48-b91f-8ddfb6524949  2026-12-29 00:42:49.862000  state=COMPLETED  dry_run=True
+79e704ef-634d-4061-bf5a-e2527b7e0e55  2026-12-29 00:43:19.182000  state=COMPLETED  dry_run=False
+aa7ec9d4-652d-48e5-aab3-578f5d14c945  2026-12-29 00:45:45.813000  state=COMPLETED  dry_run=False
+
+== Expectations (latest update aa7ec9d4-652d-48e5-aab3-578f5d14c945) ==
+silver.accounts                valid_account_id             passed=   12 failed=  0
+silver.accounts                valid_owner_seller_id        passed=   12 failed=  0
+silver.complaints              valid_account_id             passed= 2508 failed=  3
+silver.complaints              valid_category               passed= 2511 failed=  0
+silver.complaints              created_at_not_null          passed= 2511 failed=  0
+silver.invites                 valid_account_id             passed=   39 failed=  1
+silver.invites                 meeting_start_not_null       passed=   40 failed=  0
+silver.invites                 invite_id_not_null           passed=   40 failed=  0
+silver.plays                   play_id_not_null             passed=    5 failed=  0
+silver.plays                   has_trigger_signals          passed=    5 failed=  0
+silver.renewals                valid_account_id             passed=   12 failed=  1
+silver.renewals                arr_usd_positive             passed=   13 failed=  0
+silver.renewals                renewal_end_date_not_null    passed=   12 failed=  1
+silver.sellers                 valid_seller_id              passed=   10 failed=  0
+silver.sellers                 valid_email                  passed=   10 failed=  0
+silver.transcripts             valid_account_id             passed=   60 failed=  0
+silver.transcripts             call_date_not_null           passed=   60 failed=  0
+silver.transcripts             non_empty_body               passed=   60 failed=  0
+silver.transcripts             transcript_id_not_null       passed=   60 failed=  0
+silver.usage_history           valid_event_type             passed= 1070 failed=  0
+silver.usage_history           valid_account_id             passed= 1070 failed=  0
+silver.usage_history           event_ts_not_null            passed= 1070 failed=  0
+silver.usage_history           valid_seller_id              passed= 1070 failed=  0
+run finished: 2026-12-29T00:49:04Z

@@ -1,0 +1,917 @@
+{
+  "phase": "02_pipeline",
+  "pipeline": {
+    "name": "renewal_copilot_pipeline",
+    "pipeline_id": "7e8a9e0a-1efa-4d37-a6c9-d97659f22b37",
+    "type": "SQL, serverless, triggered",
+    "parameters": {
+      "as_of_date": "2027-01-05",
+      "landing_path": "/Volumes/serverless_stable_vlngbx_catalog/raw/landing"
+    }
+  },
+  "generated_at_utc": "2026-12-29T00:49:01Z",
+  "source": "event_log('7e8a9e0a-1efa-4d37-a6c9-d97659f22b37') + table counts",
+  "updates": [
+    {
+      "update_id": null,
+      "first_event": "2026-12-29 00:32:54.863000",
+      "last_event": "2026-12-29 00:37:01.175000",
+      "final_state": null,
+      "dry_run": null
+    },
+    {
+      "update_id": "bc89d8f0-ab6d-48b5-a8bc-50f012362f46",
+      "first_event": "2026-12-29 00:37:07.071000",
+      "last_event": "2026-12-29 00:37:30.856000",
+      "final_state": "COMPLETED",
+      "dry_run": true
+    },
+    {
+      "update_id": "8e7b9b99-1038-4d48-b91f-8ddfb6524949",
+      "first_event": "2026-12-29 00:42:49.862000",
+      "last_event": "2026-12-29 00:42:59.131000",
+      "final_state": "COMPLETED",
+      "dry_run": true
+    },
+    {
+      "update_id": "79e704ef-634d-4061-bf5a-e2527b7e0e55",
+      "first_event": "2026-12-29 00:43:19.182000",
+      "last_event": "2026-12-29 00:44:14.157000",
+      "final_state": "COMPLETED",
+      "dry_run": false
+    },
+    {
+      "update_id": "aa7ec9d4-652d-48e5-aab3-578f5d14c945",
+      "first_event": "2026-12-29 00:45:45.813000",
+      "last_event": "2026-12-29 00:46:19.831000",
+      "final_state": "COMPLETED",
+      "dry_run": false
+    }
+  ],
+  "latest_completed_update_id": "aa7ec9d4-652d-48e5-aab3-578f5d14c945",
+  "table_row_counts": {
+    "bronze.accounts": 12,
+    "bronze.sellers": 10,
+    "bronze.renewals": 13,
+    "bronze.complaints": 2511,
+    "bronze.usage_history": 1070,
+    "bronze.plays": 5,
+    "bronze.invites": 40,
+    "bronze.transcripts": 60,
+    "silver.accounts": 12,
+    "silver.sellers": 10,
+    "silver.renewals": 12,
+    "silver.complaints": 2508,
+    "silver.usage_history": 1070,
+    "silver.plays": 5,
+    "silver.invites": 39,
+    "silver.transcripts": 60,
+    "silver.quarantine_accounts": 0,
+    "silver.quarantine_sellers": 0,
+    "silver.quarantine_renewals": 1,
+    "silver.quarantine_complaints": 3,
+    "silver.quarantine_usage_history": 0,
+    "silver.quarantine_plays": 0,
+    "silver.quarantine_invites": 1,
+    "silver.quarantine_transcripts": 0,
+    "gold.account_360": 12,
+    "gold.upcoming_meetings": 37
+  },
+  "expectations_latest_update": [
+    {
+      "dataset": "silver.accounts",
+      "name": "valid_account_id",
+      "passed_records": 12,
+      "failed_records": 0
+    },
+    {
+      "dataset": "silver.accounts",
+      "name": "valid_owner_seller_id",
+      "passed_records": 12,
+      "failed_records": 0
+    },
+    {
+      "dataset": "silver.complaints",
+      "name": "valid_account_id",
+      "passed_records": 2508,
+      "failed_records": 3
+    },
+    {
+      "dataset": "silver.complaints",
+      "name": "valid_category",
+      "passed_records": 2511,
+      "failed_records": 0
+    },
+    {
+      "dataset": "silver.complaints",
+      "name": "created_at_not_null",
+      "passed_records": 2511,
+      "failed_records": 0
+    },
+    {
+      "dataset": "silver.invites",
+      "name": "valid_account_id",
+      "passed_records": 39,
+      "failed_records": 1
+    },
+    {
+      "dataset": "silver.invites",
+      "name": "meeting_start_not_null",
+      "passed_records": 40,
+      "failed_records": 0
+    },
+    {
+      "dataset": "silver.invites",
+      "name": "invite_id_not_null",
+      "passed_records": 40,
+      "failed_records": 0
+    },
+    {
+      "dataset": "silver.plays",
+      "name": "play_id_not_null",
+      "passed_records": 5,
+      "failed_records": 0
+    },
+    {
+      "dataset": "silver.plays",
+      "name": "has_trigger_signals",
+      "passed_records": 5,
+      "failed_records": 0
+    },
+    {
+      "dataset": "silver.renewals",
+      "name": "valid_account_id",
+      "passed_records": 12,
+      "failed_records": 1
+    },
+    {
+      "dataset": "silver.renewals",
+      "name": "arr_usd_positive",
+      "passed_records": 13,
+      "failed_records": 0
+    },
+    {
+      "dataset": "silver.renewals",
+      "name": "renewal_end_date_not_null",
+      "passed_records": 12,
+      "failed_records": 1
+    },
+    {
+      "dataset": "silver.sellers",
+      "name": "valid_seller_id",
+      "passed_records": 10,
+      "failed_records": 0
+    },
+    {
+      "dataset": "silver.sellers",
+      "name": "valid_email",
+      "passed_records": 10,
+      "failed_records": 0
+    },
+    {
+      "dataset": "silver.transcripts",
+      "name": "valid_account_id",
+      "passed_records": 60,
+      "failed_records": 0
+    },
+    {
+      "dataset": "silver.transcripts",
+      "name": "call_date_not_null",
+      "passed_records": 60,
+      "failed_records": 0
+    },
+    {
+      "dataset": "silver.transcripts",
+      "name": "non_empty_body",
+      "passed_records": 60,
+      "failed_records": 0
+    },
+    {
+      "dataset": "silver.transcripts",
+      "name": "transcript_id_not_null",
+      "passed_records": 60,
+      "failed_records": 0
+    },
+    {
+      "dataset": "silver.usage_history",
+      "name": "valid_event_type",
+      "passed_records": 1070,
+      "failed_records": 0
+    },
+    {
+      "dataset": "silver.usage_history",
+      "name": "valid_account_id",
+      "passed_records": 1070,
+      "failed_records": 0
+    },
+    {
+      "dataset": "silver.usage_history",
+      "name": "event_ts_not_null",
+      "passed_records": 1070,
+      "failed_records": 0
+    },
+    {
+      "dataset": "silver.usage_history",
+      "name": "valid_seller_id",
+      "passed_records": 1070,
+      "failed_records": 0
+    }
+  ],
+  "flow_progress_by_update": {
+    "79e704ef-634d-4061-bf5a-e2527b7e0e55": [
+      {
+        "flow": "bronze.accounts",
+        "num_output_rows": null,
+        "dropped_records": null,
+        "expectations": []
+      },
+      {
+        "flow": "bronze.complaints",
+        "num_output_rows": null,
+        "dropped_records": null,
+        "expectations": []
+      },
+      {
+        "flow": "bronze.invites",
+        "num_output_rows": null,
+        "dropped_records": null,
+        "expectations": []
+      },
+      {
+        "flow": "bronze.plays",
+        "num_output_rows": null,
+        "dropped_records": null,
+        "expectations": []
+      },
+      {
+        "flow": "bronze.renewals",
+        "num_output_rows": null,
+        "dropped_records": null,
+        "expectations": []
+      },
+      {
+        "flow": "bronze.sellers",
+        "num_output_rows": null,
+        "dropped_records": null,
+        "expectations": []
+      },
+      {
+        "flow": "bronze.transcripts",
+        "num_output_rows": null,
+        "dropped_records": null,
+        "expectations": []
+      },
+      {
+        "flow": "bronze.usage_history",
+        "num_output_rows": null,
+        "dropped_records": null,
+        "expectations": []
+      },
+      {
+        "flow": "gold.account_360",
+        "num_output_rows": 12,
+        "dropped_records": 0,
+        "expectations": []
+      },
+      {
+        "flow": "gold.upcoming_meetings",
+        "num_output_rows": 37,
+        "dropped_records": 0,
+        "expectations": []
+      },
+      {
+        "flow": "silver.accounts",
+        "num_output_rows": 12,
+        "dropped_records": 0,
+        "expectations": [
+          {
+            "name": "valid_account_id",
+            "passed_records": 12,
+            "failed_records": 0
+          },
+          {
+            "name": "valid_owner_seller_id",
+            "passed_records": 12,
+            "failed_records": 0
+          }
+        ]
+      },
+      {
+        "flow": "silver.complaints",
+        "num_output_rows": 2508,
+        "dropped_records": 3,
+        "expectations": [
+          {
+            "name": "valid_account_id",
+            "passed_records": 2508,
+            "failed_records": 3
+          },
+          {
+            "name": "valid_category",
+            "passed_records": 2511,
+            "failed_records": 0
+          },
+          {
+            "name": "created_at_not_null",
+            "passed_records": 2511,
+            "failed_records": 0
+          }
+        ]
+      },
+      {
+        "flow": "silver.invites",
+        "num_output_rows": 39,
+        "dropped_records": 1,
+        "expectations": [
+          {
+            "name": "valid_account_id",
+            "passed_records": 39,
+            "failed_records": 1
+          },
+          {
+            "name": "meeting_start_not_null",
+            "passed_records": 40,
+            "failed_records": 0
+          },
+          {
+            "name": "invite_id_not_null",
+            "passed_records": 40,
+            "failed_records": 0
+          }
+        ]
+      },
+      {
+        "flow": "silver.plays",
+        "num_output_rows": 5,
+        "dropped_records": 0,
+        "expectations": [
+          {
+            "name": "play_id_not_null",
+            "passed_records": 5,
+            "failed_records": 0
+          },
+          {
+            "name": "has_trigger_signals",
+            "passed_records": 5,
+            "failed_records": 0
+          }
+        ]
+      },
+      {
+        "flow": "silver.quarantine_accounts",
+        "num_output_rows": 0,
+        "dropped_records": 0,
+        "expectations": []
+      },
+      {
+        "flow": "silver.quarantine_complaints",
+        "num_output_rows": 3,
+        "dropped_records": 0,
+        "expectations": []
+      },
+      {
+        "flow": "silver.quarantine_invites",
+        "num_output_rows": 1,
+        "dropped_records": 0,
+        "expectations": []
+      },
+      {
+        "flow": "silver.quarantine_plays",
+        "num_output_rows": 0,
+        "dropped_records": 0,
+        "expectations": []
+      },
+      {
+        "flow": "silver.quarantine_renewals",
+        "num_output_rows": 1,
+        "dropped_records": 0,
+        "expectations": []
+      },
+      {
+        "flow": "silver.quarantine_sellers",
+        "num_output_rows": 0,
+        "dropped_records": 0,
+        "expectations": []
+      },
+      {
+        "flow": "silver.quarantine_transcripts",
+        "num_output_rows": 0,
+        "dropped_records": 0,
+        "expectations": []
+      },
+      {
+        "flow": "silver.quarantine_usage_history",
+        "num_output_rows": 123,
+        "dropped_records": 0,
+        "expectations": []
+      },
+      {
+        "flow": "silver.renewals",
+        "num_output_rows": 12,
+        "dropped_records": 1,
+        "expectations": [
+          {
+            "name": "valid_account_id",
+            "passed_records": 12,
+            "failed_records": 1
+          },
+          {
+            "name": "arr_usd_positive",
+            "passed_records": 13,
+            "failed_records": 0
+          },
+          {
+            "name": "renewal_end_date_not_null",
+            "passed_records": 12,
+            "failed_records": 1
+          }
+        ]
+      },
+      {
+        "flow": "silver.sellers",
+        "num_output_rows": 10,
+        "dropped_records": 0,
+        "expectations": [
+          {
+            "name": "valid_seller_id",
+            "passed_records": 10,
+            "failed_records": 0
+          },
+          {
+            "name": "valid_email",
+            "passed_records": 10,
+            "failed_records": 0
+          }
+        ]
+      },
+      {
+        "flow": "silver.transcripts",
+        "num_output_rows": 60,
+        "dropped_records": 0,
+        "expectations": [
+          {
+            "name": "valid_account_id",
+            "passed_records": 60,
+            "failed_records": 0
+          },
+          {
+            "name": "call_date_not_null",
+            "passed_records": 60,
+            "failed_records": 0
+          },
+          {
+            "name": "non_empty_body",
+            "passed_records": 60,
+            "failed_records": 0
+          },
+          {
+            "name": "transcript_id_not_null",
+            "passed_records": 60,
+            "failed_records": 0
+          }
+        ]
+      },
+      {
+        "flow": "silver.usage_history",
+        "num_output_rows": 947,
+        "dropped_records": 123,
+        "expectations": [
+          {
+            "name": "valid_event_type",
+            "passed_records": 1070,
+            "failed_records": 0
+          },
+          {
+            "name": "valid_account_id",
+            "passed_records": 1070,
+            "failed_records": 0
+          },
+          {
+            "name": "event_ts_not_null",
+            "passed_records": 1070,
+            "failed_records": 0
+          },
+          {
+            "name": "valid_seller_id",
+            "passed_records": 947,
+            "failed_records": 123
+          }
+        ]
+      }
+    ],
+    "aa7ec9d4-652d-48e5-aab3-578f5d14c945": [
+      {
+        "flow": "bronze.accounts",
+        "num_output_rows": null,
+        "dropped_records": null,
+        "expectations": []
+      },
+      {
+        "flow": "bronze.complaints",
+        "num_output_rows": null,
+        "dropped_records": null,
+        "expectations": []
+      },
+      {
+        "flow": "bronze.invites",
+        "num_output_rows": null,
+        "dropped_records": null,
+        "expectations": []
+      },
+      {
+        "flow": "bronze.plays",
+        "num_output_rows": null,
+        "dropped_records": null,
+        "expectations": []
+      },
+      {
+        "flow": "bronze.renewals",
+        "num_output_rows": null,
+        "dropped_records": null,
+        "expectations": []
+      },
+      {
+        "flow": "bronze.sellers",
+        "num_output_rows": null,
+        "dropped_records": null,
+        "expectations": []
+      },
+      {
+        "flow": "bronze.transcripts",
+        "num_output_rows": null,
+        "dropped_records": null,
+        "expectations": []
+      },
+      {
+        "flow": "bronze.usage_history",
+        "num_output_rows": null,
+        "dropped_records": null,
+        "expectations": []
+      },
+      {
+        "flow": "gold.account_360",
+        "num_output_rows": 12,
+        "dropped_records": 0,
+        "expectations": []
+      },
+      {
+        "flow": "gold.upcoming_meetings",
+        "num_output_rows": 37,
+        "dropped_records": 0,
+        "expectations": []
+      },
+      {
+        "flow": "silver.accounts",
+        "num_output_rows": 12,
+        "dropped_records": 0,
+        "expectations": [
+          {
+            "name": "valid_account_id",
+            "passed_records": 12,
+            "failed_records": 0
+          },
+          {
+            "name": "valid_owner_seller_id",
+            "passed_records": 12,
+            "failed_records": 0
+          }
+        ]
+      },
+      {
+        "flow": "silver.complaints",
+        "num_output_rows": 2508,
+        "dropped_records": 3,
+        "expectations": [
+          {
+            "name": "valid_account_id",
+            "passed_records": 2508,
+            "failed_records": 3
+          },
+          {
+            "name": "valid_category",
+            "passed_records": 2511,
+            "failed_records": 0
+          },
+          {
+            "name": "created_at_not_null",
+            "passed_records": 2511,
+            "failed_records": 0
+          }
+        ]
+      },
+      {
+        "flow": "silver.invites",
+        "num_output_rows": 39,
+        "dropped_records": 1,
+        "expectations": [
+          {
+            "name": "valid_account_id",
+            "passed_records": 39,
+            "failed_records": 1
+          },
+          {
+            "name": "meeting_start_not_null",
+            "passed_records": 40,
+            "failed_records": 0
+          },
+          {
+            "name": "invite_id_not_null",
+            "passed_records": 40,
+            "failed_records": 0
+          }
+        ]
+      },
+      {
+        "flow": "silver.plays",
+        "num_output_rows": 5,
+        "dropped_records": 0,
+        "expectations": [
+          {
+            "name": "play_id_not_null",
+            "passed_records": 5,
+            "failed_records": 0
+          },
+          {
+            "name": "has_trigger_signals",
+            "passed_records": 5,
+            "failed_records": 0
+          }
+        ]
+      },
+      {
+        "flow": "silver.quarantine_accounts",
+        "num_output_rows": 0,
+        "dropped_records": 0,
+        "expectations": []
+      },
+      {
+        "flow": "silver.quarantine_complaints",
+        "num_output_rows": 3,
+        "dropped_records": 0,
+        "expectations": []
+      },
+      {
+        "flow": "silver.quarantine_invites",
+        "num_output_rows": 1,
+        "dropped_records": 0,
+        "expectations": []
+      },
+      {
+        "flow": "silver.quarantine_plays",
+        "num_output_rows": 0,
+        "dropped_records": 0,
+        "expectations": []
+      },
+      {
+        "flow": "silver.quarantine_renewals",
+        "num_output_rows": 1,
+        "dropped_records": 0,
+        "expectations": []
+      },
+      {
+        "flow": "silver.quarantine_sellers",
+        "num_output_rows": 0,
+        "dropped_records": 0,
+        "expectations": []
+      },
+      {
+        "flow": "silver.quarantine_transcripts",
+        "num_output_rows": 0,
+        "dropped_records": 0,
+        "expectations": []
+      },
+      {
+        "flow": "silver.quarantine_usage_history",
+        "num_output_rows": 0,
+        "dropped_records": 0,
+        "expectations": []
+      },
+      {
+        "flow": "silver.renewals",
+        "num_output_rows": 12,
+        "dropped_records": 1,
+        "expectations": [
+          {
+            "name": "valid_account_id",
+            "passed_records": 12,
+            "failed_records": 1
+          },
+          {
+            "name": "arr_usd_positive",
+            "passed_records": 13,
+            "failed_records": 0
+          },
+          {
+            "name": "renewal_end_date_not_null",
+            "passed_records": 12,
+            "failed_records": 1
+          }
+        ]
+      },
+      {
+        "flow": "silver.sellers",
+        "num_output_rows": 10,
+        "dropped_records": 0,
+        "expectations": [
+          {
+            "name": "valid_seller_id",
+            "passed_records": 10,
+            "failed_records": 0
+          },
+          {
+            "name": "valid_email",
+            "passed_records": 10,
+            "failed_records": 0
+          }
+        ]
+      },
+      {
+        "flow": "silver.transcripts",
+        "num_output_rows": 60,
+        "dropped_records": 0,
+        "expectations": [
+          {
+            "name": "valid_account_id",
+            "passed_records": 60,
+            "failed_records": 0
+          },
+          {
+            "name": "call_date_not_null",
+            "passed_records": 60,
+            "failed_records": 0
+          },
+          {
+            "name": "non_empty_body",
+            "passed_records": 60,
+            "failed_records": 0
+          },
+          {
+            "name": "transcript_id_not_null",
+            "passed_records": 60,
+            "failed_records": 0
+          }
+        ]
+      },
+      {
+        "flow": "silver.usage_history",
+        "num_output_rows": 1070,
+        "dropped_records": 0,
+        "expectations": [
+          {
+            "name": "valid_event_type",
+            "passed_records": 1070,
+            "failed_records": 0
+          },
+          {
+            "name": "valid_account_id",
+            "passed_records": 1070,
+            "failed_records": 0
+          },
+          {
+            "name": "event_ts_not_null",
+            "passed_records": 1070,
+            "failed_records": 0
+          },
+          {
+            "name": "valid_seller_id",
+            "passed_records": 1070,
+            "failed_records": 0
+          }
+        ]
+      }
+    ]
+  },
+  "hero_account": {
+    "account_id": "ACC-001",
+    "account_name": "Telco Norte MX",
+    "seats": 120,
+    "arr_usd": "215000.00",
+    "renewal_end_date": "2027-03-31",
+    "days_to_renewal": 85,
+    "proposed_uplift_pct": "5.00",
+    "proposed_renewal_arr_usd": "225750.00",
+    "competitor_name": "Nimbus Contact",
+    "competitor_price_delta_pct": "-18.00",
+    "competitor_quote_arr_usd": "176300.00",
+    "repeat_rate_billing_dispute": 0.3333,
+    "transferred_rate": 0.405,
+    "transfer_loop_rate": 0.13,
+    "complaints_6m_peak_month": "2026-09-01",
+    "complaints_6m_peak_count": 99,
+    "as_of_date": "2027-01-05",
+    "data_sufficiency": "sufficient"
+  },
+  "hero_complaint_trend_6m": [
+    {
+      "month": "2026-07",
+      "complaints": 24
+    },
+    {
+      "month": "2026-08",
+      "complaints": 30
+    },
+    {
+      "month": "2026-09",
+      "complaints": 99
+    },
+    {
+      "month": "2026-10",
+      "complaints": 27
+    },
+    {
+      "month": "2026-11",
+      "complaints": 40
+    },
+    {
+      "month": "2026-12",
+      "complaints": 23
+    }
+  ],
+  "upcoming_meetings": {
+    "rows": 37,
+    "first_meeting_date": "2027-01-06",
+    "last_meeting_date": "2027-08-13",
+    "excluded_before_as_of_date": [
+      "INV-0008",
+      "INV-0010"
+    ]
+  },
+  "acceptance_checks": [
+    {
+      "check": "bronze rows = landing rows (12/10/13/2511/1070/5/40/60)",
+      "result": "PASS"
+    },
+    {
+      "check": "quarantine_renewals = 1 (ACC-999)",
+      "result": "PASS"
+    },
+    {
+      "check": "quarantine_invites = 1 (ACC-404)",
+      "result": "PASS"
+    },
+    {
+      "check": "quarantine_complaints = 3 (blank account_id)",
+      "result": "PASS"
+    },
+    {
+      "check": "silver + quarantine = bronze for every source",
+      "result": "PASS"
+    },
+    {
+      "check": "gold.account_360 = 12 rows",
+      "result": "PASS"
+    },
+    {
+      "check": "total valid ARR = 24,915,000",
+      "result": "PASS"
+    },
+    {
+      "check": "hero Telco Norte MX: 120 seats, $215K ARR, end 2027-03-31",
+      "result": "PASS"
+    },
+    {
+      "check": "hero +5% uplift -> 225,750",
+      "result": "PASS"
+    },
+    {
+      "check": "hero competitor Nimbus Contact -18% -> 176,300",
+      "result": "PASS"
+    },
+    {
+      "check": "hero billing_dispute repeat rate = 33.3%",
+      "result": "PASS"
+    },
+    {
+      "check": "hero Sep-2026 complaint spike = 99 (6m peak)",
+      "result": "PASS"
+    },
+    {
+      "check": "hero first meeting INV-0001 on 2027-01-12",
+      "result": "PASS"
+    },
+    {
+      "check": "as_of_date = 2027-01-05 in account_360 and upcoming_meetings",
+      "result": "PASS"
+    },
+    {
+      "check": "hero days_to_renewal = 85, INV-0001 days_to_meeting = 7",
+      "result": "PASS"
+    },
+    {
+      "check": "upcoming_meetings = 37 (39 valid minus 2 before as_of_date)",
+      "result": "PASS"
+    },
+    {
+      "check": "excluded invites = INV-0008, INV-0010",
+      "result": "PASS"
+    },
+    {
+      "check": "no email addresses in gold tables",
+      "result": "PASS"
+    },
+    {
+      "check": "abstain case: exactly 1 account data_sufficiency = insufficient (ACC-012)",
+      "result": "PASS"
+    }
+  ]
+}
