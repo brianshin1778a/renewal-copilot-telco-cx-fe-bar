@@ -1,0 +1,99 @@
+# 01_generate_data run log | exported 2026-12-28T23:26:37 | seller_hash ecbdfd76
+# Notebook outputs are not committable in this workspace; this file holds them as plain text.
+
+===== Cell 2: Setup and Configuration =====
+catalog: serverless_stable_vlngbx_catalog
+repo root resolved: True
+evidence dir: evidence/
+seller resolved: True | seller_hash: ecbdfd76
+
+===== Cell 3: Generate Accounts, Sellers, Renewals and Contact Directory =====
+accounts.csv: 12 rows
+sellers.csv: 10 rows
+renewals.csv: 13 rows (12 valid + 1 quarantine)
+  Total valid ARR: $24,915,000
+Contact directory: 32 contacts across 12 accounts
+
+===== Cell 4: Generate Meeting Invites =====
+invites/*.json: 40 files (39 valid + 1 quarantine)
+  Hero: INV-0001 2027-01-12T10:00:00-06:00 organizer=Director of Customer Retention; optional=['VP Customer Care Operations']
+  Date range: 2027-01-04 → 2027-08-13
+
+===== Cell 5: Generate Discovery Call Transcripts =====
+transcripts/*.txt: 60 files across 11 accounts (ACC-012 has none)
+  Hero TR-0001 (Oct QBR): 1261 words; TR-0002 (Nov call): 1234 words
+  Hero Nimbus mention in TR-0002: True
+  Competitor mentions in other transcripts: 9
+
+===== Cell 6: Generate Complaint History =====
+complaints.csv: 2511 rows (incl. 3 quarantine)
+  Hero rows: 400; billing-dispute repeat rate: 33.3%; transfer rate: 40.5%
+  Hero by month: {'2026-01': 30, '2026-02': 23, '2026-03': 26, '2026-04': 24, '2026-05': 26, '2026-06': 28, '2026-07': 24, '2026-08': 30, '2026-09': 99, '2026-10': 27, '2026-11': 40, '2026-12': 23}
+
+===== Cell 7: Generate Solution Plays and Usage History =====
+plays.json: 5 plays
+usage_history.csv: 1070 rows, 2026-09-29 → 2026-12-25
+  By event_type: {'genie_question': 576, 'brief_generated': 247, 'nba_edited': 76, 'nba_rejected': 57, 'nba_accepted': 114}
+  Sellers with no events in last 14 days: ['SLR-005', 'SLR-009']
+
+===== Cell 8: Verify Landing Files and Write Evidence Manifest =====
+wrote evidence/01_data_manifest_20261228T232017.json
+PASS  accounts_12
+PASS  risk_mix_3h_4m_4l_1nodata
+PASS  sellers_6ae_3sc_plus_current_user
+PASS  total_arr_about_25M
+PASS  renewals_2027_q1_to_q3
+PASS  seat_price_120_to_180_per_month
+PASS  hero_renewal_as_spec
+PASS  invites_about_40
+PASS  hero_invite_as_spec
+PASS  transcripts_about_60
+PASS  hero_2_transcripts_with_nimbus
+PASS  complaints_about_2500
+PASS  hero_complaints_about_400
+PASS  hero_billing_repeat_rate_gt_25pct
+PASS  hero_sep_2026_spike
+PASS  plays_5_with_all_fields
+PASS  usage_90_days_all_synthetic
+PASS  low_data_account_has_no_transcripts
+PASS  hero_nov_transcript_has_procurement
+
+All checks passed: True
+{
+ "accounts.csv": {
+  "rows": 12
+ },
+ "sellers.csv": {
+  "rows": 10
+ },
+ "renewals.csv": {
+  "rows": 13,
+  "valid_rows": 12,
+  "intentional_quarantine_rows": 1
+ },
+ "invites/*.json": {
+  "files": 40,
+  "intentional_quarantine_files": 1
+ },
+ "transcripts/*.txt": {
+  "files": 60,
+  "accounts_covered": 11
+ },
+ "complaints.csv": {
+  "rows": 2511,
+  "intentional_quarantine_rows": 3
+ },
+ "plays.json": {
+  "plays": 5
+ },
+ "usage_history.csv": {
+  "rows": 1070,
+  "by_event_type": {
+   "nba_rejected": 57,
+   "genie_question": 576,
+   "nba_edited": 76,
+   "brief_generated": 247,
+   "nba_accepted": 114
+  }
+ }
+}

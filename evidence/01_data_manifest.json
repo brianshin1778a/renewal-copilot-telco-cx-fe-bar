@@ -1,0 +1,83 @@
+{
+  "phase": "01_generate_data",
+  "generated_at": "2026-12-28T22:41:55Z",
+  "seed": 42,
+  "landing_volume": "<catalog>.raw.landing",
+  "all_data_synthetic": true,
+  "files": {
+    "accounts.csv": {
+      "rows": 12
+    },
+    "sellers.csv": {
+      "rows": 10
+    },
+    "renewals.csv": {
+      "rows": 13,
+      "valid_rows": 12,
+      "intentional_quarantine_rows": 1
+    },
+    "invites/*.json": {
+      "files": 40,
+      "intentional_quarantine_files": 1
+    },
+    "transcripts/*.txt": {
+      "files": 60,
+      "accounts_covered": 11
+    },
+    "complaints.csv": {
+      "rows": 2511,
+      "intentional_quarantine_rows": 3
+    },
+    "plays.json": {
+      "plays": 5
+    },
+    "usage_history.csv": {
+      "rows": 1070,
+      "by_event_type": {
+        "nba_rejected": 57,
+        "genie_question": 576,
+        "nba_edited": 76,
+        "brief_generated": 247,
+        "nba_accepted": 114
+      }
+    }
+  },
+  "key_facts": {
+    "total_valid_arr_usd": 24915000,
+    "risk_mix": {
+      "insufficient_data": 1,
+      "high": 3,
+      "low": 4,
+      "medium": 4
+    },
+    "seat_price_usd_per_month_range": [
+      149.3,
+      177.8
+    ],
+    "hero_complaints": 400,
+    "hero_billing_dispute_repeat_rate": 0.333,
+    "hero_sep_2026_complaints": 99,
+    "hero_other_month_avg": 27.4
+  },
+  "checks": {
+    "accounts_12": true,
+    "risk_mix_3h_4m_4l_1nodata": true,
+    "sellers_6ae_3sc_plus_current_user": true,
+    "total_arr_about_25M": true,
+    "renewals_2027_q1_to_q3": true,
+    "seat_price_120_to_180_per_month": true,
+    "hero_renewal_as_spec": true,
+    "invites_about_40": true,
+    "hero_invite_as_spec": true,
+    "transcripts_about_60": true,
+    "hero_2_transcripts_with_nimbus": true,
+    "complaints_about_2500": true,
+    "hero_complaints_about_400": true,
+    "hero_billing_repeat_rate_gt_25pct": true,
+    "hero_sep_2026_spike": true,
+    "plays_5_with_all_fields": true,
+    "usage_90_days_all_synthetic": true,
+    "low_data_account_has_no_transcripts": true
+  },
+  "all_checks_passed": true
+}
