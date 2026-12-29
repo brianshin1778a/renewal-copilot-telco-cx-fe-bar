@@ -1,0 +1,132 @@
+Renewal Copilot for Telco CX - Phase 3 governance evidence
+generated_at_utc: 2026-12-29T23:55:01+00:00
+catalog: serverless_stable_vlngbx_catalog | pipeline update with row filters: 5f98f023-3bd5-48df-8f18-7da3a360ae4e | with typed gold column comments: 582ea816-a000-49ef-9fb3-9b0128921ec7
+user: seller_hash ecbdfd76 (shown only as hash) | OWNER accounts: ACC-001, ACC-003, ACC-005, ACC-008
+
+== Access model ==
+gold.seller_account_access(user_email, account_id, role): 12 OWNER rows (one per account).
+ENABLEMENT_LEADER rows use account_id = '*' (or NULL) and see all accounts.
+gold.fn_account_row_filter(account_id) =
+  is_account_group_member('enablement_leaders')
+  OR EXISTS (row in seller_account_access with user_email = current_user()
+             AND (role = 'ENABLEMENT_LEADER' OR account_id = <row account_id>))
+No group was created; the group branch is for production use.
+Body:          is_account_group_member('enablement_leaders')
+    OR EXISTS (
+         SELECT 1 FROM serverless_stable_vlngbx_catalog.gold.seller_account_access s
+         WHERE lower(s.user_email) = lower(current_user())
+           AND (s.role = 'ENABLEMENT_LEADER' OR s.account_id = p_account_id)
+       )
+SQL Path:      system.builtin, system.ai, serverless_stable_vlngbx_catalog.default
+
+== Row filters attached (information_schema.row_filters) ==
+gold.account_360         {'function': 'gold.fn_account_row_filter', 'on': 'account_id'}
+gold.upcoming_meetings   {'function': 'gold.fn_account_row_filter', 'on': 'account_id'}
+silver.transcripts       {'function': 'gold.fn_account_row_filter', 'on': 'account_id'}
+silver.complaints        {'function': 'gold.fn_account_row_filter', 'on': 'account_id'}
+
+== Live proof: rows / distinct accounts visible to seller_hash ecbdfd76 ==
+table                            (1) me    (2) +leader    (3) removed   all accounts (baseline)
+gold.account_360             4 /  4        12 / 12         4 /  4      12 / 12
+gold.upcoming_meetings      13 /  4        37 / 12        13 /  4      37 / 12
+silver.transcripts          20 /  4        60 / 11        20 /  4      60 / 11
+silver.complaints         1090 /  4      2508 / 12      1090 /  4      2508 / 12
+step1 account ids: ACC-001, ACC-003, ACC-005, ACC-008
+step2 account ids: ACC-001, ACC-002, ACC-003, ACC-004, ACC-005, ACC-006, ACC-007, ACC-008, ACC-009, ACC-010, ACC-011, ACC-012
+step3 account ids: ACC-001, ACC-003, ACC-005, ACC-008
+ENABLEMENT_LEADER rows for me: step1 0 | step2 1 | step3 0
+note: silver.transcripts totals 11 accounts because ACC-012 has no transcripts (abstain case).
+
+== KPI match vs Phase 2 baseline (evidence/03_kpi_baseline_phase2.json, full-row equality) ==
+step1 account_360 {'visible': 4, 'matched': 4, 'mismatched': []} | upcoming_meetings {'visible': 13, 'matched': 13, 'mismatched': []}
+step2 account_360 {'visible': 12, 'matched': 12, 'mismatched': []} | upcoming_meetings {'visible': 37, 'matched': 37, 'mismatched': []}
+account_id     account_name  seats    arr_usd renewal_end_date proposed_renewal_arr_usd competitor_name competitor_quote_arr_usd  complaints_total complaints_6m_peak_month  complaints_6m_peak_count  repeat_rate_billing_dispute  transferred_rate  transfer_loop_rate  transcript_count data_sufficiency
+   ACC-001   Telco Norte MX    120  215000.00       2027-03-31                225750.00  Nimbus Contact                176300.00               400               2026-09-01                        99                       0.3333            0.4050              0.1300                 2       sufficient
+   ACC-003 Fibra Austral CL    800 1500000.00       2027-04-30               1560000.00        Helio CX               1275000.00               310               2026-07-01                        55                       0.4059            0.4226              0.1613                 7       sufficient
+   ACC-005  Onda Telecom BR   1500 2800000.00       2027-07-31               2870000.00            None                     None               230               2026-09-01                        23                       0.2917            0.2913              0.1087                 6       sufficient
+   ACC-008   Costa Datos CR   1800 3500000.00       2027-09-30               3570000.00            None                     None               150               2026-10-01                        15                       0.1064            0.1933              0.1000                 5       sufficient
+hero 6m trend: 2026-07:24, 2026-08:30, 2026-09:99, 2026-10:27, 2026-11:40, 2026-12:23
+
+== Governed tags ==
+class.email_address (system-governed PII classification tag, key only, no value):
+  gold.seller_account_access.user_email: class.email_address (read back from information_schema.column_tags)
+  silver.sellers.email: class.email_address (read back from information_schema.column_tags)
+  silver.usage_history.user_email: class.email_address (read back from information_schema.column_tags)
+Earlier attempt rejected by account-level allowed-value tag policies (not retried):
+  project=renewal_copilot on the 5 tables: UC_TAG_POLICY_VALUE_NOT_ALLOWED (allowed: pe-intel, actuarial-workshop, fauxllea, sas-migration)
+  pii=email on the 3 email columns: UC_TAG_POLICY_VALUE_NOT_ALLOWED (allowed: ssn, address)
+rc_ tags (rc_project, rc_layer, rc_governance) are ordinary labels only, NOT governed:
+  no account-level tag policy exists for these keys (checked: tag-policies lookup returned NOT_FOUND).
+
+== Tag statements (one per tag) ==
+column gold.seller_account_access.user_email  class.email_address            applied
+column silver.sellers.email                   class.email_address            applied
+column silver.usage_history.user_email        class.email_address            applied
+table  gold.seller_account_access             rc_project=renewal_copilot     applied
+table  gold.seller_account_access             rc_layer=gold                  applied
+table  gold.seller_account_access             rc_governance=access_mapping   applied
+table  gold.account_360                       rc_project=renewal_copilot     applied
+table  gold.account_360                       rc_layer=gold                  applied
+table  gold.account_360                       rc_governance=row_filtered     applied
+table  gold.upcoming_meetings                 rc_project=renewal_copilot     applied
+table  gold.upcoming_meetings                 rc_layer=gold                  applied
+table  gold.upcoming_meetings                 rc_governance=row_filtered     applied
+table  silver.transcripts                     rc_project=renewal_copilot     applied
+table  silver.transcripts                     rc_layer=silver                applied
+table  silver.transcripts                     rc_governance=row_filtered     applied
+table  silver.complaints                      rc_project=renewal_copilot     applied
+table  silver.complaints                      rc_layer=silver                applied
+table  silver.complaints                      rc_governance=row_filtered     applied
+rc_ table tags read back: 15
+  gold.account_360: rc_governance=row_filtered
+  gold.account_360: rc_layer=gold
+  gold.account_360: rc_project=renewal_copilot
+  gold.seller_account_access: rc_governance=access_mapping
+  gold.seller_account_access: rc_layer=gold
+  gold.seller_account_access: rc_project=renewal_copilot
+  gold.upcoming_meetings: rc_governance=row_filtered
+  gold.upcoming_meetings: rc_layer=gold
+  gold.upcoming_meetings: rc_project=renewal_copilot
+  silver.complaints: rc_governance=row_filtered
+  silver.complaints: rc_layer=silver
+  silver.complaints: rc_project=renewal_copilot
+  silver.transcripts: rc_governance=row_filtered
+  silver.transcripts: rc_layer=silver
+  silver.transcripts: rc_project=renewal_copilot
+
+== Column-comment coverage (published tables) ==
+fix: gold column lists now declare type + COMMENT; comments in untyped column lists were not persisted.
+  gold    77/77 = 100.0%
+  silver  38/150 = 25.3%
+  bronze  91/91 = 100.0%
+  gold tables below 100%: none
+  silver.complaints (row-filtered): 2/12
+  silver.transcripts (row-filtered): 2/11
+  tables without a table comment: none
+
+== Acceptance checks ==
+[PASS] gold.account_360: step1 = my 4 accounts (4 rows), only my account ids
+[PASS] gold.account_360: step2 = all 12 accounts (12 rows)
+[PASS] gold.account_360: step3 = step1 again
+[PASS] gold.upcoming_meetings: step1 = my 4 accounts (13 rows), only my account ids
+[PASS] gold.upcoming_meetings: step2 = all 12 accounts (37 rows)
+[PASS] gold.upcoming_meetings: step3 = step1 again
+[PASS] silver.transcripts: step1 = my 4 accounts (20 rows), only my account ids
+[PASS] silver.transcripts: step2 = all 11 accounts (60 rows)
+[PASS] silver.transcripts: step3 = step1 again
+[PASS] silver.complaints: step1 = my 4 accounts (1090 rows), only my account ids
+[PASS] silver.complaints: step2 = all 12 accounts (2508 rows)
+[PASS] silver.complaints: step3 = step1 again
+[PASS] my 4 accounts: account_360 rows identical to Phase 2
+[PASS] my accounts: upcoming_meetings rows identical to Phase 2
+[PASS] leader view: all 12 account_360 rows identical to Phase 2
+[PASS] leader view: all 37 upcoming_meetings rows identical to Phase 2
+[PASS] hero ACC-001: 400 complaints, peak 2026-09 = 99
+[PASS] hero ACC-001: Telco Norte MX, 120 seats, 215000 ARR, end 2027-03-31, Nimbus Contact
+[PASS] ACC-012 is the only insufficient account (baseline)
+[PASS] row filters attached to all 4 tables
+[PASS] class.email_address applied to all 3 email columns (read back)
+[PASS] rc_ label tags applied to the 5 tables (15 tags, read back)
+[PASS] every gold column has a comment
+[PASS] every bronze/silver/gold table has a table comment
+24/24 PASS

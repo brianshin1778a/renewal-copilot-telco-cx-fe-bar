@@ -1,0 +1,2499 @@
+{
+  "captured_at_utc": "2026-12-29T23:04:20+00:00",
+  "note": "Unfiltered Phase 2 outputs before WITH ROW FILTER was added (pipeline update aa7ec9d4-652d-48e5-aab3-578f5d14c945).",
+  "per_account_counts": {
+    "gold.account_360": {
+      "ACC-001": 1,
+      "ACC-002": 1,
+      "ACC-003": 1,
+      "ACC-004": 1,
+      "ACC-005": 1,
+      "ACC-006": 1,
+      "ACC-007": 1,
+      "ACC-008": 1,
+      "ACC-009": 1,
+      "ACC-010": 1,
+      "ACC-011": 1,
+      "ACC-012": 1
+    },
+    "gold.upcoming_meetings": {
+      "ACC-001": 3,
+      "ACC-002": 4,
+      "ACC-003": 3,
+      "ACC-004": 4,
+      "ACC-005": 4,
+      "ACC-006": 3,
+      "ACC-007": 4,
+      "ACC-008": 3,
+      "ACC-009": 3,
+      "ACC-010": 2,
+      "ACC-011": 3,
+      "ACC-012": 1
+    },
+    "silver.transcripts": {
+      "ACC-004": 6,
+      "ACC-009": 5,
+      "ACC-008": 5,
+      "ACC-011": 5,
+      "ACC-005": 6,
+      "ACC-006": 6,
+      "ACC-003": 7,
+      "ACC-010": 4,
+      "ACC-002": 8,
+      "ACC-007": 6,
+      "ACC-001": 2
+    },
+    "silver.complaints": {
+      "ACC-008": 150,
+      "ACC-002": 330,
+      "ACC-001": 400,
+      "ACC-007": 180,
+      "ACC-006": 240,
+      "ACC-004": 220,
+      "ACC-003": 310,
+      "ACC-009": 150,
+      "ACC-010": 140,
+      "ACC-011": 150,
+      "ACC-005": 230,
+      "ACC-012": 8
+    }
+  },
+  "account_360_rows": {
+    "ACC-001": {
+      "account_id": "ACC-001",
+      "account_name": "Telco Norte MX",
+      "country": "Mexico",
+      "industry_segment": "convergent",
+      "region": "North",
+      "owner_seller_id": "SLR-010",
+      "owner_seller_name": "Rodrigo Lamas",
+      "as_of_date": "2027-01-05",
+      "contract_start_date": "2024-04-01",
+      "renewal_end_date": "2027-03-31",
+      "days_to_renewal": 85,
+      "term_years": 3,
+      "arr_usd": 215000.0,
+      "seats": 120,
+      "arr_per_seat_usd": 1791.67,
+      "proposed_uplift_pct": 5.0,
+      "proposed_renewal_arr_usd": 225750.0,
+      "competitor_in_play": true,
+      "competitor_name": "Nimbus Contact",
+      "competitor_price_delta_pct": -18.0,
+      "competitor_quote_arr_usd": 176300.0,
+      "price_gap_vs_proposed_usd": 49450.0,
+      "agent_assist_adoption_pct": 35.0,
+      "ivr_containment_pct": 72.0,
+      "ivr_containment_trend": "flat",
+      "complaints_total": 400,
+      "complaints_last_90d": 85,
+      "repeat_contact_rate": 0.265,
+      "repeat_rate_billing_dispute": 0.3333,
+      "repeat_rate_port_out_threat": 0.2182,
+      "repeat_rate_outage_callback": 0.1846,
+      "repeat_rate_transfer_loop": 0.4615,
+      "repeat_rate_long_hold": 0.1633,
+      "repeat_contact_rate_by_category": {
+        "billing_dispute": 0.3333,
+        "long_hold": 0.1633,
+        "outage_callback": 0.1846,
+        "transfer_loop": 0.4615,
+        "port_out_threat": 0.2182
+      },
+      "transfer_loop_rate": 0.13,
+      "transferred_rate": 0.405,
+      "resolution_rate": 0.69,
+      "open_or_escalated_count": 124,
+      "avg_handle_time_sec": 836.7,
+      "complaint_trend_6m": [
+        {
+          "month": "2026-07-01",
+          "complaints": 24
+        },
+        {
+          "month": "2026-08-01",
+          "complaints": 30
+        },
+        {
+          "month": "2026-09-01",
+          "complaints": 99
+        },
+        {
+          "month": "2026-10-01",
+          "complaints": 27
+        },
+        {
+          "month": "2026-11-01",
+          "complaints": 40
+        },
+        {
+          "month": "2026-12-01",
+          "complaints": 23
+        }
+      ],
+      "complaints_6m_first_month": 24,
+      "complaints_6m_last_month": 23,
+      "complaint_trend_6m_pct_change": -4.2,
+      "complaints_6m_peak_month": "2026-09-01",
+      "complaints_6m_peak_count": 99,
+      "transcript_count": 2,
+      "last_call_date": "2026-11-18",
+      "has_renewal_record": true,
+      "data_sufficiency": "sufficient"
+    },
+    "ACC-002": {
+      "account_id": "ACC-002",
+      "account_name": "Red Movil Andina",
+      "country": "Colombia",
+      "industry_segment": "mobile",
+      "region": "Andean",
+      "owner_seller_id": "SLR-001",
+      "owner_seller_name": "Carlos Mendoza",
+      "as_of_date": "2027-01-05",
+      "contract_start_date": "2024-07-01",
+      "renewal_end_date": "2027-06-30",
+      "days_to_renewal": 176,
+      "term_years": 3,
+      "arr_usd": 4800000.0,
+      "seats": 2250,
+      "arr_per_seat_usd": 2133.33,
+      "proposed_uplift_pct": 3.0,
+      "proposed_renewal_arr_usd": 4944000.0,
+      "competitor_in_play": true,
+      "competitor_name": "Vertex Voice",
+      "competitor_price_delta_pct": -12.0,
+      "competitor_quote_arr_usd": 4224000.0,
+      "price_gap_vs_proposed_usd": 720000.0,
+      "agent_assist_adoption_pct": 28.0,
+      "ivr_containment_pct": 65.0,
+      "ivr_containment_trend": "declining",
+      "complaints_total": 330,
+      "complaints_last_90d": 71,
+      "repeat_contact_rate": 0.2909,
+      "repeat_rate_billing_dispute": 0.3235,
+      "repeat_rate_port_out_threat": 0.1633,
+      "repeat_rate_outage_callback": 0.2909,
+      "repeat_rate_transfer_loop": 0.3623,
+      "repeat_rate_long_hold": 0.2545,
+      "repeat_contact_rate_by_category": {
+        "port_out_threat": 0.1633,
+        "billing_dispute": 0.3235,
+        "transfer_loop": 0.3623,
+        "long_hold": 0.2545,
+        "outage_callback": 0.2909
+      },
+      "transfer_loop_rate": 0.2091,
+      "transferred_rate": 0.4545,
+      "resolution_rate": 0.7091,
+      "open_or_escalated_count": 96,
+      "avg_handle_time_sec": 835.8,
+      "complaint_trend_6m": [
+        {
+          "month": "2026-07-01",
+          "complaints": 15
+        },
+        {
+          "month": "2026-08-01",
+          "complaints": 28
+        },
+        {
+          "month": "2026-09-01",
+          "complaints": 36
+        },
+        {
+          "month": "2026-10-01",
+          "complaints": 23
+        },
+        {
+          "month": "2026-11-01",
+          "complaints": 30
+        },
+        {
+          "month": "2026-12-01",
+          "complaints": 24
+        }
+      ],
+      "complaints_6m_first_month": 15,
+      "complaints_6m_last_month": 24,
+      "complaint_trend_6m_pct_change": 60.0,
+      "complaints_6m_peak_month": "2026-09-01",
+      "complaints_6m_peak_count": 36,
+      "transcript_count": 8,
+      "last_call_date": "2026-12-17",
+      "has_renewal_record": true,
+      "data_sufficiency": "sufficient"
+    },
+    "ACC-003": {
+      "account_id": "ACC-003",
+      "account_name": "Fibra Austral CL",
+      "country": "Chile",
+      "industry_segment": "broadband",
+      "region": "Southern",
+      "owner_seller_id": "SLR-010",
+      "owner_seller_name": "Rodrigo Lamas",
+      "as_of_date": "2027-01-05",
+      "contract_start_date": "2025-05-01",
+      "renewal_end_date": "2027-04-30",
+      "days_to_renewal": 115,
+      "term_years": 2,
+      "arr_usd": 1500000.0,
+      "seats": 800,
+      "arr_per_seat_usd": 1875.0,
+      "proposed_uplift_pct": 4.0,
+      "proposed_renewal_arr_usd": 1560000.0,
+      "competitor_in_play": true,
+      "competitor_name": "Helio CX",
+      "competitor_price_delta_pct": -15.0,
+      "competitor_quote_arr_usd": 1275000.0,
+      "price_gap_vs_proposed_usd": 285000.0,
+      "agent_assist_adoption_pct": 40.0,
+      "ivr_containment_pct": 60.0,
+      "ivr_containment_trend": "declining",
+      "complaints_total": 310,
+      "complaints_last_90d": 68,
+      "repeat_contact_rate": 0.3194,
+      "repeat_rate_billing_dispute": 0.4059,
+      "repeat_rate_port_out_threat": 0.2857,
+      "repeat_rate_outage_callback": 0.2267,
+      "repeat_rate_transfer_loop": 0.44,
+      "repeat_rate_long_hold": 0.1429,
+      "repeat_contact_rate_by_category": {
+        "long_hold": 0.1429,
+        "billing_dispute": 0.4059,
+        "transfer_loop": 0.44,
+        "port_out_threat": 0.2857,
+        "outage_callback": 0.2267
+      },
+      "transfer_loop_rate": 0.1613,
+      "transferred_rate": 0.4226,
+      "resolution_rate": 0.6935,
+      "open_or_escalated_count": 95,
+      "avg_handle_time_sec": 832.8,
+      "complaint_trend_6m": [
+        {
+          "month": "2026-07-01",
+          "complaints": 55
+        },
+        {
+          "month": "2026-08-01",
+          "complaints": 20
+        },
+        {
+          "month": "2026-09-01",
+          "complaints": 25
+        },
+        {
+          "month": "2026-10-01",
+          "complaints": 28
+        },
+        {
+          "month": "2026-11-01",
+          "complaints": 28
+        },
+        {
+          "month": "2026-12-01",
+          "complaints": 18
+        }
+      ],
+      "complaints_6m_first_month": 55,
+      "complaints_6m_last_month": 18,
+      "complaint_trend_6m_pct_change": -67.3,
+      "complaints_6m_peak_month": "2026-07-01",
+      "complaints_6m_peak_count": 55,
+      "transcript_count": 7,
+      "last_call_date": "2026-11-04",
+      "has_renewal_record": true,
+      "data_sufficiency": "sufficient"
+    },
+    "ACC-004": {
+      "account_id": "ACC-004",
+      "account_name": "ConectaMX Digital",
+      "country": "Mexico",
+      "industry_segment": "convergent",
+      "region": "Central",
+      "owner_seller_id": "SLR-002",
+      "owner_seller_name": "Ana Rivera",
+      "as_of_date": "2027-01-05",
+      "contract_start_date": "2024-06-01",
+      "renewal_end_date": "2027-05-31",
+      "days_to_renewal": 146,
+      "term_years": 3,
+      "arr_usd": 3200000.0,
+      "seats": 1600,
+      "arr_per_seat_usd": 2000.0,
+      "proposed_uplift_pct": 3.5,
+      "proposed_renewal_arr_usd": 3312000.0,
+      "competitor_in_play": false,
+      "competitor_price_delta_pct": 0.0,
+      "agent_assist_adoption_pct": 55.0,
+      "ivr_containment_pct": 75.0,
+      "ivr_containment_trend": "improving",
+      "complaints_total": 220,
+      "complaints_last_90d": 46,
+      "repeat_contact_rate": 0.1864,
+      "repeat_rate_billing_dispute": 0.2273,
+      "repeat_rate_port_out_threat": 0.0,
+      "repeat_rate_outage_callback": 0.1351,
+      "repeat_rate_transfer_loop": 0.2778,
+      "repeat_rate_long_hold": 0.1667,
+      "repeat_contact_rate_by_category": {
+        "transfer_loop": 0.2778,
+        "billing_dispute": 0.2273,
+        "outage_callback": 0.1351,
+        "port_out_threat": 0.0,
+        "long_hold": 0.1667
+      },
+      "transfer_loop_rate": 0.1636,
+      "transferred_rate": 0.3227,
+      "resolution_rate": 0.8091,
+      "open_or_escalated_count": 42,
+      "avg_handle_time_sec": 814.9,
+      "complaint_trend_6m": [
+        {
+          "month": "2026-07-01",
+          "complaints": 15
+        },
+        {
+          "month": "2026-08-01",
+          "complaints": 21
+        },
+        {
+          "month": "2026-09-01",
+          "complaints": 21
+        },
+        {
+          "month": "2026-10-01",
+          "complaints": 20
+        },
+        {
+          "month": "2026-11-01",
+          "complaints": 13
+        },
+        {
+          "month": "2026-12-01",
+          "complaints": 15
+        }
+      ],
+      "complaints_6m_first_month": 15,
+      "complaints_6m_last_month": 15,
+      "complaint_trend_6m_pct_change": 0.0,
+      "complaints_6m_peak_month": "2026-09-01",
+      "complaints_6m_peak_count": 21,
+      "transcript_count": 6,
+      "last_call_date": "2026-12-01",
+      "has_renewal_record": true,
+      "data_sufficiency": "sufficient"
+    },
+    "ACC-005": {
+      "account_id": "ACC-005",
+      "account_name": "Onda Telecom BR",
+      "country": "Brazil",
+      "industry_segment": "mobile",
+      "region": "Southeast",
+      "owner_seller_id": "SLR-010",
+      "owner_seller_name": "Rodrigo Lamas",
+      "as_of_date": "2027-01-05",
+      "contract_start_date": "2025-08-01",
+      "renewal_end_date": "2027-07-31",
+      "days_to_renewal": 207,
+      "term_years": 2,
+      "arr_usd": 2800000.0,
+      "seats": 1500,
+      "arr_per_seat_usd": 1866.67,
+      "proposed_uplift_pct": 2.5,
+      "proposed_renewal_arr_usd": 2870000.0,
+      "competitor_in_play": false,
+      "competitor_price_delta_pct": 0.0,
+      "agent_assist_adoption_pct": 48.0,
+      "ivr_containment_pct": 70.0,
+      "ivr_containment_trend": "flat",
+      "complaints_total": 230,
+      "complaints_last_90d": 43,
+      "repeat_contact_rate": 0.1826,
+      "repeat_rate_billing_dispute": 0.2917,
+      "repeat_rate_port_out_threat": 0.0769,
+      "repeat_rate_outage_callback": 0.0833,
+      "repeat_rate_transfer_loop": 0.24,
+      "repeat_rate_long_hold": 0.1408,
+      "repeat_contact_rate_by_category": {
+        "port_out_threat": 0.0769,
+        "transfer_loop": 0.24,
+        "outage_callback": 0.0833,
+        "long_hold": 0.1408,
+        "billing_dispute": 0.2917
+      },
+      "transfer_loop_rate": 0.1087,
+      "transferred_rate": 0.2913,
+      "resolution_rate": 0.8304,
+      "open_or_escalated_count": 39,
+      "avg_handle_time_sec": 787.5,
+      "complaint_trend_6m": [
+        {
+          "month": "2026-07-01",
+          "complaints": 22
+        },
+        {
+          "month": "2026-08-01",
+          "complaints": 19
+        },
+        {
+          "month": "2026-09-01",
+          "complaints": 23
+        },
+        {
+          "month": "2026-10-01",
+          "complaints": 20
+        },
+        {
+          "month": "2026-11-01",
+          "complaints": 13
+        },
+        {
+          "month": "2026-12-01",
+          "complaints": 14
+        }
+      ],
+      "complaints_6m_first_month": 22,
+      "complaints_6m_last_month": 14,
+      "complaint_trend_6m_pct_change": -36.4,
+      "complaints_6m_peak_month": "2026-09-01",
+      "complaints_6m_peak_count": 23,
+      "transcript_count": 6,
+      "last_call_date": "2026-11-17",
+      "has_renewal_record": true,
+      "data_sufficiency": "sufficient"
+    },
+    "ACC-006": {
+      "account_id": "ACC-006",
+      "account_name": "Caribe Link PR",
+      "country": "Puerto Rico",
+      "industry_segment": "broadband",
+      "region": "Caribbean",
+      "owner_seller_id": "SLR-003",
+      "owner_seller_name": "Diego Herrera",
+      "as_of_date": "2027-01-05",
+      "contract_start_date": "2024-09-01",
+      "renewal_end_date": "2027-08-31",
+      "days_to_renewal": 238,
+      "term_years": 3,
+      "arr_usd": 1800000.0,
+      "seats": 900,
+      "arr_per_seat_usd": 2000.0,
+      "proposed_uplift_pct": 4.0,
+      "proposed_renewal_arr_usd": 1872000.0,
+      "competitor_in_play": false,
+      "competitor_price_delta_pct": 0.0,
+      "agent_assist_adoption_pct": 52.0,
+      "ivr_containment_pct": 68.0,
+      "ivr_containment_trend": "flat",
+      "complaints_total": 240,
+      "complaints_last_90d": 59,
+      "repeat_contact_rate": 0.225,
+      "repeat_rate_billing_dispute": 0.3043,
+      "repeat_rate_port_out_threat": 0.1613,
+      "repeat_rate_outage_callback": 0.1765,
+      "repeat_rate_transfer_loop": 0.2121,
+      "repeat_rate_long_hold": 0.2055,
+      "repeat_contact_rate_by_category": {
+        "billing_dispute": 0.3043,
+        "transfer_loop": 0.2121,
+        "port_out_threat": 0.1613,
+        "long_hold": 0.2055,
+        "outage_callback": 0.1765
+      },
+      "transfer_loop_rate": 0.1375,
+      "transferred_rate": 0.2875,
+      "resolution_rate": 0.825,
+      "open_or_escalated_count": 42,
+      "avg_handle_time_sec": 849.4,
+      "complaint_trend_6m": [
+        {
+          "month": "2026-07-01",
+          "complaints": 15
+        },
+        {
+          "month": "2026-08-01",
+          "complaints": 13
+        },
+        {
+          "month": "2026-09-01",
+          "complaints": 14
+        },
+        {
+          "month": "2026-10-01",
+          "complaints": 24
+        },
+        {
+          "month": "2026-11-01",
+          "complaints": 21
+        },
+        {
+          "month": "2026-12-01",
+          "complaints": 17
+        }
+      ],
+      "complaints_6m_first_month": 15,
+      "complaints_6m_last_month": 17,
+      "complaint_trend_6m_pct_change": 13.3,
+      "complaints_6m_peak_month": "2026-10-01",
+      "complaints_6m_peak_count": 24,
+      "transcript_count": 6,
+      "last_call_date": "2026-11-30",
+      "has_renewal_record": true,
+      "data_sufficiency": "sufficient"
+    },
+    "ACC-007": {
+      "account_id": "ACC-007",
+      "account_name": "Sierra Wireless PE",
+      "country": "Peru",
+      "industry_segment": "mobile",
+      "region": "Andean",
+      "owner_seller_id": "SLR-001",
+      "owner_seller_name": "Carlos Mendoza",
+      "as_of_date": "2027-01-05",
+      "contract_start_date": "2025-04-01",
+      "renewal_end_date": "2027-03-31",
+      "days_to_renewal": 85,
+      "term_years": 2,
+      "arr_usd": 750000.0,
+      "seats": 400,
+      "arr_per_seat_usd": 1875.0,
+      "proposed_uplift_pct": 3.0,
+      "proposed_renewal_arr_usd": 772500.0,
+      "competitor_in_play": true,
+      "competitor_name": "Nimbus Contact",
+      "competitor_price_delta_pct": -10.0,
+      "competitor_quote_arr_usd": 675000.0,
+      "price_gap_vs_proposed_usd": 97500.0,
+      "agent_assist_adoption_pct": 60.0,
+      "ivr_containment_pct": 78.0,
+      "ivr_containment_trend": "improving",
+      "complaints_total": 180,
+      "complaints_last_90d": 36,
+      "repeat_contact_rate": 0.2333,
+      "repeat_rate_billing_dispute": 0.2642,
+      "repeat_rate_port_out_threat": 0.1875,
+      "repeat_rate_outage_callback": 0.2083,
+      "repeat_rate_transfer_loop": 0.3793,
+      "repeat_rate_long_hold": 0.1552,
+      "repeat_contact_rate_by_category": {
+        "transfer_loop": 0.3793,
+        "long_hold": 0.1552,
+        "port_out_threat": 0.1875,
+        "outage_callback": 0.2083,
+        "billing_dispute": 0.2642
+      },
+      "transfer_loop_rate": 0.1611,
+      "transferred_rate": 0.3222,
+      "resolution_rate": 0.8333,
+      "open_or_escalated_count": 30,
+      "avg_handle_time_sec": 865.3,
+      "complaint_trend_6m": [
+        {
+          "month": "2026-07-01",
+          "complaints": 16
+        },
+        {
+          "month": "2026-08-01",
+          "complaints": 21
+        },
+        {
+          "month": "2026-09-01",
+          "complaints": 14
+        },
+        {
+          "month": "2026-10-01",
+          "complaints": 13
+        },
+        {
+          "month": "2026-11-01",
+          "complaints": 17
+        },
+        {
+          "month": "2026-12-01",
+          "complaints": 12
+        }
+      ],
+      "complaints_6m_first_month": 16,
+      "complaints_6m_last_month": 12,
+      "complaint_trend_6m_pct_change": -25.0,
+      "complaints_6m_peak_month": "2026-08-01",
+      "complaints_6m_peak_count": 21,
+      "transcript_count": 6,
+      "last_call_date": "2026-12-14",
+      "has_renewal_record": true,
+      "data_sufficiency": "sufficient"
+    },
+    "ACC-008": {
+      "account_id": "ACC-008",
+      "account_name": "Costa Datos CR",
+      "country": "Costa Rica",
+      "industry_segment": "convergent",
+      "region": "Central Am",
+      "owner_seller_id": "SLR-010",
+      "owner_seller_name": "Rodrigo Lamas",
+      "as_of_date": "2027-01-05",
+      "contract_start_date": "2024-10-01",
+      "renewal_end_date": "2027-09-30",
+      "days_to_renewal": 268,
+      "term_years": 3,
+      "arr_usd": 3500000.0,
+      "seats": 1800,
+      "arr_per_seat_usd": 1944.44,
+      "proposed_uplift_pct": 2.0,
+      "proposed_renewal_arr_usd": 3570000.0,
+      "competitor_in_play": false,
+      "competitor_price_delta_pct": 0.0,
+      "agent_assist_adoption_pct": 70.0,
+      "ivr_containment_pct": 82.0,
+      "ivr_containment_trend": "improving",
+      "complaints_total": 150,
+      "complaints_last_90d": 38,
+      "repeat_contact_rate": 0.1,
+      "repeat_rate_billing_dispute": 0.1064,
+      "repeat_rate_port_out_threat": 0.1429,
+      "repeat_rate_outage_callback": 0.0435,
+      "repeat_rate_transfer_loop": 0.0,
+      "repeat_rate_long_hold": 0.1379,
+      "repeat_contact_rate_by_category": {
+        "outage_callback": 0.0435,
+        "billing_dispute": 0.1064,
+        "port_out_threat": 0.1429,
+        "transfer_loop": 0.0,
+        "long_hold": 0.1379
+      },
+      "transfer_loop_rate": 0.1,
+      "transferred_rate": 0.1933,
+      "resolution_rate": 0.9267,
+      "open_or_escalated_count": 11,
+      "avg_handle_time_sec": 837.4,
+      "complaint_trend_6m": [
+        {
+          "month": "2026-07-01",
+          "complaints": 11
+        },
+        {
+          "month": "2026-08-01",
+          "complaints": 15
+        },
+        {
+          "month": "2026-09-01",
+          "complaints": 10
+        },
+        {
+          "month": "2026-10-01",
+          "complaints": 15
+        },
+        {
+          "month": "2026-11-01",
+          "complaints": 12
+        },
+        {
+          "month": "2026-12-01",
+          "complaints": 14
+        }
+      ],
+      "complaints_6m_first_month": 11,
+      "complaints_6m_last_month": 14,
+      "complaint_trend_6m_pct_change": 27.3,
+      "complaints_6m_peak_month": "2026-10-01",
+      "complaints_6m_peak_count": 15,
+      "transcript_count": 5,
+      "last_call_date": "2026-12-14",
+      "has_renewal_record": true,
+      "data_sufficiency": "sufficient"
+    },
+    "ACC-009": {
+      "account_id": "ACC-009",
+      "account_name": "Metro Fibra AR",
+      "country": "Argentina",
+      "industry_segment": "broadband",
+      "region": "Southern",
+      "owner_seller_id": "SLR-004",
+      "owner_seller_name": "Maria Santos",
+      "as_of_date": "2027-01-05",
+      "contract_start_date": "2025-05-01",
+      "renewal_end_date": "2027-04-30",
+      "days_to_renewal": 115,
+      "term_years": 2,
+      "arr_usd": 2200000.0,
+      "seats": 1100,
+      "arr_per_seat_usd": 2000.0,
+      "proposed_uplift_pct": 3.0,
+      "proposed_renewal_arr_usd": 2266000.0,
+      "competitor_in_play": false,
+      "competitor_price_delta_pct": 0.0,
+      "agent_assist_adoption_pct": 65.0,
+      "ivr_containment_pct": 80.0,
+      "ivr_containment_trend": "improving",
+      "complaints_total": 150,
+      "complaints_last_90d": 36,
+      "repeat_contact_rate": 0.12,
+      "repeat_rate_billing_dispute": 0.1333,
+      "repeat_rate_port_out_threat": 0.0,
+      "repeat_rate_outage_callback": 0.0455,
+      "repeat_rate_transfer_loop": 0.1765,
+      "repeat_rate_long_hold": 0.1356,
+      "repeat_contact_rate_by_category": {
+        "billing_dispute": 0.1333,
+        "port_out_threat": 0.0,
+        "outage_callback": 0.0455,
+        "long_hold": 0.1356,
+        "transfer_loop": 0.1765
+      },
+      "transfer_loop_rate": 0.1133,
+      "transferred_rate": 0.1733,
+      "resolution_rate": 0.9467,
+      "open_or_escalated_count": 8,
+      "avg_handle_time_sec": 848.6,
+      "complaint_trend_6m": [
+        {
+          "month": "2026-07-01",
+          "complaints": 9
+        },
+        {
+          "month": "2026-08-01",
+          "complaints": 10
+        },
+        {
+          "month": "2026-09-01",
+          "complaints": 8
+        },
+        {
+          "month": "2026-10-01",
+          "complaints": 12
+        },
+        {
+          "month": "2026-11-01",
+          "complaints": 15
+        },
+        {
+          "month": "2026-12-01",
+          "complaints": 12
+        }
+      ],
+      "complaints_6m_first_month": 9,
+      "complaints_6m_last_month": 12,
+      "complaint_trend_6m_pct_change": 33.3,
+      "complaints_6m_peak_month": "2026-11-01",
+      "complaints_6m_peak_count": 15,
+      "transcript_count": 5,
+      "last_call_date": "2026-12-16",
+      "has_renewal_record": true,
+      "data_sufficiency": "sufficient"
+    },
+    "ACC-010": {
+      "account_id": "ACC-010",
+      "account_name": "Istmo Comunicaciones",
+      "country": "Panama",
+      "industry_segment": "convergent",
+      "region": "Central Am",
+      "owner_seller_id": "SLR-002",
+      "owner_seller_name": "Ana Rivera",
+      "as_of_date": "2027-01-05",
+      "contract_start_date": "2024-07-01",
+      "renewal_end_date": "2027-06-30",
+      "days_to_renewal": 176,
+      "term_years": 3,
+      "arr_usd": 1600000.0,
+      "seats": 850,
+      "arr_per_seat_usd": 1882.35,
+      "proposed_uplift_pct": 2.5,
+      "proposed_renewal_arr_usd": 1640000.0,
+      "competitor_in_play": false,
+      "competitor_price_delta_pct": 0.0,
+      "agent_assist_adoption_pct": 72.0,
+      "ivr_containment_pct": 85.0,
+      "ivr_containment_trend": "improving",
+      "complaints_total": 140,
+      "complaints_last_90d": 41,
+      "repeat_contact_rate": 0.05,
+      "repeat_rate_billing_dispute": 0.05,
+      "repeat_rate_port_out_threat": 0.2,
+      "repeat_rate_outage_callback": 0.12,
+      "repeat_rate_transfer_loop": 0.0625,
+      "repeat_rate_long_hold": 0.0,
+      "repeat_contact_rate_by_category": {
+        "outage_callback": 0.12,
+        "port_out_threat": 0.2,
+        "long_hold": 0.0,
+        "transfer_loop": 0.0625,
+        "billing_dispute": 0.05
+      },
+      "transfer_loop_rate": 0.1143,
+      "transferred_rate": 0.1571,
+      "resolution_rate": 0.9143,
+      "open_or_escalated_count": 12,
+      "avg_handle_time_sec": 855.6,
+      "complaint_trend_6m": [
+        {
+          "month": "2026-07-01",
+          "complaints": 10
+        },
+        {
+          "month": "2026-08-01",
+          "complaints": 7
+        },
+        {
+          "month": "2026-09-01",
+          "complaints": 13
+        },
+        {
+          "month": "2026-10-01",
+          "complaints": 11
+        },
+        {
+          "month": "2026-11-01",
+          "complaints": 25
+        },
+        {
+          "month": "2026-12-01",
+          "complaints": 7
+        }
+      ],
+      "complaints_6m_first_month": 10,
+      "complaints_6m_last_month": 7,
+      "complaint_trend_6m_pct_change": -30.0,
+      "complaints_6m_peak_month": "2026-11-01",
+      "complaints_6m_peak_count": 25,
+      "transcript_count": 4,
+      "last_call_date": "2026-12-21",
+      "has_renewal_record": true,
+      "data_sufficiency": "sufficient"
+    },
+    "ACC-011": {
+      "account_id": "ACC-011",
+      "account_name": "Altiplano Telecom BO",
+      "country": "Bolivia",
+      "industry_segment": "mobile",
+      "region": "Andean",
+      "owner_seller_id": "SLR-003",
+      "owner_seller_name": "Diego Herrera",
+      "as_of_date": "2027-01-05",
+      "contract_start_date": "2025-09-01",
+      "renewal_end_date": "2027-08-31",
+      "days_to_renewal": 238,
+      "term_years": 2,
+      "arr_usd": 2400000.0,
+      "seats": 1200,
+      "arr_per_seat_usd": 2000.0,
+      "proposed_uplift_pct": 3.5,
+      "proposed_renewal_arr_usd": 2484000.0,
+      "competitor_in_play": false,
+      "competitor_price_delta_pct": 0.0,
+      "agent_assist_adoption_pct": 68.0,
+      "ivr_containment_pct": 79.0,
+      "ivr_containment_trend": "flat",
+      "complaints_total": 150,
+      "complaints_last_90d": 38,
+      "repeat_contact_rate": 0.1067,
+      "repeat_rate_billing_dispute": 0.1364,
+      "repeat_rate_port_out_threat": 0.0,
+      "repeat_rate_outage_callback": 0.1923,
+      "repeat_rate_transfer_loop": 0.0556,
+      "repeat_rate_long_hold": 0.0741,
+      "repeat_contact_rate_by_category": {
+        "transfer_loop": 0.0556,
+        "billing_dispute": 0.1364,
+        "outage_callback": 0.1923,
+        "long_hold": 0.0741,
+        "port_out_threat": 0.0
+      },
+      "transfer_loop_rate": 0.12,
+      "transferred_rate": 0.16,
+      "resolution_rate": 0.9133,
+      "open_or_escalated_count": 13,
+      "avg_handle_time_sec": 852.6,
+      "complaint_trend_6m": [
+        {
+          "month": "2026-07-01",
+          "complaints": 13
+        },
+        {
+          "month": "2026-08-01",
+          "complaints": 19
+        },
+        {
+          "month": "2026-09-01",
+          "complaints": 14
+        },
+        {
+          "month": "2026-10-01",
+          "complaints": 11
+        },
+        {
+          "month": "2026-11-01",
+          "complaints": 18
+        },
+        {
+          "month": "2026-12-01",
+          "complaints": 13
+        }
+      ],
+      "complaints_6m_first_month": 13,
+      "complaints_6m_last_month": 13,
+      "complaint_trend_6m_pct_change": 0.0,
+      "complaints_6m_peak_month": "2026-08-01",
+      "complaints_6m_peak_count": 19,
+      "transcript_count": 5,
+      "last_call_date": "2026-11-27",
+      "has_renewal_record": true,
+      "data_sufficiency": "sufficient"
+    },
+    "ACC-012": {
+      "account_id": "ACC-012",
+      "account_name": "Selva Net EC",
+      "country": "Ecuador",
+      "industry_segment": "broadband",
+      "region": "Andean",
+      "owner_seller_id": "SLR-005",
+      "owner_seller_name": "Luis Paredes",
+      "as_of_date": "2027-01-05",
+      "contract_start_date": "2025-06-01",
+      "renewal_end_date": "2027-05-31",
+      "days_to_renewal": 146,
+      "term_years": 2,
+      "arr_usd": 150000.0,
+      "seats": 80,
+      "arr_per_seat_usd": 1875.0,
+      "proposed_uplift_pct": 2.0,
+      "proposed_renewal_arr_usd": 153000.0,
+      "competitor_in_play": false,
+      "competitor_price_delta_pct": 0.0,
+      "complaints_total": 8,
+      "complaints_last_90d": 0,
+      "repeat_contact_rate": 0.125,
+      "repeat_rate_port_out_threat": 0.5,
+      "repeat_rate_outage_callback": 0.0,
+      "repeat_rate_long_hold": 0.0,
+      "repeat_contact_rate_by_category": {
+        "long_hold": 0.0,
+        "port_out_threat": 0.5,
+        "outage_callback": 0.0
+      },
+      "transfer_loop_rate": 0.0,
+      "transferred_rate": 0.25,
+      "resolution_rate": 1.0,
+      "open_or_escalated_count": 0,
+      "avg_handle_time_sec": 1017.0,
+      "complaint_trend_6m": [
+        {
+          "month": "2026-07-01",
+          "complaints": 0
+        },
+        {
+          "month": "2026-08-01",
+          "complaints": 1
+        },
+        {
+          "month": "2026-09-01",
+          "complaints": 0
+        },
+        {
+          "month": "2026-10-01",
+          "complaints": 0
+        },
+        {
+          "month": "2026-11-01",
+          "complaints": 0
+        },
+        {
+          "month": "2026-12-01",
+          "complaints": 0
+        }
+      ],
+      "complaints_6m_first_month": 0,
+      "complaints_6m_last_month": 0,
+      "complaints_6m_peak_month": "2026-08-01",
+      "complaints_6m_peak_count": 1,
+      "transcript_count": 0,
+      "has_renewal_record": true,
+      "data_sufficiency": "insufficient"
+    }
+  },
+  "upcoming_meetings_rows": {
+    "INV-0001": {
+      "invite_id": "INV-0001",
+      "account_id": "ACC-001",
+      "account_name": "Telco Norte MX",
+      "owner_seller_id": "SLR-010",
+      "owner_seller_name": "Rodrigo Lamas",
+      "title": "Telco Norte MX x Aurora CX Cloud \u2013 Retention metrics review",
+      "meeting_start_local": "2027-01-12T10:00:00-06:00",
+      "meeting_start_ts": "2027-01-12T16:00:00.000Z",
+      "meeting_date": "2027-01-12",
+      "duration_min": 60,
+      "location": "Video call",
+      "agenda": "Review current retention metrics and pain points ahead of renewal planning",
+      "organizer_role": "Director of Customer Retention",
+      "customer_attendees": [
+        {
+          "name": "Alejandra Ruiz",
+          "role": "Director of Customer Retention",
+          "optional": false
+        },
+        {
+          "name": "Roberto Fuentes",
+          "role": "Retention Team Lead",
+          "optional": false
+        },
+        {
+          "name": "Elena Duarte",
+          "role": "Retention Analyst",
+          "optional": false
+        },
+        {
+          "name": "Ricardo Navarro",
+          "role": "VP Customer Care Operations",
+          "optional": true
+        }
+      ],
+      "customer_attendee_count": 4,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 7,
+      "days_to_renewal": 85,
+      "renewal_end_date": "2027-03-31",
+      "arr_usd": 215000.0,
+      "proposed_renewal_arr_usd": 225750.0,
+      "competitor_name": "Nimbus Contact",
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 1
+    },
+    "INV-0002": {
+      "invite_id": "INV-0002",
+      "account_id": "ACC-001",
+      "account_name": "Telco Norte MX",
+      "owner_seller_id": "SLR-010",
+      "owner_seller_name": "Rodrigo Lamas",
+      "title": "Telco Norte MX x Aurora CX Cloud \u2013 Renewal planning session",
+      "meeting_start_local": "2027-01-26T11:30:00-06:00",
+      "meeting_start_ts": "2027-01-26T17:30:00.000Z",
+      "meeting_date": "2027-01-26",
+      "duration_min": 45,
+      "location": "Video call",
+      "agenda": "Align on renewal scope, success metrics and commercial timeline.",
+      "organizer_role": "Director of Customer Retention",
+      "customer_attendees": [
+        {
+          "name": "Alejandra Ruiz",
+          "role": "Director of Customer Retention",
+          "optional": false
+        },
+        {
+          "name": "Ricardo Navarro",
+          "role": "VP Customer Care Operations",
+          "optional": false
+        },
+        {
+          "name": "Miguel Estrada",
+          "role": "Procurement Manager",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 3,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 21,
+      "days_to_renewal": 85,
+      "renewal_end_date": "2027-03-31",
+      "arr_usd": 215000.0,
+      "proposed_renewal_arr_usd": 225750.0,
+      "competitor_name": "Nimbus Contact",
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 2
+    },
+    "INV-0003": {
+      "invite_id": "INV-0003",
+      "account_id": "ACC-001",
+      "account_name": "Telco Norte MX",
+      "owner_seller_id": "SLR-010",
+      "owner_seller_name": "Rodrigo Lamas",
+      "title": "Telco Norte MX x Aurora CX Cloud \u2013 Executive sponsor sync",
+      "meeting_start_local": "2027-02-16T16:30:00-06:00",
+      "meeting_start_ts": "2027-02-16T22:30:00.000Z",
+      "meeting_date": "2027-02-16",
+      "duration_min": 60,
+      "location": "Video call",
+      "agenda": "Executive alignment on value delivered and priorities ahead of renewal.",
+      "organizer_role": "Director of Customer Retention",
+      "customer_attendees": [
+        {
+          "name": "Alejandra Ruiz",
+          "role": "Director of Customer Retention",
+          "optional": false
+        },
+        {
+          "name": "Ricardo Navarro",
+          "role": "VP Customer Care Operations",
+          "optional": false
+        },
+        {
+          "name": "Miguel Estrada",
+          "role": "Procurement Manager",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 3,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 42,
+      "days_to_renewal": 85,
+      "renewal_end_date": "2027-03-31",
+      "arr_usd": 215000.0,
+      "proposed_renewal_arr_usd": 225750.0,
+      "competitor_name": "Nimbus Contact",
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 3
+    },
+    "INV-0007": {
+      "invite_id": "INV-0007",
+      "account_id": "ACC-002",
+      "account_name": "Red Movil Andina",
+      "owner_seller_id": "SLR-001",
+      "owner_seller_name": "Carlos Mendoza",
+      "title": "Red Movil Andina x Aurora CX Cloud \u2013 Quarterly business review",
+      "meeting_start_local": "2027-01-06T16:00:00-06:00",
+      "meeting_start_ts": "2027-01-06T22:00:00.000Z",
+      "meeting_date": "2027-01-06",
+      "duration_min": 45,
+      "location": "Video call",
+      "agenda": "Review contact-center KPIs, adoption and roadmap for the coming quarter.",
+      "organizer_role": "Director of CX",
+      "customer_attendees": [
+        {
+          "name": "Valentina Ruiz",
+          "role": "Director of CX",
+          "optional": false
+        },
+        {
+          "name": "Gabriela Delgado",
+          "role": "CX Operations Manager",
+          "optional": false
+        },
+        {
+          "name": "Santiago Cordero",
+          "role": "Care Ops Supervisor",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 3,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 1,
+      "days_to_renewal": 176,
+      "renewal_end_date": "2027-06-30",
+      "arr_usd": 4800000.0,
+      "proposed_renewal_arr_usd": 4944000.0,
+      "competitor_name": "Vertex Voice",
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 1
+    },
+    "INV-0006": {
+      "invite_id": "INV-0006",
+      "account_id": "ACC-002",
+      "account_name": "Red Movil Andina",
+      "owner_seller_id": "SLR-001",
+      "owner_seller_name": "Carlos Mendoza",
+      "title": "Red Movil Andina x Aurora CX Cloud \u2013 Executive sponsor sync",
+      "meeting_start_local": "2027-04-22T15:00:00-06:00",
+      "meeting_start_ts": "2027-04-22T21:00:00.000Z",
+      "meeting_date": "2027-04-22",
+      "duration_min": 60,
+      "location": "Video call",
+      "agenda": "Executive alignment on value delivered and priorities ahead of renewal.",
+      "organizer_role": "Director of CX",
+      "customer_attendees": [
+        {
+          "name": "Valentina Ruiz",
+          "role": "Director of CX",
+          "optional": false
+        },
+        {
+          "name": "Gabriela Delgado",
+          "role": "CX Operations Manager",
+          "optional": false
+        },
+        {
+          "name": "Santiago Cordero",
+          "role": "Care Ops Supervisor",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 3,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 107,
+      "days_to_renewal": 176,
+      "renewal_end_date": "2027-06-30",
+      "arr_usd": 4800000.0,
+      "proposed_renewal_arr_usd": 4944000.0,
+      "competitor_name": "Vertex Voice",
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 2
+    },
+    "INV-0005": {
+      "invite_id": "INV-0005",
+      "account_id": "ACC-002",
+      "account_name": "Red Movil Andina",
+      "owner_seller_id": "SLR-001",
+      "owner_seller_name": "Carlos Mendoza",
+      "title": "Red Movil Andina x Aurora CX Cloud \u2013 Renewal planning session",
+      "meeting_start_local": "2027-05-14T13:00:00-06:00",
+      "meeting_start_ts": "2027-05-14T19:00:00.000Z",
+      "meeting_date": "2027-05-14",
+      "duration_min": 60,
+      "location": "Video call",
+      "agenda": "Align on renewal scope, success metrics and commercial timeline.",
+      "organizer_role": "Director of CX",
+      "customer_attendees": [
+        {
+          "name": "Valentina Ruiz",
+          "role": "Director of CX",
+          "optional": false
+        },
+        {
+          "name": "Gabriela Delgado",
+          "role": "CX Operations Manager",
+          "optional": false
+        },
+        {
+          "name": "Santiago Cordero",
+          "role": "Care Ops Supervisor",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 3,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 129,
+      "days_to_renewal": 176,
+      "renewal_end_date": "2027-06-30",
+      "arr_usd": 4800000.0,
+      "proposed_renewal_arr_usd": 4944000.0,
+      "competitor_name": "Vertex Voice",
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 3
+    },
+    "INV-0004": {
+      "invite_id": "INV-0004",
+      "account_id": "ACC-002",
+      "account_name": "Red Movil Andina",
+      "owner_seller_id": "SLR-001",
+      "owner_seller_name": "Carlos Mendoza",
+      "title": "Red Movil Andina x Aurora CX Cloud \u2013 Retention metrics review",
+      "meeting_start_local": "2027-05-27T15:30:00-06:00",
+      "meeting_start_ts": "2027-05-27T21:30:00.000Z",
+      "meeting_date": "2027-05-27",
+      "duration_min": 30,
+      "location": "Video call",
+      "agenda": "Review save-desk performance, repeat contacts and open pain points.",
+      "organizer_role": "Director of CX",
+      "customer_attendees": [
+        {
+          "name": "Valentina Ruiz",
+          "role": "Director of CX",
+          "optional": false
+        },
+        {
+          "name": "Gabriela Delgado",
+          "role": "CX Operations Manager",
+          "optional": false
+        },
+        {
+          "name": "Santiago Cordero",
+          "role": "Care Ops Supervisor",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 3,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 142,
+      "days_to_renewal": 176,
+      "renewal_end_date": "2027-06-30",
+      "arr_usd": 4800000.0,
+      "proposed_renewal_arr_usd": 4944000.0,
+      "competitor_name": "Vertex Voice",
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 4
+    },
+    "INV-0011": {
+      "invite_id": "INV-0011",
+      "account_id": "ACC-003",
+      "account_name": "Fibra Austral CL",
+      "owner_seller_id": "SLR-010",
+      "owner_seller_name": "Rodrigo Lamas",
+      "title": "Fibra Austral CL x Aurora CX Cloud \u2013 IVR and self-service optimization",
+      "meeting_start_local": "2027-02-03T09:00:00-06:00",
+      "meeting_start_ts": "2027-02-03T15:00:00.000Z",
+      "meeting_date": "2027-02-03",
+      "duration_min": 60,
+      "location": "Video call",
+      "agenda": "Review IVR containment, transfer paths and self-service journeys.",
+      "organizer_role": "Director of CX",
+      "customer_attendees": [
+        {
+          "name": "Alberto Estrada",
+          "role": "Director of CX",
+          "optional": false
+        },
+        {
+          "name": "Miguel Ruiz",
+          "role": "Retention Team Lead",
+          "optional": false
+        },
+        {
+          "name": "Lucia Delgado",
+          "role": "Procurement Analyst",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 3,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 29,
+      "days_to_renewal": 115,
+      "renewal_end_date": "2027-04-30",
+      "arr_usd": 1500000.0,
+      "proposed_renewal_arr_usd": 1560000.0,
+      "competitor_name": "Helio CX",
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 1
+    },
+    "INV-0009": {
+      "invite_id": "INV-0009",
+      "account_id": "ACC-003",
+      "account_name": "Fibra Austral CL",
+      "owner_seller_id": "SLR-010",
+      "owner_seller_name": "Rodrigo Lamas",
+      "title": "Fibra Austral CL x Aurora CX Cloud \u2013 Renewal planning session",
+      "meeting_start_local": "2027-03-26T15:00:00-06:00",
+      "meeting_start_ts": "2027-03-26T21:00:00.000Z",
+      "meeting_date": "2027-03-26",
+      "duration_min": 60,
+      "location": "Video call",
+      "agenda": "Align on renewal scope, success metrics and commercial timeline.",
+      "organizer_role": "Director of CX",
+      "customer_attendees": [
+        {
+          "name": "Alberto Estrada",
+          "role": "Director of CX",
+          "optional": false
+        },
+        {
+          "name": "Miguel Ruiz",
+          "role": "Retention Team Lead",
+          "optional": false
+        },
+        {
+          "name": "Lucia Delgado",
+          "role": "Procurement Analyst",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 3,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 80,
+      "days_to_renewal": 115,
+      "renewal_end_date": "2027-04-30",
+      "arr_usd": 1500000.0,
+      "proposed_renewal_arr_usd": 1560000.0,
+      "competitor_name": "Helio CX",
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 2
+    },
+    "INV-0012": {
+      "invite_id": "INV-0012",
+      "account_id": "ACC-003",
+      "account_name": "Fibra Austral CL",
+      "owner_seller_id": "SLR-010",
+      "owner_seller_name": "Rodrigo Lamas",
+      "title": "Fibra Austral CL x Aurora CX Cloud \u2013 Renewal planning session",
+      "meeting_start_local": "2027-04-12T10:00:00-06:00",
+      "meeting_start_ts": "2027-04-12T16:00:00.000Z",
+      "meeting_date": "2027-04-12",
+      "duration_min": 60,
+      "location": "Video call",
+      "agenda": "Align on renewal scope, success metrics and commercial timeline.",
+      "organizer_role": "Director of CX",
+      "customer_attendees": [
+        {
+          "name": "Alberto Estrada",
+          "role": "Director of CX",
+          "optional": false
+        },
+        {
+          "name": "Miguel Ruiz",
+          "role": "Retention Team Lead",
+          "optional": false
+        },
+        {
+          "name": "Lucia Delgado",
+          "role": "Procurement Analyst",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 3,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 97,
+      "days_to_renewal": 115,
+      "renewal_end_date": "2027-04-30",
+      "arr_usd": 1500000.0,
+      "proposed_renewal_arr_usd": 1560000.0,
+      "competitor_name": "Helio CX",
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 3
+    },
+    "INV-0015": {
+      "invite_id": "INV-0015",
+      "account_id": "ACC-004",
+      "account_name": "ConectaMX Digital",
+      "owner_seller_id": "SLR-002",
+      "owner_seller_name": "Ana Rivera",
+      "title": "ConectaMX Digital x Aurora CX Cloud \u2013 Quarterly business review",
+      "meeting_start_local": "2027-03-01T09:00:00-06:00",
+      "meeting_start_ts": "2027-03-01T15:00:00.000Z",
+      "meeting_date": "2027-03-01",
+      "duration_min": 30,
+      "location": "Video call",
+      "agenda": "Review contact-center KPIs, adoption and roadmap for the coming quarter.",
+      "organizer_role": "Director of Customer Retention",
+      "customer_attendees": [
+        {
+          "name": "Ricardo Castro",
+          "role": "Director of Customer Retention",
+          "optional": false
+        },
+        {
+          "name": "Nicolas Cruz",
+          "role": "Procurement Analyst",
+          "optional": false
+        },
+        {
+          "name": "Mariana Ruiz",
+          "role": "CX Operations Manager",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 3,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 55,
+      "days_to_renewal": 146,
+      "renewal_end_date": "2027-05-31",
+      "arr_usd": 3200000.0,
+      "proposed_renewal_arr_usd": 3312000.0,
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 1
+    },
+    "INV-0013": {
+      "invite_id": "INV-0013",
+      "account_id": "ACC-004",
+      "account_name": "ConectaMX Digital",
+      "owner_seller_id": "SLR-002",
+      "owner_seller_name": "Ana Rivera",
+      "title": "ConectaMX Digital x Aurora CX Cloud \u2013 IVR and self-service optimization",
+      "meeting_start_local": "2027-04-22T10:00:00-06:00",
+      "meeting_start_ts": "2027-04-22T16:00:00.000Z",
+      "meeting_date": "2027-04-22",
+      "duration_min": 60,
+      "location": "Video call",
+      "agenda": "Review IVR containment, transfer paths and self-service journeys.",
+      "organizer_role": "Director of Customer Retention",
+      "customer_attendees": [
+        {
+          "name": "Ricardo Castro",
+          "role": "Director of Customer Retention",
+          "optional": false
+        },
+        {
+          "name": "Nicolas Cruz",
+          "role": "Procurement Analyst",
+          "optional": false
+        },
+        {
+          "name": "Mariana Ruiz",
+          "role": "CX Operations Manager",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 3,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 107,
+      "days_to_renewal": 146,
+      "renewal_end_date": "2027-05-31",
+      "arr_usd": 3200000.0,
+      "proposed_renewal_arr_usd": 3312000.0,
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 2
+    },
+    "INV-0014": {
+      "invite_id": "INV-0014",
+      "account_id": "ACC-004",
+      "account_name": "ConectaMX Digital",
+      "owner_seller_id": "SLR-002",
+      "owner_seller_name": "Ana Rivera",
+      "title": "ConectaMX Digital x Aurora CX Cloud \u2013 Retention metrics review",
+      "meeting_start_local": "2027-04-29T09:00:00-06:00",
+      "meeting_start_ts": "2027-04-29T15:00:00.000Z",
+      "meeting_date": "2027-04-29",
+      "duration_min": 30,
+      "location": "Video call",
+      "agenda": "Review save-desk performance, repeat contacts and open pain points.",
+      "organizer_role": "Director of Customer Retention",
+      "customer_attendees": [
+        {
+          "name": "Ricardo Castro",
+          "role": "Director of Customer Retention",
+          "optional": false
+        },
+        {
+          "name": "Nicolas Cruz",
+          "role": "Procurement Analyst",
+          "optional": false
+        },
+        {
+          "name": "Mariana Ruiz",
+          "role": "CX Operations Manager",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 3,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 114,
+      "days_to_renewal": 146,
+      "renewal_end_date": "2027-05-31",
+      "arr_usd": 3200000.0,
+      "proposed_renewal_arr_usd": 3312000.0,
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 3
+    },
+    "INV-0016": {
+      "invite_id": "INV-0016",
+      "account_id": "ACC-004",
+      "account_name": "ConectaMX Digital",
+      "owner_seller_id": "SLR-002",
+      "owner_seller_name": "Ana Rivera",
+      "title": "ConectaMX Digital x Aurora CX Cloud \u2013 Executive sponsor sync",
+      "meeting_start_local": "2027-05-17T10:30:00-06:00",
+      "meeting_start_ts": "2027-05-17T16:30:00.000Z",
+      "meeting_date": "2027-05-17",
+      "duration_min": 60,
+      "location": "Video call",
+      "agenda": "Executive alignment on value delivered and priorities ahead of renewal.",
+      "organizer_role": "Director of Customer Retention",
+      "customer_attendees": [
+        {
+          "name": "Ricardo Castro",
+          "role": "Director of Customer Retention",
+          "optional": false
+        },
+        {
+          "name": "Nicolas Cruz",
+          "role": "Procurement Analyst",
+          "optional": false
+        },
+        {
+          "name": "Mariana Ruiz",
+          "role": "CX Operations Manager",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 3,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 132,
+      "days_to_renewal": 146,
+      "renewal_end_date": "2027-05-31",
+      "arr_usd": 3200000.0,
+      "proposed_renewal_arr_usd": 3312000.0,
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 4
+    },
+    "INV-0019": {
+      "invite_id": "INV-0019",
+      "account_id": "ACC-005",
+      "account_name": "Onda Telecom BR",
+      "owner_seller_id": "SLR-010",
+      "owner_seller_name": "Rodrigo Lamas",
+      "title": "Onda Telecom BR x Aurora CX Cloud \u2013 Renewal planning session",
+      "meeting_start_local": "2027-01-19T13:30:00-06:00",
+      "meeting_start_ts": "2027-01-19T19:30:00.000Z",
+      "meeting_date": "2027-01-19",
+      "duration_min": 30,
+      "location": "Video call",
+      "agenda": "Align on renewal scope, success metrics and commercial timeline.",
+      "organizer_role": "Head of Contact Center Operations",
+      "customer_attendees": [
+        {
+          "name": "Teresa Ramirez",
+          "role": "Head of Contact Center Operations",
+          "optional": false
+        },
+        {
+          "name": "Lucia Ramirez",
+          "role": "Retention Team Lead",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 2,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 14,
+      "days_to_renewal": 207,
+      "renewal_end_date": "2027-07-31",
+      "arr_usd": 2800000.0,
+      "proposed_renewal_arr_usd": 2870000.0,
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 1
+    },
+    "INV-0018": {
+      "invite_id": "INV-0018",
+      "account_id": "ACC-005",
+      "account_name": "Onda Telecom BR",
+      "owner_seller_id": "SLR-010",
+      "owner_seller_name": "Rodrigo Lamas",
+      "title": "Onda Telecom BR x Aurora CX Cloud \u2013 IVR and self-service optimization",
+      "meeting_start_local": "2027-04-05T13:30:00-06:00",
+      "meeting_start_ts": "2027-04-05T19:30:00.000Z",
+      "meeting_date": "2027-04-05",
+      "duration_min": 30,
+      "location": "Video call",
+      "agenda": "Review IVR containment, transfer paths and self-service journeys.",
+      "organizer_role": "Head of Contact Center Operations",
+      "customer_attendees": [
+        {
+          "name": "Teresa Ramirez",
+          "role": "Head of Contact Center Operations",
+          "optional": false
+        },
+        {
+          "name": "Lucia Ramirez",
+          "role": "Retention Team Lead",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 2,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 90,
+      "days_to_renewal": 207,
+      "renewal_end_date": "2027-07-31",
+      "arr_usd": 2800000.0,
+      "proposed_renewal_arr_usd": 2870000.0,
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 2
+    },
+    "INV-0020": {
+      "invite_id": "INV-0020",
+      "account_id": "ACC-005",
+      "account_name": "Onda Telecom BR",
+      "owner_seller_id": "SLR-010",
+      "owner_seller_name": "Rodrigo Lamas",
+      "title": "Onda Telecom BR x Aurora CX Cloud \u2013 Quarterly business review",
+      "meeting_start_local": "2027-04-22T10:30:00-06:00",
+      "meeting_start_ts": "2027-04-22T16:30:00.000Z",
+      "meeting_date": "2027-04-22",
+      "duration_min": 60,
+      "location": "Video call",
+      "agenda": "Review contact-center KPIs, adoption and roadmap for the coming quarter.",
+      "organizer_role": "Head of Contact Center Operations",
+      "customer_attendees": [
+        {
+          "name": "Teresa Ramirez",
+          "role": "Head of Contact Center Operations",
+          "optional": false
+        },
+        {
+          "name": "Lucia Ramirez",
+          "role": "Retention Team Lead",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 2,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 107,
+      "days_to_renewal": 207,
+      "renewal_end_date": "2027-07-31",
+      "arr_usd": 2800000.0,
+      "proposed_renewal_arr_usd": 2870000.0,
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 3
+    },
+    "INV-0017": {
+      "invite_id": "INV-0017",
+      "account_id": "ACC-005",
+      "account_name": "Onda Telecom BR",
+      "owner_seller_id": "SLR-010",
+      "owner_seller_name": "Rodrigo Lamas",
+      "title": "Onda Telecom BR x Aurora CX Cloud \u2013 Renewal planning session",
+      "meeting_start_local": "2027-05-31T13:00:00-06:00",
+      "meeting_start_ts": "2027-05-31T19:00:00.000Z",
+      "meeting_date": "2027-05-31",
+      "duration_min": 45,
+      "location": "Video call",
+      "agenda": "Align on renewal scope, success metrics and commercial timeline.",
+      "organizer_role": "Head of Contact Center Operations",
+      "customer_attendees": [
+        {
+          "name": "Teresa Ramirez",
+          "role": "Head of Contact Center Operations",
+          "optional": false
+        },
+        {
+          "name": "Lucia Ramirez",
+          "role": "Retention Team Lead",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 2,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 146,
+      "days_to_renewal": 207,
+      "renewal_end_date": "2027-07-31",
+      "arr_usd": 2800000.0,
+      "proposed_renewal_arr_usd": 2870000.0,
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 4
+    },
+    "INV-0021": {
+      "invite_id": "INV-0021",
+      "account_id": "ACC-006",
+      "account_name": "Caribe Link PR",
+      "owner_seller_id": "SLR-003",
+      "owner_seller_name": "Diego Herrera",
+      "title": "Caribe Link PR x Aurora CX Cloud \u2013 Renewal planning session",
+      "meeting_start_local": "2027-01-29T09:00:00-06:00",
+      "meeting_start_ts": "2027-01-29T15:00:00.000Z",
+      "meeting_date": "2027-01-29",
+      "duration_min": 30,
+      "location": "Video call",
+      "agenda": "Align on renewal scope, success metrics and commercial timeline.",
+      "organizer_role": "Director of Customer Retention",
+      "customer_attendees": [
+        {
+          "name": "Carolina Molina",
+          "role": "Director of Customer Retention",
+          "optional": false
+        },
+        {
+          "name": "Oscar Salazar",
+          "role": "Contact Center Analyst",
+          "optional": false
+        },
+        {
+          "name": "Miguel Bravo",
+          "role": "Workforce Management Lead",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 3,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 24,
+      "days_to_renewal": 238,
+      "renewal_end_date": "2027-08-31",
+      "arr_usd": 1800000.0,
+      "proposed_renewal_arr_usd": 1872000.0,
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 1
+    },
+    "INV-0023": {
+      "invite_id": "INV-0023",
+      "account_id": "ACC-006",
+      "account_name": "Caribe Link PR",
+      "owner_seller_id": "SLR-003",
+      "owner_seller_name": "Diego Herrera",
+      "title": "Caribe Link PR x Aurora CX Cloud \u2013 Retention metrics review",
+      "meeting_start_local": "2027-03-18T13:30:00-06:00",
+      "meeting_start_ts": "2027-03-18T19:30:00.000Z",
+      "meeting_date": "2027-03-18",
+      "duration_min": 60,
+      "location": "Video call",
+      "agenda": "Review save-desk performance, repeat contacts and open pain points.",
+      "organizer_role": "Director of Customer Retention",
+      "customer_attendees": [
+        {
+          "name": "Carolina Molina",
+          "role": "Director of Customer Retention",
+          "optional": false
+        },
+        {
+          "name": "Oscar Salazar",
+          "role": "Contact Center Analyst",
+          "optional": false
+        },
+        {
+          "name": "Miguel Bravo",
+          "role": "Workforce Management Lead",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 3,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 72,
+      "days_to_renewal": 238,
+      "renewal_end_date": "2027-08-31",
+      "arr_usd": 1800000.0,
+      "proposed_renewal_arr_usd": 1872000.0,
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 2
+    },
+    "INV-0022": {
+      "invite_id": "INV-0022",
+      "account_id": "ACC-006",
+      "account_name": "Caribe Link PR",
+      "owner_seller_id": "SLR-003",
+      "owner_seller_name": "Diego Herrera",
+      "title": "Caribe Link PR x Aurora CX Cloud \u2013 Quarterly business review",
+      "meeting_start_local": "2027-08-13T13:00:00-06:00",
+      "meeting_start_ts": "2027-08-13T19:00:00.000Z",
+      "meeting_date": "2027-08-13",
+      "duration_min": 45,
+      "location": "Video call",
+      "agenda": "Review contact-center KPIs, adoption and roadmap for the coming quarter.",
+      "organizer_role": "Director of Customer Retention",
+      "customer_attendees": [
+        {
+          "name": "Carolina Molina",
+          "role": "Director of Customer Retention",
+          "optional": false
+        },
+        {
+          "name": "Oscar Salazar",
+          "role": "Contact Center Analyst",
+          "optional": false
+        },
+        {
+          "name": "Miguel Bravo",
+          "role": "Workforce Management Lead",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 3,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 220,
+      "days_to_renewal": 238,
+      "renewal_end_date": "2027-08-31",
+      "arr_usd": 1800000.0,
+      "proposed_renewal_arr_usd": 1872000.0,
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 3
+    },
+    "INV-0025": {
+      "invite_id": "INV-0025",
+      "account_id": "ACC-007",
+      "account_name": "Sierra Wireless PE",
+      "owner_seller_id": "SLR-001",
+      "owner_seller_name": "Carlos Mendoza",
+      "title": "Sierra Wireless PE x Aurora CX Cloud \u2013 Executive sponsor sync",
+      "meeting_start_local": "2027-01-25T09:00:00-06:00",
+      "meeting_start_ts": "2027-01-25T15:00:00.000Z",
+      "meeting_date": "2027-01-25",
+      "duration_min": 30,
+      "location": "Video call",
+      "agenda": "Executive alignment on value delivered and priorities ahead of renewal.",
+      "organizer_role": "Head of Contact Center Operations",
+      "customer_attendees": [
+        {
+          "name": "Alberto Gomez",
+          "role": "Head of Contact Center Operations",
+          "optional": false
+        },
+        {
+          "name": "Claudia Vargas",
+          "role": "Care Ops Supervisor",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 2,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 20,
+      "days_to_renewal": 85,
+      "renewal_end_date": "2027-03-31",
+      "arr_usd": 750000.0,
+      "proposed_renewal_arr_usd": 772500.0,
+      "competitor_name": "Nimbus Contact",
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 1
+    },
+    "INV-0027": {
+      "invite_id": "INV-0027",
+      "account_id": "ACC-007",
+      "account_name": "Sierra Wireless PE",
+      "owner_seller_id": "SLR-001",
+      "owner_seller_name": "Carlos Mendoza",
+      "title": "Sierra Wireless PE x Aurora CX Cloud \u2013 Retention metrics review",
+      "meeting_start_local": "2027-02-15T11:00:00-06:00",
+      "meeting_start_ts": "2027-02-15T17:00:00.000Z",
+      "meeting_date": "2027-02-15",
+      "duration_min": 60,
+      "location": "Video call",
+      "agenda": "Review save-desk performance, repeat contacts and open pain points.",
+      "organizer_role": "Head of Contact Center Operations",
+      "customer_attendees": [
+        {
+          "name": "Alberto Gomez",
+          "role": "Head of Contact Center Operations",
+          "optional": false
+        },
+        {
+          "name": "Claudia Vargas",
+          "role": "Care Ops Supervisor",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 2,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 41,
+      "days_to_renewal": 85,
+      "renewal_end_date": "2027-03-31",
+      "arr_usd": 750000.0,
+      "proposed_renewal_arr_usd": 772500.0,
+      "competitor_name": "Nimbus Contact",
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 2
+    },
+    "INV-0026": {
+      "invite_id": "INV-0026",
+      "account_id": "ACC-007",
+      "account_name": "Sierra Wireless PE",
+      "owner_seller_id": "SLR-001",
+      "owner_seller_name": "Carlos Mendoza",
+      "title": "Sierra Wireless PE x Aurora CX Cloud \u2013 Agent assist roadmap check-in",
+      "meeting_start_local": "2027-02-24T09:00:00-06:00",
+      "meeting_start_ts": "2027-02-24T15:00:00.000Z",
+      "meeting_date": "2027-02-24",
+      "duration_min": 60,
+      "location": "Video call",
+      "agenda": "Discuss agent-assist adoption, coaching and next rollout wave.",
+      "organizer_role": "Head of Contact Center Operations",
+      "customer_attendees": [
+        {
+          "name": "Alberto Gomez",
+          "role": "Head of Contact Center Operations",
+          "optional": false
+        },
+        {
+          "name": "Claudia Vargas",
+          "role": "Care Ops Supervisor",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 2,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 50,
+      "days_to_renewal": 85,
+      "renewal_end_date": "2027-03-31",
+      "arr_usd": 750000.0,
+      "proposed_renewal_arr_usd": 772500.0,
+      "competitor_name": "Nimbus Contact",
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 3
+    },
+    "INV-0024": {
+      "invite_id": "INV-0024",
+      "account_id": "ACC-007",
+      "account_name": "Sierra Wireless PE",
+      "owner_seller_id": "SLR-001",
+      "owner_seller_name": "Carlos Mendoza",
+      "title": "Sierra Wireless PE x Aurora CX Cloud \u2013 Executive sponsor sync",
+      "meeting_start_local": "2027-03-15T09:30:00-06:00",
+      "meeting_start_ts": "2027-03-15T15:30:00.000Z",
+      "meeting_date": "2027-03-15",
+      "duration_min": 60,
+      "location": "Video call",
+      "agenda": "Executive alignment on value delivered and priorities ahead of renewal.",
+      "organizer_role": "Head of Contact Center Operations",
+      "customer_attendees": [
+        {
+          "name": "Alberto Gomez",
+          "role": "Head of Contact Center Operations",
+          "optional": false
+        },
+        {
+          "name": "Claudia Vargas",
+          "role": "Care Ops Supervisor",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 2,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 69,
+      "days_to_renewal": 85,
+      "renewal_end_date": "2027-03-31",
+      "arr_usd": 750000.0,
+      "proposed_renewal_arr_usd": 772500.0,
+      "competitor_name": "Nimbus Contact",
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 4
+    },
+    "INV-0029": {
+      "invite_id": "INV-0029",
+      "account_id": "ACC-008",
+      "account_name": "Costa Datos CR",
+      "owner_seller_id": "SLR-010",
+      "owner_seller_name": "Rodrigo Lamas",
+      "title": "Costa Datos CR x Aurora CX Cloud \u2013 Renewal planning session",
+      "meeting_start_local": "2027-02-10T15:00:00-06:00",
+      "meeting_start_ts": "2027-02-10T21:00:00.000Z",
+      "meeting_date": "2027-02-10",
+      "duration_min": 30,
+      "location": "Video call",
+      "agenda": "Align on renewal scope, success metrics and commercial timeline.",
+      "organizer_role": "Director of Customer Retention",
+      "customer_attendees": [
+        {
+          "name": "Paula Ibarra",
+          "role": "Director of Customer Retention",
+          "optional": false
+        },
+        {
+          "name": "Miguel Cordero",
+          "role": "CX Operations Manager",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 2,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 36,
+      "days_to_renewal": 268,
+      "renewal_end_date": "2027-09-30",
+      "arr_usd": 3500000.0,
+      "proposed_renewal_arr_usd": 3570000.0,
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 1
+    },
+    "INV-0028": {
+      "invite_id": "INV-0028",
+      "account_id": "ACC-008",
+      "account_name": "Costa Datos CR",
+      "owner_seller_id": "SLR-010",
+      "owner_seller_name": "Rodrigo Lamas",
+      "title": "Costa Datos CR x Aurora CX Cloud \u2013 Agent assist roadmap check-in",
+      "meeting_start_local": "2027-06-07T13:30:00-06:00",
+      "meeting_start_ts": "2027-06-07T19:30:00.000Z",
+      "meeting_date": "2027-06-07",
+      "duration_min": 30,
+      "location": "Video call",
+      "agenda": "Discuss agent-assist adoption, coaching and next rollout wave.",
+      "organizer_role": "Director of Customer Retention",
+      "customer_attendees": [
+        {
+          "name": "Paula Ibarra",
+          "role": "Director of Customer Retention",
+          "optional": false
+        },
+        {
+          "name": "Miguel Cordero",
+          "role": "CX Operations Manager",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 2,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 153,
+      "days_to_renewal": 268,
+      "renewal_end_date": "2027-09-30",
+      "arr_usd": 3500000.0,
+      "proposed_renewal_arr_usd": 3570000.0,
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 2
+    },
+    "INV-0030": {
+      "invite_id": "INV-0030",
+      "account_id": "ACC-008",
+      "account_name": "Costa Datos CR",
+      "owner_seller_id": "SLR-010",
+      "owner_seller_name": "Rodrigo Lamas",
+      "title": "Costa Datos CR x Aurora CX Cloud \u2013 IVR and self-service optimization",
+      "meeting_start_local": "2027-07-12T11:00:00-06:00",
+      "meeting_start_ts": "2027-07-12T17:00:00.000Z",
+      "meeting_date": "2027-07-12",
+      "duration_min": 60,
+      "location": "Video call",
+      "agenda": "Review IVR containment, transfer paths and self-service journeys.",
+      "organizer_role": "Director of Customer Retention",
+      "customer_attendees": [
+        {
+          "name": "Paula Ibarra",
+          "role": "Director of Customer Retention",
+          "optional": false
+        },
+        {
+          "name": "Miguel Cordero",
+          "role": "CX Operations Manager",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 2,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 188,
+      "days_to_renewal": 268,
+      "renewal_end_date": "2027-09-30",
+      "arr_usd": 3500000.0,
+      "proposed_renewal_arr_usd": 3570000.0,
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 3
+    },
+    "INV-0033": {
+      "invite_id": "INV-0033",
+      "account_id": "ACC-009",
+      "account_name": "Metro Fibra AR",
+      "owner_seller_id": "SLR-004",
+      "owner_seller_name": "Maria Santos",
+      "title": "Metro Fibra AR x Aurora CX Cloud \u2013 Quarterly business review",
+      "meeting_start_local": "2027-02-08T15:30:00-06:00",
+      "meeting_start_ts": "2027-02-08T21:30:00.000Z",
+      "meeting_date": "2027-02-08",
+      "duration_min": 45,
+      "location": "Video call",
+      "agenda": "Review contact-center KPIs, adoption and roadmap for the coming quarter.",
+      "organizer_role": "Director of Customer Retention",
+      "customer_attendees": [
+        {
+          "name": "Felipe Estrada",
+          "role": "Director of Customer Retention",
+          "optional": false
+        },
+        {
+          "name": "Raul Flores",
+          "role": "Workforce Management Lead",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 2,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 34,
+      "days_to_renewal": 115,
+      "renewal_end_date": "2027-04-30",
+      "arr_usd": 2200000.0,
+      "proposed_renewal_arr_usd": 2266000.0,
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 1
+    },
+    "INV-0031": {
+      "invite_id": "INV-0031",
+      "account_id": "ACC-009",
+      "account_name": "Metro Fibra AR",
+      "owner_seller_id": "SLR-004",
+      "owner_seller_name": "Maria Santos",
+      "title": "Metro Fibra AR x Aurora CX Cloud \u2013 Retention metrics review",
+      "meeting_start_local": "2027-03-12T09:30:00-06:00",
+      "meeting_start_ts": "2027-03-12T15:30:00.000Z",
+      "meeting_date": "2027-03-12",
+      "duration_min": 60,
+      "location": "Video call",
+      "agenda": "Review save-desk performance, repeat contacts and open pain points.",
+      "organizer_role": "Director of Customer Retention",
+      "customer_attendees": [
+        {
+          "name": "Felipe Estrada",
+          "role": "Director of Customer Retention",
+          "optional": false
+        },
+        {
+          "name": "Raul Flores",
+          "role": "Workforce Management Lead",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 2,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 66,
+      "days_to_renewal": 115,
+      "renewal_end_date": "2027-04-30",
+      "arr_usd": 2200000.0,
+      "proposed_renewal_arr_usd": 2266000.0,
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 2
+    },
+    "INV-0032": {
+      "invite_id": "INV-0032",
+      "account_id": "ACC-009",
+      "account_name": "Metro Fibra AR",
+      "owner_seller_id": "SLR-004",
+      "owner_seller_name": "Maria Santos",
+      "title": "Metro Fibra AR x Aurora CX Cloud \u2013 IVR and self-service optimization",
+      "meeting_start_local": "2027-03-15T10:30:00-06:00",
+      "meeting_start_ts": "2027-03-15T16:30:00.000Z",
+      "meeting_date": "2027-03-15",
+      "duration_min": 60,
+      "location": "Video call",
+      "agenda": "Review IVR containment, transfer paths and self-service journeys.",
+      "organizer_role": "Director of Customer Retention",
+      "customer_attendees": [
+        {
+          "name": "Felipe Estrada",
+          "role": "Director of Customer Retention",
+          "optional": false
+        },
+        {
+          "name": "Raul Flores",
+          "role": "Workforce Management Lead",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 2,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 69,
+      "days_to_renewal": 115,
+      "renewal_end_date": "2027-04-30",
+      "arr_usd": 2200000.0,
+      "proposed_renewal_arr_usd": 2266000.0,
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 3
+    },
+    "INV-0034": {
+      "invite_id": "INV-0034",
+      "account_id": "ACC-010",
+      "account_name": "Istmo Comunicaciones",
+      "owner_seller_id": "SLR-002",
+      "owner_seller_name": "Ana Rivera",
+      "title": "Istmo Comunicaciones x Aurora CX Cloud \u2013 Renewal planning session",
+      "meeting_start_local": "2027-01-15T09:30:00-06:00",
+      "meeting_start_ts": "2027-01-15T15:30:00.000Z",
+      "meeting_date": "2027-01-15",
+      "duration_min": 60,
+      "location": "Video call",
+      "agenda": "Align on renewal scope, success metrics and commercial timeline.",
+      "organizer_role": "Head of Contact Center Operations",
+      "customer_attendees": [
+        {
+          "name": "Paula Torres",
+          "role": "Head of Contact Center Operations",
+          "optional": false
+        },
+        {
+          "name": "Lucia Cordero",
+          "role": "Contact Center Analyst",
+          "optional": false
+        },
+        {
+          "name": "Andres Salazar",
+          "role": "Care Ops Supervisor",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 3,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 10,
+      "days_to_renewal": 176,
+      "renewal_end_date": "2027-06-30",
+      "arr_usd": 1600000.0,
+      "proposed_renewal_arr_usd": 1640000.0,
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 1
+    },
+    "INV-0035": {
+      "invite_id": "INV-0035",
+      "account_id": "ACC-010",
+      "account_name": "Istmo Comunicaciones",
+      "owner_seller_id": "SLR-002",
+      "owner_seller_name": "Ana Rivera",
+      "title": "Istmo Comunicaciones x Aurora CX Cloud \u2013 IVR and self-service optimization",
+      "meeting_start_local": "2027-04-23T15:00:00-06:00",
+      "meeting_start_ts": "2027-04-23T21:00:00.000Z",
+      "meeting_date": "2027-04-23",
+      "duration_min": 45,
+      "location": "Video call",
+      "agenda": "Review IVR containment, transfer paths and self-service journeys.",
+      "organizer_role": "Head of Contact Center Operations",
+      "customer_attendees": [
+        {
+          "name": "Paula Torres",
+          "role": "Head of Contact Center Operations",
+          "optional": false
+        },
+        {
+          "name": "Lucia Cordero",
+          "role": "Contact Center Analyst",
+          "optional": false
+        },
+        {
+          "name": "Andres Salazar",
+          "role": "Care Ops Supervisor",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 3,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 108,
+      "days_to_renewal": 176,
+      "renewal_end_date": "2027-06-30",
+      "arr_usd": 1600000.0,
+      "proposed_renewal_arr_usd": 1640000.0,
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 2
+    },
+    "INV-0038": {
+      "invite_id": "INV-0038",
+      "account_id": "ACC-011",
+      "account_name": "Altiplano Telecom BO",
+      "owner_seller_id": "SLR-003",
+      "owner_seller_name": "Diego Herrera",
+      "title": "Altiplano Telecom BO x Aurora CX Cloud \u2013 Quarterly business review",
+      "meeting_start_local": "2027-02-12T10:00:00-06:00",
+      "meeting_start_ts": "2027-02-12T16:00:00.000Z",
+      "meeting_date": "2027-02-12",
+      "duration_min": 45,
+      "location": "Video call",
+      "agenda": "Review contact-center KPIs, adoption and roadmap for the coming quarter.",
+      "organizer_role": "Director of CX",
+      "customer_attendees": [
+        {
+          "name": "Sebastian Castro",
+          "role": "Director of CX",
+          "optional": false
+        },
+        {
+          "name": "Sebastian Cruz",
+          "role": "Workforce Management Lead",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 2,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 38,
+      "days_to_renewal": 238,
+      "renewal_end_date": "2027-08-31",
+      "arr_usd": 2400000.0,
+      "proposed_renewal_arr_usd": 2484000.0,
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 1
+    },
+    "INV-0037": {
+      "invite_id": "INV-0037",
+      "account_id": "ACC-011",
+      "account_name": "Altiplano Telecom BO",
+      "owner_seller_id": "SLR-003",
+      "owner_seller_name": "Diego Herrera",
+      "title": "Altiplano Telecom BO x Aurora CX Cloud \u2013 Executive sponsor sync",
+      "meeting_start_local": "2027-04-05T10:00:00-06:00",
+      "meeting_start_ts": "2027-04-05T16:00:00.000Z",
+      "meeting_date": "2027-04-05",
+      "duration_min": 60,
+      "location": "Video call",
+      "agenda": "Executive alignment on value delivered and priorities ahead of renewal.",
+      "organizer_role": "Director of CX",
+      "customer_attendees": [
+        {
+          "name": "Sebastian Castro",
+          "role": "Director of CX",
+          "optional": false
+        },
+        {
+          "name": "Sebastian Cruz",
+          "role": "Workforce Management Lead",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 2,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 90,
+      "days_to_renewal": 238,
+      "renewal_end_date": "2027-08-31",
+      "arr_usd": 2400000.0,
+      "proposed_renewal_arr_usd": 2484000.0,
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 2
+    },
+    "INV-0036": {
+      "invite_id": "INV-0036",
+      "account_id": "ACC-011",
+      "account_name": "Altiplano Telecom BO",
+      "owner_seller_id": "SLR-003",
+      "owner_seller_name": "Diego Herrera",
+      "title": "Altiplano Telecom BO x Aurora CX Cloud \u2013 Quarterly business review",
+      "meeting_start_local": "2027-06-02T15:00:00-06:00",
+      "meeting_start_ts": "2027-06-02T21:00:00.000Z",
+      "meeting_date": "2027-06-02",
+      "duration_min": 30,
+      "location": "Video call",
+      "agenda": "Review contact-center KPIs, adoption and roadmap for the coming quarter.",
+      "organizer_role": "Director of CX",
+      "customer_attendees": [
+        {
+          "name": "Sebastian Castro",
+          "role": "Director of CX",
+          "optional": false
+        },
+        {
+          "name": "Sebastian Cruz",
+          "role": "Workforce Management Lead",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 2,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 148,
+      "days_to_renewal": 238,
+      "renewal_end_date": "2027-08-31",
+      "arr_usd": 2400000.0,
+      "proposed_renewal_arr_usd": 2484000.0,
+      "data_sufficiency": "sufficient",
+      "meeting_seq_for_account": 3
+    },
+    "INV-0039": {
+      "invite_id": "INV-0039",
+      "account_id": "ACC-012",
+      "account_name": "Selva Net EC",
+      "owner_seller_id": "SLR-005",
+      "owner_seller_name": "Luis Paredes",
+      "title": "Selva Net EC x Aurora CX Cloud \u2013 IVR and self-service optimization",
+      "meeting_start_local": "2027-04-19T16:00:00-06:00",
+      "meeting_start_ts": "2027-04-19T22:00:00.000Z",
+      "meeting_date": "2027-04-19",
+      "duration_min": 30,
+      "location": "Video call",
+      "agenda": "Review IVR containment, transfer paths and self-service journeys.",
+      "organizer_role": "Director of CX",
+      "customer_attendees": [
+        {
+          "name": "Mariana Mendez",
+          "role": "Director of CX",
+          "optional": false
+        },
+        {
+          "name": "Pedro Navarro",
+          "role": "CX Operations Manager",
+          "optional": false
+        }
+      ],
+      "customer_attendee_count": 2,
+      "vendor_attendee_count": 2,
+      "as_of_date": "2027-01-05",
+      "days_to_meeting": 104,
+      "days_to_renewal": 146,
+      "renewal_end_date": "2027-05-31",
+      "arr_usd": 150000.0,
+      "proposed_renewal_arr_usd": 153000.0,
+      "data_sufficiency": "insufficient",
+      "meeting_seq_for_account": 1
+    }
+  }
+}

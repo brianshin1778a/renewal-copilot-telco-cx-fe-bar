@@ -53,6 +53,7 @@ CREATE OR REFRESH MATERIALIZED VIEW silver.transcripts (
   CONSTRAINT call_date_not_null EXPECT (call_date IS NOT NULL) ON VIOLATION DROP ROW,
   CONSTRAINT non_empty_body EXPECT (transcript_text IS NOT NULL AND transcript_text <> '') ON VIOLATION DROP ROW
 )
-COMMENT 'Silver: one row per valid discovery/QBR call transcript with parsed header. Input for ai_query extraction in Phase 4. Rows failing validation are in silver.quarantine_transcripts.'
+COMMENT 'Silver: one row per valid discovery/QBR call transcript with parsed header. Input for ai_query extraction in Phase 4. Rows failing validation are in silver.quarantine_transcripts. Row filter: gold.fn_account_row_filter.'
+WITH ROW FILTER gold.fn_account_row_filter ON (account_id)
 AS SELECT * EXCEPT (raw_account_id, _quarantine_reason)
 FROM transcripts_validated;

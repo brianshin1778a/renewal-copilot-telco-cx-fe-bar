@@ -39,6 +39,7 @@ CREATE OR REFRESH MATERIALIZED VIEW silver.complaints (
   CONSTRAINT created_at_not_null EXPECT (created_at IS NOT NULL) ON VIOLATION DROP ROW,
   CONSTRAINT valid_category EXPECT (category IN ('billing_dispute', 'port_out_threat', 'outage_callback', 'transfer_loop', 'long_hold')) ON VIOLATION DROP ROW
 )
-COMMENT 'Silver: one row per valid customer complaint (contact-center cases, 12 months). Rows failing validation are in silver.quarantine_complaints.'
+COMMENT 'Silver: one row per valid customer complaint (contact-center cases, 12 months). Rows failing validation are in silver.quarantine_complaints. Row filter: gold.fn_account_row_filter.'
+WITH ROW FILTER gold.fn_account_row_filter ON (account_id)
 AS SELECT * EXCEPT (raw_account_id, _quarantine_reason)
 FROM complaints_validated;

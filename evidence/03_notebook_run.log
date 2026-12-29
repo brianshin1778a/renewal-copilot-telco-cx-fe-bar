@@ -1,0 +1,117 @@
+run started: 2026-12-29T23:53:53+00:00
+catalog: serverless_stable_vlngbx_catalog | pipeline_id: 7e8a9e0a-1efa-4d37-a6c9-d97659f22b37 | as_of_date: 2027-01-05
+repo root resolved: True | evidence dir: evidence/
+seller resolved: True | seller_hash: ecbdfd76
+
+== gold.seller_account_access ==
+role=OWNER              rows= 12 accounts= 12 users=  6
+seller_hash ecbdfd76 OWNER rows: ['ACC-001', 'ACC-003', 'ACC-005', 'ACC-008']
+sample (user shown as sha2 prefix):
+  ecbdfd76  ACC-001  OWNER
+  61eae850  ACC-002  OWNER
+  ecbdfd76  ACC-003  OWNER
+  20b3a3a9  ACC-004  OWNER
+  ecbdfd76  ACC-005  OWNER
+  a76a05b3  ACC-006  OWNER
+  61eae850  ACC-007  OWNER
+  ecbdfd76  ACC-008  OWNER
+  f5f2dd76  ACC-009  OWNER
+  20b3a3a9  ACC-010  OWNER
+  a76a05b3  ACC-011  OWNER
+  03d5d07e  ACC-012  OWNER
+function: gold.fn_account_row_filter created
+
+loaded baseline from evidence/03_kpi_baseline_phase2.json | captured_at: 2026-12-29T23:04:20+00:00
+baseline totals (rows / accounts):
+  gold.account_360            12 / 12   my accounts: 4 rows / 4 accounts
+  gold.upcoming_meetings      37 / 12   my accounts: 13 rows / 4 accounts
+  silver.transcripts          60 / 11   my accounts: 20 rows / 4 accounts
+  silver.complaints         2508 / 12   my accounts: 1090 rows / 4 accounts
+
+== Row filters (information_schema.row_filters) ==
+  gold.account_360         {'function': 'gold.fn_account_row_filter', 'on': 'account_id'}
+  gold.upcoming_meetings   {'function': 'gold.fn_account_row_filter', 'on': 'account_id'}
+  silver.transcripts       {'function': 'gold.fn_account_row_filter', 'on': 'account_id'}
+  silver.complaints        {'function': 'gold.fn_account_row_filter', 'on': 'account_id'}
+  other tables with a row filter: none
+
+== Tags (one statement each) ==
+  column gold.seller_account_access.user_email  class.email_address            applied
+  column silver.sellers.email                   class.email_address            applied
+  column silver.usage_history.user_email        class.email_address            applied
+  table  gold.seller_account_access             rc_project=renewal_copilot     applied
+  table  gold.seller_account_access             rc_layer=gold                  applied
+  table  gold.seller_account_access             rc_governance=access_mapping   applied
+  table  gold.account_360                       rc_project=renewal_copilot     applied
+  table  gold.account_360                       rc_layer=gold                  applied
+  table  gold.account_360                       rc_governance=row_filtered     applied
+  table  gold.upcoming_meetings                 rc_project=renewal_copilot     applied
+  table  gold.upcoming_meetings                 rc_layer=gold                  applied
+  table  gold.upcoming_meetings                 rc_governance=row_filtered     applied
+  table  silver.transcripts                     rc_project=renewal_copilot     applied
+  table  silver.transcripts                     rc_layer=silver                applied
+  table  silver.transcripts                     rc_governance=row_filtered     applied
+  table  silver.complaints                      rc_project=renewal_copilot     applied
+  table  silver.complaints                      rc_layer=silver                applied
+  table  silver.complaints                      rc_governance=row_filtered     applied
+read back: 15 rc_ table tags (expected 15), 3 class.email_address column tags (expected 3)
+  gold.seller_account_access.user_email: class.email_address (no value)
+  silver.sellers.email: class.email_address (no value)
+  silver.usage_history.user_email: class.email_address (no value)
+
+== Column-comment coverage ==
+  gold    77/77 columns = 100.0%
+  silver  38/150 columns = 25.3%
+  bronze  91/91 columns = 100.0%
+  gold tables below 100%: none
+  silver.complaints (row-filtered): 2/12
+  silver.transcripts (row-filtered): 2/11
+  tables without a table comment: none
+
+== Live proof (seller_hash ecbdfd76) ==
+table                            step1 me    step2 +leader    step3 removed   expected me / all
+gold.account_360               4 r /  4 a      12 r / 12 a       4 r /  4 a   4/4 , 12/12
+gold.upcoming_meetings        13 r /  4 a      37 r / 12 a      13 r /  4 a   13/4 , 37/12
+silver.transcripts            20 r /  4 a      60 r / 11 a      20 r /  4 a   20/4 , 60/11
+silver.complaints           1090 r /  4 a    2508 r / 12 a    1090 r /  4 a   1090/4 , 2508/12
+leader rows for me: step1 0 | step2 1 | step3 0
+note: silver.transcripts has 11 accounts in total because ACC-012 has no transcripts (abstain case).
+
+== KPI match vs Phase 2 baseline (full-row JSON equality) ==
+step1 account_360: {'visible': 4, 'matched': 4, 'mismatched': []} | upcoming_meetings: {'visible': 13, 'matched': 13, 'mismatched': []}
+step2 account_360: {'visible': 12, 'matched': 12, 'mismatched': []} | upcoming_meetings: {'visible': 37, 'matched': 37, 'mismatched': []}
+my accounts now (as seller):
+account_id     account_name  seats    arr_usd renewal_end_date proposed_renewal_arr_usd competitor_name competitor_quote_arr_usd  complaints_total complaints_6m_peak_month  complaints_6m_peak_count  repeat_rate_billing_dispute  transferred_rate  transfer_loop_rate  transcript_count data_sufficiency
+   ACC-001   Telco Norte MX    120  215000.00       2027-03-31                225750.00  Nimbus Contact                176300.00               400               2026-09-01                        99                       0.3333            0.4050              0.1300                 2       sufficient
+   ACC-003 Fibra Austral CL    800 1500000.00       2027-04-30               1560000.00        Helio CX               1275000.00               310               2026-07-01                        55                       0.4059            0.4226              0.1613                 7       sufficient
+   ACC-005  Onda Telecom BR   1500 2800000.00       2027-07-31               2870000.00            None                     None               230               2026-09-01                        23                       0.2917            0.2913              0.1087                 6       sufficient
+   ACC-008   Costa Datos CR   1800 3500000.00       2027-09-30               3570000.00            None                     None               150               2026-10-01                        15                       0.1064            0.1933              0.1000                 5       sufficient
+hero 6m trend: 2026-07:24, 2026-08:30, 2026-09:99, 2026-10:27, 2026-11:40, 2026-12:23
+
+== Acceptance checks ==
+[PASS] gold.account_360: step1 = my 4 accounts (4 rows), only my account ids
+[PASS] gold.account_360: step2 = all 12 accounts (12 rows)
+[PASS] gold.account_360: step3 = step1 again
+[PASS] gold.upcoming_meetings: step1 = my 4 accounts (13 rows), only my account ids
+[PASS] gold.upcoming_meetings: step2 = all 12 accounts (37 rows)
+[PASS] gold.upcoming_meetings: step3 = step1 again
+[PASS] silver.transcripts: step1 = my 4 accounts (20 rows), only my account ids
+[PASS] silver.transcripts: step2 = all 11 accounts (60 rows)
+[PASS] silver.transcripts: step3 = step1 again
+[PASS] silver.complaints: step1 = my 4 accounts (1090 rows), only my account ids
+[PASS] silver.complaints: step2 = all 12 accounts (2508 rows)
+[PASS] silver.complaints: step3 = step1 again
+[PASS] my 4 accounts: account_360 rows identical to Phase 2
+[PASS] my accounts: upcoming_meetings rows identical to Phase 2
+[PASS] leader view: all 12 account_360 rows identical to Phase 2
+[PASS] leader view: all 37 upcoming_meetings rows identical to Phase 2
+[PASS] hero ACC-001: 400 complaints, peak 2026-09 = 99
+[PASS] hero ACC-001: Telco Norte MX, 120 seats, 215000 ARR, end 2027-03-31, Nimbus Contact
+[PASS] ACC-012 is the only insufficient account (baseline)
+[PASS] row filters attached to all 4 tables
+[PASS] class.email_address applied to all 3 email columns (read back)
+[PASS] rc_ label tags applied to the 5 tables (15 tags, read back)
+[PASS] every gold column has a comment
+[PASS] every bronze/silver/gold table has a table comment
+24/24 PASS
+run finished: 2026-12-29T23:55:01+00:00

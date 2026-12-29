@@ -1,66 +1,75 @@
 -- Gold: one row per account combining renewal terms, product usage (adoption) KPIs and complaint KPIs.
 -- All date logic uses the pipeline parameter as_of_date (never current_date()) so later phases reuse the same date.
 -- 6-month trend window = the 6 full calendar months before the month of as_of_date (as_of 2027-01-05 -> Jul..Dec 2026).
+-- Governance (Phase 3): the published table carries WITH ROW FILTER gold.fn_account_row_filter ON (account_id).
+-- KPIs are computed in the pipeline-private view account_360_base from the unfiltered validated views
+-- (complaints_validated / transcripts_validated with _quarantine_reason IS NULL = exactly the rows in silver),
+-- so the numbers never depend on who runs the pipeline; only readers of the published table are filtered.
 CREATE OR REFRESH MATERIALIZED VIEW gold.account_360 (
-  account_id COMMENT 'Account identifier (ACC-nnn). Primary key.',
-  account_name COMMENT 'Fictional telecom customer name.',
-  country COMMENT 'Customer country.',
-  industry_segment COMMENT 'Telecom segment.',
-  region COMMENT 'Sales region.',
-  owner_seller_id COMMENT 'Owning seller id (join key for gold.seller_account_access).',
-  owner_seller_name COMMENT 'Owning seller display name (fictional).',
-  as_of_date COMMENT 'Fixed as-of date from pipeline parameter as_of_date; reference date for every days_to_* and window calculation.',
-  contract_start_date COMMENT 'Current contract start date.',
-  renewal_end_date COMMENT 'Current contract end (renewal) date.',
-  days_to_renewal COMMENT 'Days from as_of_date to renewal_end_date.',
-  term_years COMMENT 'Current contract term in years.',
-  arr_usd COMMENT 'Current ARR in USD.',
-  seats COMMENT 'Licensed agent seats.',
-  arr_per_seat_usd COMMENT 'Current ARR divided by seats.',
-  proposed_uplift_pct COMMENT 'Proposed renewal uplift in percent.',
-  proposed_renewal_arr_usd COMMENT 'ARR after the proposed uplift: arr_usd * (1 + proposed_uplift_pct/100).',
-  competitor_in_play COMMENT 'True when a competitor is quoting.',
-  competitor_name COMMENT 'Competitor name when in play.',
-  competitor_price_delta_pct COMMENT 'Competitor quote vs current ARR in percent (negative = cheaper).',
-  competitor_quote_arr_usd COMMENT 'Estimated competitor ARR: arr_usd * (1 + competitor_price_delta_pct/100).',
-  price_gap_vs_proposed_usd COMMENT 'proposed_renewal_arr_usd minus competitor_quote_arr_usd (positive = we are more expensive).',
-  agent_assist_adoption_pct COMMENT 'Usage KPI: Agent Assist adoption percent.',
-  ivr_containment_pct COMMENT 'Usage KPI: IVR containment percent.',
-  ivr_containment_trend COMMENT 'Usage KPI: IVR containment trend label.',
-  complaints_total COMMENT 'Complaints created before as_of_date (all history, 12 months).',
-  complaints_last_90d COMMENT 'Complaints created in the 90 days before as_of_date.',
-  repeat_contact_rate COMMENT 'Share (0-1) of complaints with repeat_contact_flag, all categories.',
-  repeat_rate_billing_dispute COMMENT 'Repeat-contact rate (0-1) for category billing_dispute.',
-  repeat_rate_port_out_threat COMMENT 'Repeat-contact rate (0-1) for category port_out_threat.',
-  repeat_rate_outage_callback COMMENT 'Repeat-contact rate (0-1) for category outage_callback.',
-  repeat_rate_transfer_loop COMMENT 'Repeat-contact rate (0-1) for category transfer_loop.',
-  repeat_rate_long_hold COMMENT 'Repeat-contact rate (0-1) for category long_hold.',
-  repeat_contact_rate_by_category COMMENT 'Map category -> repeat-contact rate (0-1), only categories with complaints.',
-  transfer_loop_rate COMMENT 'Share (0-1) of complaints in category transfer_loop.',
-  transferred_rate COMMENT 'Share (0-1) of complaints with transferred_flag (any category).',
-  resolution_rate COMMENT 'Share (0-1) of complaints with resolved_flag.',
-  open_or_escalated_count COMMENT 'Complaints with resolution_status open or escalated.',
-  avg_handle_time_sec COMMENT 'Average complaint handle time in seconds.',
-  complaint_trend_6m COMMENT 'Monthly complaint counts for the 6 full months before as_of_date, oldest first (month, complaints).',
-  complaints_6m_first_month COMMENT 'Complaints in the oldest month of the 6-month window.',
-  complaints_6m_last_month COMMENT 'Complaints in the most recent full month before as_of_date.',
-  complaint_trend_6m_pct_change COMMENT 'Percent change last vs first month of the window; null when the first month is 0.',
-  complaints_6m_peak_month COMMENT 'Month with the most complaints in the 6-month window.',
-  complaints_6m_peak_count COMMENT 'Complaint count in complaints_6m_peak_month.',
-  transcript_count COMMENT 'Number of call transcripts on file.',
-  last_call_date COMMENT 'Most recent transcript call date.',
-  has_renewal_record COMMENT 'True when a valid renewal contract exists in silver.renewals.',
-  data_sufficiency COMMENT 'sufficient / limited / insufficient; insufficient tells the agent to abstain.'
+  account_id STRING COMMENT 'Account identifier (ACC-nnn). Primary key.',
+  account_name STRING COMMENT 'Fictional telecom customer name.',
+  country STRING COMMENT 'Customer country.',
+  industry_segment STRING COMMENT 'Telecom segment.',
+  region STRING COMMENT 'Sales region.',
+  owner_seller_id STRING COMMENT 'Owning seller id (join key for gold.seller_account_access).',
+  owner_seller_name STRING COMMENT 'Owning seller display name (fictional).',
+  as_of_date DATE COMMENT 'Fixed as-of date from pipeline parameter as_of_date; reference date for every days_to_* and window calculation.',
+  contract_start_date DATE COMMENT 'Current contract start date.',
+  renewal_end_date DATE COMMENT 'Current contract end (renewal) date.',
+  days_to_renewal INT COMMENT 'Days from as_of_date to renewal_end_date.',
+  term_years INT COMMENT 'Current contract term in years.',
+  arr_usd DECIMAL(14,2) COMMENT 'Current ARR in USD.',
+  seats INT COMMENT 'Licensed agent seats.',
+  arr_per_seat_usd DECIMAL(15,2) COMMENT 'Current ARR divided by seats.',
+  proposed_uplift_pct DECIMAL(6,2) COMMENT 'Proposed renewal uplift in percent.',
+  proposed_renewal_arr_usd DECIMAL(14,2) COMMENT 'ARR after the proposed uplift: arr_usd * (1 + proposed_uplift_pct/100).',
+  competitor_in_play BOOLEAN COMMENT 'True when a competitor is quoting.',
+  competitor_name STRING COMMENT 'Competitor name when in play.',
+  competitor_price_delta_pct DECIMAL(6,2) COMMENT 'Competitor quote vs current ARR in percent (negative = cheaper).',
+  competitor_quote_arr_usd DECIMAL(14,2) COMMENT 'Estimated competitor ARR: arr_usd * (1 + competitor_price_delta_pct/100).',
+  price_gap_vs_proposed_usd DECIMAL(14,2) COMMENT 'proposed_renewal_arr_usd minus competitor_quote_arr_usd (positive = we are more expensive).',
+  agent_assist_adoption_pct DOUBLE COMMENT 'Usage KPI: Agent Assist adoption percent.',
+  ivr_containment_pct DOUBLE COMMENT 'Usage KPI: IVR containment percent.',
+  ivr_containment_trend STRING COMMENT 'Usage KPI: IVR containment trend label.',
+  complaints_total BIGINT COMMENT 'Complaints created before as_of_date (all history, 12 months).',
+  complaints_last_90d BIGINT COMMENT 'Complaints created in the 90 days before as_of_date.',
+  repeat_contact_rate DOUBLE COMMENT 'Share (0-1) of complaints with repeat_contact_flag, all categories.',
+  repeat_rate_billing_dispute DOUBLE COMMENT 'Repeat-contact rate (0-1) for category billing_dispute.',
+  repeat_rate_port_out_threat DOUBLE COMMENT 'Repeat-contact rate (0-1) for category port_out_threat.',
+  repeat_rate_outage_callback DOUBLE COMMENT 'Repeat-contact rate (0-1) for category outage_callback.',
+  repeat_rate_transfer_loop DOUBLE COMMENT 'Repeat-contact rate (0-1) for category transfer_loop.',
+  repeat_rate_long_hold DOUBLE COMMENT 'Repeat-contact rate (0-1) for category long_hold.',
+  repeat_contact_rate_by_category MAP<STRING, DOUBLE> COMMENT 'Map category -> repeat-contact rate (0-1), only categories with complaints.',
+  transfer_loop_rate DOUBLE COMMENT 'Share (0-1) of complaints in category transfer_loop.',
+  transferred_rate DOUBLE COMMENT 'Share (0-1) of complaints with transferred_flag (any category).',
+  resolution_rate DOUBLE COMMENT 'Share (0-1) of complaints with resolved_flag.',
+  open_or_escalated_count BIGINT COMMENT 'Complaints with resolution_status open or escalated.',
+  avg_handle_time_sec DOUBLE COMMENT 'Average complaint handle time in seconds.',
+  complaint_trend_6m ARRAY<STRUCT<month: DATE, complaints: BIGINT>> COMMENT 'Monthly complaint counts for the 6 full months before as_of_date, oldest first (month, complaints).',
+  complaints_6m_first_month BIGINT COMMENT 'Complaints in the oldest month of the 6-month window.',
+  complaints_6m_last_month BIGINT COMMENT 'Complaints in the most recent full month before as_of_date.',
+  complaint_trend_6m_pct_change DECIMAL(26,1) COMMENT 'Percent change last vs first month of the window; null when the first month is 0.',
+  complaints_6m_peak_month DATE COMMENT 'Month with the most complaints in the 6-month window.',
+  complaints_6m_peak_count BIGINT COMMENT 'Complaint count in complaints_6m_peak_month.',
+  transcript_count BIGINT COMMENT 'Number of call transcripts on file.',
+  last_call_date DATE COMMENT 'Most recent transcript call date.',
+  has_renewal_record BOOLEAN COMMENT 'True when a valid renewal contract exists in silver.renewals.',
+  data_sufficiency STRING COMMENT 'sufficient / limited / insufficient; insufficient tells the agent to abstain.'
 )
-COMMENT 'Gold: account 360 for renewal preparation (12 accounts): renewal terms, adoption KPIs, complaint KPIs (repeat-contact by category, transfer-loop rate, 6-month trend). Dates relative to the as_of_date pipeline parameter.'
-AS
+COMMENT 'Gold: account 360 for renewal preparation (12 accounts): renewal terms, adoption KPIs, complaint KPIs (repeat-contact by category, transfer-loop rate, 6-month trend). Dates relative to the as_of_date pipeline parameter. Row filter: gold.fn_account_row_filter (OWNER sees own accounts, ENABLEMENT_LEADER sees all).'
+WITH ROW FILTER gold.fn_account_row_filter ON (account_id)
+AS SELECT * FROM account_360_base;
+
+-- Pipeline-private, unfiltered account 360 (also used by gold.upcoming_meetings).
+CREATE TEMPORARY VIEW account_360_base AS
 WITH params AS (
   SELECT CAST(:as_of_date AS DATE) AS as_of_date
 ),
 cmp AS (
   SELECT c.*, p.as_of_date
-  FROM silver.complaints c CROSS JOIN params p
-  WHERE CAST(c.created_at AS DATE) < p.as_of_date
+  FROM complaints_validated c CROSS JOIN params p
+  WHERE c._quarantine_reason IS NULL
+    AND CAST(c.created_at AS DATE) < p.as_of_date
 ),
 cmp_kpi AS (
   SELECT
@@ -118,7 +127,7 @@ trend2 AS (
 ),
 tr AS (
   SELECT account_id, count(*) AS transcript_count, max(call_date) AS last_call_date
-  FROM silver.transcripts GROUP BY account_id
+  FROM transcripts_validated WHERE _quarantine_reason IS NULL GROUP BY account_id
 )
 SELECT
   a.account_id,
