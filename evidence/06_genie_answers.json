@@ -1,0 +1,1354 @@
+{
+  "phase": "06",
+  "generated_at": "2026-12-30T08:55:43+00:00",
+  "as_of_date": "2027-01-05",
+  "space": {
+    "title": "Renewal Copilot – Enablement Insights",
+    "space_id": "01f2042e221a19eaa04df17f0162965a",
+    "warehouse_id": "272cd4da1eae0685",
+    "action": "created",
+    "tables": [
+      "serverless_stable_vlngbx_catalog.gold.account_360",
+      "serverless_stable_vlngbx_catalog.gold.account_brief_context",
+      "serverless_stable_vlngbx_catalog.gold.account_play_matches",
+      "serverless_stable_vlngbx_catalog.gold.account_play_priority",
+      "serverless_stable_vlngbx_catalog.gold.fact_genie_usage",
+      "serverless_stable_vlngbx_catalog.gold.fact_seller_actions",
+      "serverless_stable_vlngbx_catalog.gold.transcript_insights",
+      "serverless_stable_vlngbx_catalog.gold.upcoming_meetings",
+      "serverless_stable_vlngbx_catalog.silver.complaints"
+    ],
+    "instructions": [
+      "For play ranking always use account_play_priority.priority_rank; ignore account_play_matches.match_rank.",
+      "Accepted NBA (accepted / approved next best action) = gold.fact_seller_actions.decision IN ('accepted','edited').",
+      "All relative windows ('next 90 days', 'this month', 'last 14 days', 'last 6 months') are measured from as_of_date, never current_date() or now(). as_of_date = (SELECT max(as_of_date) FROM serverless_stable_vlngbx_catalog.gold.account_360) (2027-01-05). next 90 days = between as_of_date and date_add(as_of_date, 90); last 14 days = on or after date_sub(as_of_date, 14); last 6 months = on or after add_months(as_of_date, -6); this month = from date_trunc('MONTH', as_of_date) to as_of_date; baseline = everything before this month.",
+      "Always exclude test rows: coalesce(notes, '') <> 'phase5_test' on gold.fact_seller_actions and gold.fact_genie_usage.",
+      "Label synthetic data: when a result uses gold.fact_seller_actions or gold.fact_genie_usage, include the is_synthetic column (or say whether the rows are synthetic).",
+      "Identify sellers only by seller_hash. Never show seller names, seller ids or email addresses (do not select owner_seller_name or owner_seller_id).",
+      "ARR at risk = sum(arr_usd) from gold.account_brief_context for risk_band IN ('high','medium'); risk tier = risk_band.",
+      "Whether an account has an accepted NBA comes only from gold.fact_seller_actions. For play-level outcome counts (accepted, edited, rejected) combine gold.fact_seller_actions.decision with the synthetic history in gold.fact_genie_usage (event_type nba_accepted / nba_edited / nba_rejected).",
+      "Renewals = accounts in gold.account_360 by renewal_end_date. Meeting invites = gold.upcoming_meetings (invite_id = gold.fact_seller_actions.meeting_id).",
+      "Discovery = gold.transcript_insights rows whose call_type contains 'discovery' (case-insensitive); a competitor is mentioned when size(competitor_mentions) > 0.",
+      "Sellers = personas AE and SC in gold.fact_genie_usage; using the copilot = any event in gold.fact_genie_usage. Genie questions = event_type 'genie_question'. Weeks = date_trunc('WEEK', event_ts).",
+      "Complaints are in silver.complaints (category, created_at); find an account by gold.account_360.account_name."
+    ],
+    "sample_questions": [
+      "Which renewals in the next 90 days have no accepted next best action?",
+      "Which accounts have a competitor mentioned in discovery?",
+      "What is the average time from meeting invite to an approved NBA this month versus baseline?",
+      "Which solution plays are rejected or edited most often?",
+      "Which sellers haven't used the copilot in the last 14 days?",
+      "What is total ARR at risk by risk tier?",
+      "Top complaint categories for Telco Norte MX over the last 6 months?",
+      "How many Genie questions were asked per week, by persona?"
+    ]
+  },
+  "governance": {
+    "leader_row": {
+      "leftover_at_start": 0,
+      "rows_at_end": 0,
+      "role": "ENABLEMENT_LEADER",
+      "account_id": "*"
+    },
+    "q6_as_seller": {
+      "accounts_visible": 4,
+      "genie": {
+        "status": "COMPLETED",
+        "sql": "SELECT\n  `risk_band` AS `risk_tier`,\n  SUM(`arr_usd`) AS `total_arr_at_risk`\nFROM `serverless_stable_vlngbx_catalog`.`gold`.`account_brief_context`\nWHERE `risk_band` IS NOT NULL\n  AND `arr_usd` IS NOT NULL\n  AND `risk_band` IN ('high', 'medium')\nGROUP BY `risk_band`\nORDER BY `risk_band`",
+        "description": "You want to see the total annual recurring revenue (ARR) at risk, broken down by risk tier, specifically for accounts classified as high or medium risk.",
+        "columns": [
+          "risk_tier",
+          "total_arr_at_risk"
+        ],
+        "rows": [
+          [
+            "high",
+            "1715000.00"
+          ]
+        ],
+        "text": "Would you like to see the total ARR at risk including all risk tiers, such as low and insufficient data, instead of just high and medium?",
+        "latency_s": 25.3,
+        "conversation_id": "01f2042e3480100c82063066adccf291",
+        "message_id": "01f2042e34e11a92862b43a10cf43a0c",
+        "total_row_count": 1
+      },
+      "ground_truth": {
+        "sql": "SELECT risk_band, count(*) AS accounts, sum(arr_usd) AS arr_at_risk_usd\nFROM serverless_stable_vlngbx_catalog.gold.account_brief_context WHERE risk_band IN ('high','medium')\nGROUP BY risk_band ORDER BY risk_band",
+        "verify_sql": "SELECT stack(2, 'high', sum(CASE WHEN risk_band = 'high' THEN arr_usd END), 'medium', sum(CASE WHEN risk_band = 'medium' THEN arr_usd END))\n       AS (risk_band, arr) FROM serverless_stable_vlngbx_catalog.gold.account_brief_context",
+        "rows": [
+          {
+            "risk_band": "high",
+            "accounts": 2,
+            "arr_at_risk_usd": 1715000.0
+          }
+        ],
+        "verified": true,
+        "verify_detail": "same answer from both SQLs"
+      },
+      "verdict": "PASS",
+      "reason": "ARR at risk per tier: all 1 ground-truth rows matched"
+    },
+    "q6_with_leader_row": {
+      "accounts_visible": 12,
+      "verdict": "PASS",
+      "see": "questions[id=6]"
+    }
+  },
+  "questions": [
+    {
+      "id": 1,
+      "question": "Which renewals in the next 90 days have no accepted next best action?",
+      "genie": {
+        "status": "COMPLETED",
+        "sql": "WITH latest_as_of AS (\n  SELECT MAX(`as_of_date`) AS `as_of_date`\n  FROM `serverless_stable_vlngbx_catalog`.`gold`.`account_360`\n), in_scope_renewals AS (\n  SELECT\n    a.`account_id`,\n    a.`account_name`,\n    a.`renewal_end_date`,\n    a.`days_to_renewal`,\n    a.`arr_usd`,\n    a.`proposed_renewal_arr_usd`\n  FROM `serverless_stable_vlngbx_catalog`.`gold`.`account_360` a\n  CROSS JOIN latest_as_of l\n  WHERE a.`as_of_date` = l.`as_of_date`\n    AND a.`renewal_end_date` IS NOT NULL\n    AND a.`renewal_end_date` BETWEEN l.`as_of_date` AND date_add(l.`as_of_date`, 90)\n), accepted_nba_accounts AS (\n  SELECT DISTINCT\n    f.`account_id`\n  FROM `serverless_stable_vlngbx_catalog`.`gold`.`fact_seller_actions` f\n  WHERE f.`account_id` IS NOT NULL\n    AND f.`decision` IN ('accepted', 'edited')\n    AND coalesce(f.`notes`, '') <> 'phase5_test'\n)\nSELECT\n  r.`account_id`,\n  r.`account_name`,\n  r.`renewal_end_date`,\n  r.`days_to_renewal`,\n  r.`arr_usd`,\n  r.`proposed_renewal_arr_usd`\nFROM in_scope_renewals r\nLEFT JOIN accepted_nba_accounts a\n  ON r.`account_id` = a.`account_id`\nWHERE a.`account_id` IS NULL\nORDER BY r.`renewal_end_date`, r.`account_name`",
+        "description": "You want to see the list of customer accounts with renewals coming up in the next 90 days that do not have any accepted next best action recorded.",
+        "columns": [
+          "account_id",
+          "account_name",
+          "renewal_end_date",
+          "days_to_renewal",
+          "arr_usd",
+          "proposed_renewal_arr_usd"
+        ],
+        "rows": [
+          [
+            "ACC-007",
+            "Sierra Wireless PE",
+            "2027-03-31",
+            "85",
+            "750000.00",
+            "772500.00"
+          ],
+          [
+            "ACC-001",
+            "Telco Norte MX",
+            "2027-03-31",
+            "85",
+            "215000.00",
+            "225750.00"
+          ]
+        ],
+        "text": "There are **2** renewals in the next 90 days with **no accepted next best action**. Both renew on **2027-03-31** and are **85 days** away, with **Sierra Wireless PE** at **$750,000 ARR** (proposed renewal **$772,500**) and **Telco Norte MX** at **$215,000 ARR** (proposed renewal **$225,750**); in this result set, Sierra Wireless PE is the larger renewal at risk of having no accepted action.",
+        "latency_s": 18.5,
+        "conversation_id": "01f2042e59ab1771b3d587d55be9753c",
+        "message_id": "01f2042e59b31355b52b943c4b1381c3",
+        "total_row_count": 2
+      },
+      "ground_truth": {
+        "sql": "SELECT a.account_id, a.account_name, a.renewal_end_date, a.arr_usd\nFROM serverless_stable_vlngbx_catalog.gold.account_360 a\nWHERE a.renewal_end_date BETWEEN a.as_of_date AND date_add(a.as_of_date, 90)\n  AND NOT EXISTS (SELECT 1 FROM serverless_stable_vlngbx_catalog.gold.fact_seller_actions f\n                  WHERE f.account_id = a.account_id AND f.decision IN ('accepted','edited') AND coalesce(f.notes, '') <> 'phase5_test')\nORDER BY a.renewal_end_date, a.account_id",
+        "verify_sql": "SELECT a.account_id FROM serverless_stable_vlngbx_catalog.gold.account_360 a\nLEFT ANTI JOIN (SELECT DISTINCT account_id FROM serverless_stable_vlngbx_catalog.gold.fact_seller_actions\n                WHERE decision IN ('accepted','edited') AND notes IS DISTINCT FROM 'phase5_test') d ON d.account_id = a.account_id\nWHERE datediff(a.renewal_end_date, a.as_of_date) BETWEEN 0 AND 90",
+        "rows": [
+          {
+            "account_id": "ACC-001",
+            "account_name": "Telco Norte MX",
+            "renewal_end_date": "2027-03-31",
+            "arr_usd": 215000.0
+          },
+          {
+            "account_id": "ACC-007",
+            "account_name": "Sierra Wireless PE",
+            "renewal_end_date": "2027-03-31",
+            "arr_usd": 750000.0
+          }
+        ],
+        "verified": true,
+        "verify_detail": "same answer from both SQLs"
+      },
+      "verdict": "PASS",
+      "reason": "accounts: all 2 ground-truth rows matched"
+    },
+    {
+      "id": 2,
+      "question": "Which accounts have a competitor mentioned in discovery?",
+      "genie": {
+        "status": "COMPLETED",
+        "sql": "SELECT\n  t.`account_id`,\n  a.`account_name`,\n  COUNT(*) AS `discovery_transcripts_with_competitor_mentions`\nFROM `serverless_stable_vlngbx_catalog`.`gold`.`transcript_insights` t\nINNER JOIN `serverless_stable_vlngbx_catalog`.`gold`.`account_360` a\n  ON t.`account_id` = a.`account_id`\nWHERE t.`call_type` IS NOT NULL\n  AND t.`call_type` ILIKE '%discovery%'\n  AND t.`competitor_mentions` IS NOT NULL\n  AND size(t.`competitor_mentions`) > 0\n  AND t.`account_id` IS NOT NULL\n  AND a.`account_name` IS NOT NULL\nGROUP BY t.`account_id`, a.`account_name`\nORDER BY a.`account_name`",
+        "description": "You want to see which accounts have at least one discovery call transcript where a competitor was mentioned, along with the count of such transcripts for each account.",
+        "columns": [
+          "account_id",
+          "account_name",
+          "discovery_transcripts_with_competitor_mentions"
+        ],
+        "rows": [
+          [
+            "ACC-003",
+            "Fibra Austral CL",
+            "1"
+          ],
+          [
+            "ACC-002",
+            "Red Movil Andina",
+            "3"
+          ],
+          [
+            "ACC-007",
+            "Sierra Wireless PE",
+            "1"
+          ],
+          [
+            "ACC-001",
+            "Telco Norte MX",
+            "1"
+          ]
+        ],
+        "text": "There are **4 accounts** with a competitor mentioned in discovery calls.\n- **Fibra Austral CL** — **1** discovery transcript with competitor mentions\n- **Red Movil Andina** — **3** discovery transcripts with competitor mentions\n- **Sierra Wireless PE** — **1** discovery transcript with competitor mentions\n- **Telco Norte MX** — **1** discovery transcript with competitor mentions\n\n**Red Movil Andina** stands out with the highest count, while the other **3 accounts** each have **1** such discovery transcript.",
+        "latency_s": 18.6,
+        "conversation_id": "01f2042e64a914ac9fef864d26ddd449",
+        "message_id": "01f2042e64b31dc6a1d7fbfc6f72a7ed",
+        "total_row_count": 4
+      },
+      "ground_truth": {
+        "sql": "SELECT t.account_id, a.account_name, array_sort(array_distinct(flatten(collect_list(t.competitor_mentions)))) AS competitors\nFROM serverless_stable_vlngbx_catalog.gold.transcript_insights t JOIN serverless_stable_vlngbx_catalog.gold.account_360 a ON a.account_id = t.account_id\nWHERE lower(t.call_type) LIKE '%discovery%' AND size(t.competitor_mentions) > 0\nGROUP BY t.account_id, a.account_name ORDER BY t.account_id",
+        "verify_sql": "SELECT DISTINCT account_id FROM serverless_stable_vlngbx_catalog.gold.transcript_insights LATERAL VIEW explode(competitor_mentions) x AS comp\nWHERE call_type ILIKE '%discovery%' AND trim(comp) <> ''",
+        "rows": [
+          {
+            "account_id": "ACC-001",
+            "account_name": "Telco Norte MX",
+            "competitors": [
+              "Nimbus Contact"
+            ]
+          },
+          {
+            "account_id": "ACC-002",
+            "account_name": "Red Movil Andina",
+            "competitors": [
+              "Vertex Voice"
+            ]
+          },
+          {
+            "account_id": "ACC-003",
+            "account_name": "Fibra Austral CL",
+            "competitors": [
+              "Helio CX"
+            ]
+          },
+          {
+            "account_id": "ACC-007",
+            "account_name": "Sierra Wireless PE",
+            "competitors": [
+              "Nimbus Contact"
+            ]
+          }
+        ],
+        "verified": true,
+        "verify_detail": "same answer from both SQLs"
+      },
+      "verdict": "PASS",
+      "reason": "accounts: all 4 ground-truth rows matched"
+    },
+    {
+      "id": 3,
+      "question": "What is the average time from meeting invite to an approved NBA this month versus baseline?",
+      "genie": {
+        "status": "COMPLETED",
+        "sql": "WITH `asof` AS ( SELECT MAX(`as_of_date`) AS `as_of_date` FROM `serverless_stable_vlngbx_catalog`.`gold`.`account_360` ), `approved_actions` AS ( SELECT CASE WHEN CAST(`decided_at` AS DATE) BETWEEN CAST(date_trunc('MONTH', `asof`.`as_of_date`) AS DATE) AND `asof`.`as_of_date` THEN 'this_month' WHEN CAST(`decided_at` AS DATE) < CAST(date_trunc('MONTH', `asof`.`as_of_date`) AS DATE) THEN 'baseline' END AS `period`, `is_synthetic`, try_divide(unix_timestamp(`decided_at`) - unix_timestamp(`generated_at`), 86400.0) AS `avg_days_elapsed` FROM `serverless_stable_vlngbx_catalog`.`gold`.`fact_seller_actions` CROSS JOIN `asof` WHERE coalesce(`notes`, '') <> 'phase5_test' AND `decision` IN ('accepted', 'edited') AND `meeting_id` IS NOT NULL AND `generated_at` IS NOT NULL AND `decided_at` IS NOT NULL ) SELECT `period`, `is_synthetic`, AVG(`avg_days_elapsed`) AS `avg_days_from_meeting_invite_to_approved_nba`, COUNT(*) AS `approved_nba_count` FROM `approved_actions` WHERE `period` IS NOT NULL GROUP BY `period`, `is_synthetic` ORDER BY CASE WHEN `period` = 'this_month' THEN 1 ELSE 2 END, `is_synthetic`",
+        "description": "You want to see the average number of days between when a meeting invite was generated and when the next best action (NBA) was approved, comparing this month to the baseline period before this month.",
+        "columns": [
+          "period",
+          "is_synthetic",
+          "avg_days_from_meeting_invite_to_approved_nba",
+          "approved_nba_count"
+        ],
+        "rows": [],
+        "text": "There were **0** approved NBAs with a meeting invite in the query results, so no average time this month or baseline can be reported from this data. Based on the returned data, there are **no non-test records** for either period, so there is no measurable invite-to-approval timing to compare.",
+        "latency_s": 41.7,
+        "conversation_id": "01f2042e6fc01adaa2cc00d70d5c29c5",
+        "message_id": "01f2042e6fca12fabffcb4118aa45222",
+        "total_row_count": 0
+      },
+      "ground_truth": {
+        "sql": "SELECT count(*) AS real_invite_decision_pairs,\n       avg((unix_timestamp(f.decided_at) - unix_timestamp(i.invite_created_at)) / 3600.0) AS avg_hours_invite_to_approved_nba\nFROM serverless_stable_vlngbx_catalog.gold.fact_seller_actions f JOIN serverless_stable_vlngbx_catalog.silver.invites i ON i.invite_id = f.meeting_id\nWHERE f.decision IN ('accepted','edited') AND coalesce(f.notes, '') <> 'phase5_test'",
+        "verify_sql": "SELECT count(*) AS n FROM serverless_stable_vlngbx_catalog.gold.fact_seller_actions\nWHERE decision IN ('accepted','edited') AND notes IS DISTINCT FROM 'phase5_test' AND meeting_id IS NOT NULL",
+        "rows": [
+          {
+            "real_invite_decision_pairs": 0,
+            "avg_hours_invite_to_approved_nba": null
+          }
+        ],
+        "verified": true,
+        "verify_detail": "same answer from both SQLs",
+        "info_reason": "No real invite -> decision pairs: the only decision in gold.fact_seller_actions is the excluded phase5_test row (0 pairs after the exclusion), so neither 'this month' nor the baseline can be computed. Re-ask after the Phase 7 end-to-end app run."
+      },
+      "verdict": "INFO",
+      "reason": "No real invite -> decision pairs: the only decision in gold.fact_seller_actions is the excluded phase5_test row (0 pairs after the exclusion), so neither 'this month' nor the baseline can be computed. Re-ask after the Phase 7 end-to-end app run."
+    },
+    {
+      "id": 4,
+      "question": "Which solution plays are rejected or edited most often?",
+      "genie": {
+        "status": "COMPLETED",
+        "sql": "WITH seller_outcomes AS (\n  SELECT\n    `play_id`,\n    CASE\n      WHEN `decision` = 'accepted' THEN 'accepted'\n      WHEN `decision` = 'edited' THEN 'edited'\n      WHEN `decision` = 'rejected' THEN 'rejected'\n    END AS `outcome`,\n    `is_synthetic`\n  FROM `serverless_stable_vlngbx_catalog`.`gold`.`fact_seller_actions`\n  WHERE coalesce(`notes`, '') <> 'phase5_test'\n    AND `play_id` IS NOT NULL\n    AND `decision` IN ('accepted', 'edited', 'rejected')\n),\nusage_outcomes AS (\n  SELECT\n    `play_id`,\n    CASE\n      WHEN `event_type` = 'nba_accepted' THEN 'accepted'\n      WHEN `event_type` = 'nba_edited' THEN 'edited'\n      WHEN `event_type` = 'nba_rejected' THEN 'rejected'\n    END AS `outcome`,\n    `is_synthetic`\n  FROM `serverless_stable_vlngbx_catalog`.`gold`.`fact_genie_usage`\n  WHERE coalesce(`notes`, '') <> 'phase5_test'\n    AND `play_id` IS NOT NULL\n    AND `event_type` IN ('nba_accepted', 'nba_edited', 'nba_rejected')\n),\ncombined AS (\n  SELECT `play_id`, `outcome`, `is_synthetic` FROM seller_outcomes\n  UNION ALL\n  SELECT `play_id`, `outcome`, `is_synthetic` FROM usage_outcomes\n),\nplay_counts AS (\n  SELECT\n    `play_id`,\n    SUM(CASE WHEN `outcome` = 'edited' THEN 1 ELSE 0 END) AS `edited_count`,\n    SUM(CASE WHEN `outcome` = 'rejected' THEN 1 ELSE 0 END) AS `rejected_count`,\n    SUM(CASE WHEN `outcome` IN ('edited', 'rejected') THEN 1 ELSE 0 END) AS `edited_or_rejected_count`,\n    SUM(CASE WHEN `is_synthetic` THEN 1 ELSE 0 END) AS `synthetic_rows`,\n    SUM(CASE WHEN NOT `is_synthetic` THEN 1 ELSE 0 END) AS `non_synthetic_rows`\n  FROM combined\n  GROUP BY `play_id`\n),\nranked AS (\n  SELECT\n    `play_id`,\n    `edited_count`,\n    `rejected_count`,\n    `edited_or_rejected_count`,\n    `synthetic_rows`,\n    `non_synthetic_rows`,\n    RANK() OVER (ORDER BY `edited_or_rejected_count` DESC) AS `rejection_edit_rank`\n  FROM play_counts\n)\nSELECT\n  `play_id`,\n  `edited_count`,\n  `rejected_count`,\n  `edited_or_rejected_count`,\n  `synthetic_rows`,\n  `non_synthetic_rows`,\n  `rejection_edit_rank`\nFROM ranked\nORDER BY `rejection_edit_rank`, `play_id`",
+        "description": "You want to see which solution plays are most often rejected or edited by sellers, combining real and synthetic data.",
+        "columns": [
+          "play_id",
+          "edited_count",
+          "rejected_count",
+          "edited_or_rejected_count",
+          "synthetic_rows",
+          "non_synthetic_rows",
+          "rejection_edit_rank"
+        ],
+        "rows": [
+          [
+            "P1",
+            "21",
+            "12",
+            "33",
+            "59",
+            "0",
+            "1"
+          ],
+          [
+            "P3",
+            "16",
+            "14",
+            "30",
+            "61",
+            "0",
+            "2"
+          ],
+          [
+            "P5",
+            "12",
+            "12",
+            "24",
+            "45",
+            "0",
+            "3"
+          ],
+          [
+            "P2",
+            "12",
+            "11",
+            "23",
+            "43",
+            "0",
+            "4"
+          ],
+          [
+            "P4",
+            "15",
+            "8",
+            "23",
+            "39",
+            "0",
+            "4"
+          ]
+        ],
+        "text": "All **5** plays shown are based on **synthetic** rows only, and the most often **edited or rejected** play is **P1** with **33** total (**21 edited**, **12 rejected**). Examples include:\n- **P1** — **33** edited or rejected (**21 edited**, **12 rejected**)\n- **P3** — **30** edited or rejected (**16 edited**, **14 rejected**)\n- **P5** — **24** edited or rejected (**12 edited**, **12 rejected**)\n- **P2** — **23** edited or rejected (**12 edited**, **11 rejected**)\n- **P4** — **23** edited or rejected (**15 edited**, **8 rejected**)\n\nAcross these results, **P1** and **P3** stand out clearly above the others, while **P2** and **P4** are tied.",
+        "latency_s": 26.3,
+        "conversation_id": "01f2042e88991fdaaed8221282b5849e",
+        "message_id": "01f2042e88a1144b9502b3af84a594d8",
+        "total_row_count": 5
+      },
+      "ground_truth": {
+        "sql": "WITH d AS (\n  SELECT play_id, CASE event_type WHEN 'nba_rejected' THEN 'rejected' ELSE 'edited' END AS decision, is_synthetic\n  FROM serverless_stable_vlngbx_catalog.gold.fact_genie_usage WHERE event_type IN ('nba_rejected','nba_edited') AND coalesce(notes, '') <> 'phase5_test'\n  UNION ALL\n  SELECT play_id, decision, is_synthetic FROM serverless_stable_vlngbx_catalog.gold.fact_seller_actions WHERE decision IN ('rejected','edited') AND coalesce(notes, '') <> 'phase5_test')\nSELECT d.play_id, p.play_name, count_if(d.decision = 'rejected') AS rejected, count_if(d.decision = 'edited') AS edited,\n       count(*) AS rejected_or_edited, bool_and(d.is_synthetic) AS all_synthetic\nFROM d JOIN serverless_stable_vlngbx_catalog.silver.plays p ON p.play_id = d.play_id\nGROUP BY d.play_id, p.play_name ORDER BY rejected_or_edited DESC, d.play_id",
+        "verify_sql": "SELECT play_id, count(*) AS n FROM (\n  SELECT play_id FROM serverless_stable_vlngbx_catalog.gold.fact_genie_usage WHERE event_type = 'nba_rejected' AND notes IS DISTINCT FROM 'phase5_test'\n  UNION ALL SELECT play_id FROM serverless_stable_vlngbx_catalog.gold.fact_genie_usage WHERE event_type = 'nba_edited' AND notes IS DISTINCT FROM 'phase5_test'\n  UNION ALL SELECT play_id FROM serverless_stable_vlngbx_catalog.gold.fact_seller_actions WHERE decision IN ('rejected','edited') AND notes IS DISTINCT FROM 'phase5_test')\nGROUP BY play_id",
+        "rows": [
+          {
+            "play_id": "P1",
+            "play_name": "First-Contact Resolution for Billing Disputes",
+            "rejected": 12,
+            "edited": 21,
+            "rejected_or_edited": 33,
+            "all_synthetic": true
+          },
+          {
+            "play_id": "P3",
+            "play_name": "Agent Assist for Save Desk",
+            "rejected": 14,
+            "edited": 16,
+            "rejected_or_edited": 30,
+            "all_synthetic": true
+          },
+          {
+            "play_id": "P5",
+            "play_name": "Competitive Renewal Defense: Value-Realized Review",
+            "rejected": 12,
+            "edited": 12,
+            "rejected_or_edited": 24,
+            "all_synthetic": true
+          },
+          {
+            "play_id": "P2",
+            "play_name": "Context-Preserving Transfers (IVR → Retention Desk)",
+            "rejected": 11,
+            "edited": 12,
+            "rejected_or_edited": 23,
+            "all_synthetic": true
+          },
+          {
+            "play_id": "P4",
+            "play_name": "Proactive Outage Notifications (Cost to Serve)",
+            "rejected": 8,
+            "edited": 15,
+            "rejected_or_edited": 23,
+            "all_synthetic": true
+          }
+        ],
+        "verified": true,
+        "verify_detail": "same answer from both SQLs"
+      },
+      "verdict": "PASS",
+      "reason": "total per play: all 5 ground-truth rows matched"
+    },
+    {
+      "id": 5,
+      "question": "Which sellers haven't used the copilot in the last 14 days?",
+      "genie": {
+        "status": "COMPLETED",
+        "sql": "WITH `params` AS (\n  SELECT MAX(`as_of_date`) AS `as_of_date`\n  FROM `serverless_stable_vlngbx_catalog`.`gold`.`account_360`\n),\n`all_sellers` AS (\n  SELECT DISTINCT `seller_hash`, `persona`, `is_synthetic`\n  FROM `serverless_stable_vlngbx_catalog`.`gold`.`fact_genie_usage`\n  WHERE `seller_hash` IS NOT NULL\n    AND `persona` IS NOT NULL\n    AND `persona` IN ('AE', 'SC')\n    AND COALESCE(`notes`, '') <> 'phase5_test'\n),\n`active_last_14d` AS (\n  SELECT DISTINCT `g`.`seller_hash`\n  FROM `serverless_stable_vlngbx_catalog`.`gold`.`fact_genie_usage` `g`\n  CROSS JOIN `params` `p`\n  WHERE `g`.`seller_hash` IS NOT NULL\n    AND `g`.`persona` IS NOT NULL\n    AND `g`.`persona` IN ('AE', 'SC')\n    AND COALESCE(`g`.`notes`, '') <> 'phase5_test'\n    AND CAST(`g`.`event_ts` AS DATE) BETWEEN DATE_SUB(`p`.`as_of_date`, 14) AND `p`.`as_of_date`\n)\nSELECT `s`.`seller_hash`, `s`.`persona`, `s`.`is_synthetic`\nFROM `all_sellers` `s`\nLEFT ANTI JOIN `active_last_14d` `a`\n  ON `s`.`seller_hash` = `a`.`seller_hash`\nORDER BY `s`.`persona`, `s`.`seller_hash`",
+        "description": "You want to see the sellers with personas AE and SC who have not used the copilot in the last 14 days leading up to the latest as_of_date.",
+        "columns": [
+          "seller_hash",
+          "persona",
+          "is_synthetic"
+        ],
+        "rows": [
+          [
+            "03d5d07e",
+            "AE",
+            "true"
+          ],
+          [
+            "a081de35",
+            "SC",
+            "true"
+          ]
+        ],
+        "text": "There are **2 sellers** in the data who have **not used the copilot in the last 14 days**, and **both are synthetic**.\n\n- **03d5d07e** — persona: **AE**, synthetic: **true**\n- **a081de35** — persona: **SC**, synthetic: **true**\n\nThis result spans **both seller personas** in the data, with **1 AE** and **1 SC** inactive over the last 14 days.",
+        "latency_s": 18.3,
+        "conversation_id": "01f2042e983d1a409f0958f4743034b9",
+        "message_id": "01f2042e984511d08433ad540f258cef",
+        "total_row_count": 2
+      },
+      "ground_truth": {
+        "sql": "SELECT seller_hash, max(persona) AS persona, max(event_ts) AS last_used_ts, bool_and(is_synthetic) AS all_synthetic\nFROM serverless_stable_vlngbx_catalog.gold.fact_genie_usage WHERE persona IN ('AE','SC') AND coalesce(notes, '') <> 'phase5_test'\nGROUP BY seller_hash HAVING max(event_ts) < date_sub((SELECT max(as_of_date) FROM serverless_stable_vlngbx_catalog.gold.account_360), 14) ORDER BY last_used_ts",
+        "verify_sql": "SELECT DISTINCT seller_hash FROM serverless_stable_vlngbx_catalog.gold.fact_genie_usage WHERE persona IN ('AE','SC') AND notes IS DISTINCT FROM 'phase5_test'\nEXCEPT\nSELECT DISTINCT seller_hash FROM serverless_stable_vlngbx_catalog.gold.fact_genie_usage\nWHERE persona IN ('AE','SC') AND notes IS DISTINCT FROM 'phase5_test' AND to_date(event_ts) >= date_sub((SELECT max(as_of_date) FROM serverless_stable_vlngbx_catalog.gold.account_360), 14)",
+        "rows": [
+          {
+            "seller_hash": "03d5d07e",
+            "persona": "AE",
+            "last_used_ts": "2026-12-11T16:15:13",
+            "all_synthetic": true
+          },
+          {
+            "seller_hash": "a081de35",
+            "persona": "SC",
+            "last_used_ts": "2026-12-11T17:24:12",
+            "all_synthetic": true
+          }
+        ],
+        "verified": true,
+        "verify_detail": "same answer from both SQLs"
+      },
+      "verdict": "PASS",
+      "reason": "sellers: all 2 ground-truth rows matched"
+    },
+    {
+      "id": 6,
+      "question": "What is total ARR at risk by risk tier?",
+      "genie": {
+        "status": "COMPLETED",
+        "sql": "SELECT `risk_band`, SUM(`arr_usd`) AS `total_arr_at_risk_usd`\nFROM `serverless_stable_vlngbx_catalog`.`gold`.`account_brief_context`\nWHERE `risk_band` IS NOT NULL\n  AND `risk_band` IN ('high', 'medium')\nGROUP BY `risk_band`\nORDER BY `total_arr_at_risk_usd` DESC",
+        "description": "You want to see the total annual recurring revenue (ARR) at risk, broken down by risk tier, specifically for accounts classified as high or medium risk.",
+        "columns": [
+          "risk_band",
+          "total_arr_at_risk_usd"
+        ],
+        "rows": [
+          [
+            "high",
+            "7265000.00"
+          ],
+          [
+            "medium",
+            "6400000.00"
+          ]
+        ],
+        "text": "Total ARR at risk is **$7,265,000** for the **high** risk tier and **$6,400,000** for the **medium** risk tier. The **high** tier has the larger amount at risk, by **$865,000**.",
+        "latency_s": 13.9,
+        "conversation_id": "01f2042ea325128e84f5b5557e10896b",
+        "message_id": "01f2042ea32c18aba9cd0db54f348a07",
+        "total_row_count": 2
+      },
+      "ground_truth": {
+        "sql": "SELECT risk_band, count(*) AS accounts, sum(arr_usd) AS arr_at_risk_usd\nFROM serverless_stable_vlngbx_catalog.gold.account_brief_context WHERE risk_band IN ('high','medium')\nGROUP BY risk_band ORDER BY risk_band",
+        "verify_sql": "SELECT stack(2, 'high', sum(CASE WHEN risk_band = 'high' THEN arr_usd END), 'medium', sum(CASE WHEN risk_band = 'medium' THEN arr_usd END))\n       AS (risk_band, arr) FROM serverless_stable_vlngbx_catalog.gold.account_brief_context",
+        "rows": [
+          {
+            "risk_band": "high",
+            "accounts": 4,
+            "arr_at_risk_usd": 7265000.0
+          },
+          {
+            "risk_band": "medium",
+            "accounts": 3,
+            "arr_at_risk_usd": 6400000.0
+          }
+        ],
+        "verified": true,
+        "verify_detail": "same answer from both SQLs"
+      },
+      "verdict": "PASS",
+      "reason": "ARR at risk per tier: all 2 ground-truth rows matched"
+    },
+    {
+      "id": 7,
+      "question": "Top complaint categories for Telco Norte MX over the last 6 months?",
+      "genie": {
+        "status": "COMPLETED",
+        "sql": "WITH `anchor` AS (\n  SELECT max(`as_of_date`) AS `as_of_date`\n  FROM `serverless_stable_vlngbx_catalog`.`gold`.`account_360`\n), `target_account` AS (\n  SELECT DISTINCT `account_id`, `account_name`\n  FROM `serverless_stable_vlngbx_catalog`.`gold`.`account_360`\n  WHERE `account_name` ILIKE '%Telco Norte MX%'\n)\nSELECT\n  ta.`account_name`,\n  c.`category`,\n  COUNT(*) AS `complaint_count`\nFROM `serverless_stable_vlngbx_catalog`.`silver`.`complaints` c\nINNER JOIN `target_account` ta\n  ON c.`account_id` = ta.`account_id`\nCROSS JOIN `anchor` a\nWHERE c.`category` IS NOT NULL\n  AND CAST(c.`created_at` AS DATE) >= add_months(a.`as_of_date`, -6)\n  AND CAST(c.`created_at` AS DATE) <= a.`as_of_date`\nGROUP BY ta.`account_name`, c.`category`\nORDER BY `complaint_count` DESC, c.`category` ASC",
+        "description": "You want to see the top complaint categories for the account named Telco Norte MX over the last 6 months.",
+        "columns": [
+          "account_name",
+          "category",
+          "complaint_count"
+        ],
+        "rows": [
+          [
+            "Telco Norte MX",
+            "outage_callback",
+            "102"
+          ],
+          [
+            "Telco Norte MX",
+            "billing_dispute",
+            "60"
+          ],
+          [
+            "Telco Norte MX",
+            "transfer_loop",
+            "30"
+          ],
+          [
+            "Telco Norte MX",
+            "port_out_threat",
+            "27"
+          ],
+          [
+            "Telco Norte MX",
+            "long_hold",
+            "20"
+          ]
+        ],
+        "text": "For **Telco Norte MX**, the top complaint categories in the last 6 months are:\n- **outage_callback** — **102** complaints\n- **billing_dispute** — **60** complaints\n- **transfer_loop** — **30** complaints\n- **port_out_threat** — **27** complaints\n- **long_hold** — **20** complaints\n\nAcross the 5 categories returned, **outage_callback** stands out clearly, with **42 more** complaints than **billing_dispute**, the next highest category.",
+        "latency_s": 19.2,
+        "conversation_id": "01f2042eab6815e8af05969403db68fc",
+        "message_id": "01f2042eab7016f681f3f930a01ed7e0",
+        "total_row_count": 5
+      },
+      "ground_truth": {
+        "sql": "SELECT c.category, count(*) AS complaints\nFROM serverless_stable_vlngbx_catalog.silver.complaints c JOIN serverless_stable_vlngbx_catalog.gold.account_360 a ON a.account_id = c.account_id\nWHERE a.account_name = 'Telco Norte MX' AND c.created_at >= add_months(a.as_of_date, -6)\nGROUP BY c.category ORDER BY complaints DESC, c.category",
+        "verify_sql": "SELECT category, count(*) AS n FROM serverless_stable_vlngbx_catalog.silver.complaints\nWHERE account_id = (SELECT account_id FROM serverless_stable_vlngbx_catalog.gold.account_360 WHERE account_name = 'Telco Norte MX')\n  AND to_date(created_at) >= add_months((SELECT max(as_of_date) FROM serverless_stable_vlngbx_catalog.gold.account_360), -6)\nGROUP BY category",
+        "rows": [
+          {
+            "category": "outage_callback",
+            "complaints": 102
+          },
+          {
+            "category": "billing_dispute",
+            "complaints": 60
+          },
+          {
+            "category": "transfer_loop",
+            "complaints": 30
+          },
+          {
+            "category": "port_out_threat",
+            "complaints": 27
+          },
+          {
+            "category": "long_hold",
+            "complaints": 20
+          }
+        ],
+        "verified": true,
+        "verify_detail": "same answer from both SQLs"
+      },
+      "verdict": "PASS",
+      "reason": "categories in order: all 5 ground-truth rows matched"
+    },
+    {
+      "id": 8,
+      "question": "How many Genie questions were asked per week, by persona?",
+      "genie": {
+        "status": "COMPLETED",
+        "sql": "SELECT DATE_TRUNC('WEEK', `event_ts`) AS `week_start`, `persona`, `is_synthetic`, COUNT(*) AS `genie_questions` FROM `serverless_stable_vlngbx_catalog`.`gold`.`fact_genie_usage` WHERE `event_type` = 'genie_question' AND COALESCE(`notes`, '') <> 'phase5_test' AND `event_ts` IS NOT NULL AND `persona` IS NOT NULL AND `is_synthetic` IS NOT NULL GROUP BY DATE_TRUNC('WEEK', `event_ts`), `persona`, `is_synthetic` ORDER BY `week_start`, `persona`, `is_synthetic`",
+        "description": "You want to see the number of Genie questions asked each week, broken down by user persona and whether the data is synthetic or real.",
+        "columns": [
+          "week_start",
+          "persona",
+          "is_synthetic",
+          "genie_questions"
+        ],
+        "rows": [
+          [
+            "2026-09-28T00:00:00.000Z",
+            "AE",
+            "true",
+            "21"
+          ],
+          [
+            "2026-09-28T00:00:00.000Z",
+            "ENABLEMENT_LEADER",
+            "true",
+            "9"
+          ],
+          [
+            "2026-09-28T00:00:00.000Z",
+            "SC",
+            "true",
+            "5"
+          ],
+          [
+            "2026-10-05T00:00:00.000Z",
+            "AE",
+            "true",
+            "24"
+          ],
+          [
+            "2026-10-05T00:00:00.000Z",
+            "ENABLEMENT_LEADER",
+            "true",
+            "12"
+          ],
+          [
+            "2026-10-05T00:00:00.000Z",
+            "SC",
+            "true",
+            "10"
+          ],
+          [
+            "2026-10-12T00:00:00.000Z",
+            "AE",
+            "true",
+            "22"
+          ],
+          [
+            "2026-10-12T00:00:00.000Z",
+            "ENABLEMENT_LEADER",
+            "true",
+            "9"
+          ],
+          [
+            "2026-10-12T00:00:00.000Z",
+            "SC",
+            "true",
+            "14"
+          ],
+          [
+            "2026-10-19T00:00:00.000Z",
+            "AE",
+            "true",
+            "26"
+          ],
+          [
+            "2026-10-19T00:00:00.000Z",
+            "ENABLEMENT_LEADER",
+            "true",
+            "11"
+          ],
+          [
+            "2026-10-19T00:00:00.000Z",
+            "SC",
+            "true",
+            "12"
+          ],
+          [
+            "2026-10-26T00:00:00.000Z",
+            "AE",
+            "true",
+            "29"
+          ],
+          [
+            "2026-10-26T00:00:00.000Z",
+            "ENABLEMENT_LEADER",
+            "true",
+            "8"
+          ],
+          [
+            "2026-10-26T00:00:00.000Z",
+            "SC",
+            "true",
+            "12"
+          ],
+          [
+            "2026-11-02T00:00:00.000Z",
+            "AE",
+            "true",
+            "22"
+          ],
+          [
+            "2026-11-02T00:00:00.000Z",
+            "ENABLEMENT_LEADER",
+            "true",
+            "9"
+          ],
+          [
+            "2026-11-02T00:00:00.000Z",
+            "SC",
+            "true",
+            "13"
+          ],
+          [
+            "2026-11-09T00:00:00.000Z",
+            "AE",
+            "true",
+            "22"
+          ],
+          [
+            "2026-11-09T00:00:00.000Z",
+            "ENABLEMENT_LEADER",
+            "true",
+            "9"
+          ],
+          [
+            "2026-11-09T00:00:00.000Z",
+            "SC",
+            "true",
+            "15"
+          ],
+          [
+            "2026-11-16T00:00:00.000Z",
+            "AE",
+            "true",
+            "31"
+          ],
+          [
+            "2026-11-16T00:00:00.000Z",
+            "ENABLEMENT_LEADER",
+            "true",
+            "7"
+          ],
+          [
+            "2026-11-16T00:00:00.000Z",
+            "SC",
+            "true",
+            "5"
+          ],
+          [
+            "2026-11-23T00:00:00.000Z",
+            "AE",
+            "true",
+            "28"
+          ],
+          [
+            "2026-11-23T00:00:00.000Z",
+            "ENABLEMENT_LEADER",
+            "true",
+            "11"
+          ],
+          [
+            "2026-11-23T00:00:00.000Z",
+            "SC",
+            "true",
+            "10"
+          ],
+          [
+            "2026-11-30T00:00:00.000Z",
+            "AE",
+            "true",
+            "22"
+          ],
+          [
+            "2026-11-30T00:00:00.000Z",
+            "ENABLEMENT_LEADER",
+            "true",
+            "7"
+          ],
+          [
+            "2026-11-30T00:00:00.000Z",
+            "SC",
+            "true",
+            "11"
+          ],
+          [
+            "2026-12-07T00:00:00.000Z",
+            "AE",
+            "true",
+            "26"
+          ],
+          [
+            "2026-12-07T00:00:00.000Z",
+            "ENABLEMENT_LEADER",
+            "true",
+            "13"
+          ],
+          [
+            "2026-12-07T00:00:00.000Z",
+            "SC",
+            "true",
+            "8"
+          ],
+          [
+            "2026-12-14T00:00:00.000Z",
+            "AE",
+            "true",
+            "18"
+          ],
+          [
+            "2026-12-14T00:00:00.000Z",
+            "ENABLEMENT_LEADER",
+            "true",
+            "7"
+          ],
+          [
+            "2026-12-14T00:00:00.000Z",
+            "SC",
+            "true",
+            "8"
+          ],
+          [
+            "2026-12-21T00:00:00.000Z",
+            "AE",
+            "true",
+            "29"
+          ],
+          [
+            "2026-12-21T00:00:00.000Z",
+            "ENABLEMENT_LEADER",
+            "true",
+            "11"
+          ],
+          [
+            "2026-12-21T00:00:00.000Z",
+            "SC",
+            "true",
+            "10"
+          ]
+        ],
+        "text": "These weekly Genie question counts are **all synthetic** and span **13 weeks** from **2026-09-28** to **2026-12-21**, broken out by persona. Examples include:\n- **2026-09-28:** **AE 21**, **ENABLEMENT_LEADER 9**, **SC 5**\n- **2026-10-26:** **AE 29**, **ENABLEMENT_LEADER 8**, **SC 12**\n- **2026-11-16:** **AE 31**, **ENABLEMENT_LEADER 7**, **SC 5**\n- **2026-12-07:** **AE 26**, **ENABLEMENT_LEADER 13**, **SC 8**\n- **2026-12-21:** **AE 29**, **ENABLEMENT_LEADER 11**, **SC 10**\nAcross all 39 weekly persona rows, **AE** asked the most questions every week, ranging from **18 to 31**, while **ENABLEMENT_LEADER** ranged from **7 to 13** and **SC** ranged from **5 to 15**.",
+        "latency_s": 19.0,
+        "conversation_id": "01f2042eb6db129ca582c6331083b574",
+        "message_id": "01f2042eb6e215dcaa6d1c7ca224dce5",
+        "total_row_count": 39
+      },
+      "ground_truth": {
+        "sql": "SELECT persona, to_date(date_trunc('WEEK', event_ts)) AS week_start, count(*) AS genie_questions, bool_and(is_synthetic) AS all_synthetic\nFROM serverless_stable_vlngbx_catalog.gold.fact_genie_usage WHERE event_type = 'genie_question' AND coalesce(notes, '') <> 'phase5_test'\nGROUP BY persona, to_date(date_trunc('WEEK', event_ts)) ORDER BY week_start, persona",
+        "verify_sql": "SELECT persona, weekofyear(event_ts) AS iso_week, count(*) AS n  -- ISO weeks start Monday; history is within 2026\nFROM serverless_stable_vlngbx_catalog.gold.fact_genie_usage WHERE event_type = 'genie_question' AND notes IS DISTINCT FROM 'phase5_test'\nGROUP BY 1, 2",
+        "rows": [
+          {
+            "persona": "AE",
+            "week_start": "2026-09-28",
+            "genie_questions": 21,
+            "all_synthetic": true
+          },
+          {
+            "persona": "ENABLEMENT_LEADER",
+            "week_start": "2026-09-28",
+            "genie_questions": 9,
+            "all_synthetic": true
+          },
+          {
+            "persona": "SC",
+            "week_start": "2026-09-28",
+            "genie_questions": 5,
+            "all_synthetic": true
+          },
+          {
+            "persona": "AE",
+            "week_start": "2026-10-05",
+            "genie_questions": 24,
+            "all_synthetic": true
+          },
+          {
+            "persona": "ENABLEMENT_LEADER",
+            "week_start": "2026-10-05",
+            "genie_questions": 12,
+            "all_synthetic": true
+          },
+          {
+            "persona": "SC",
+            "week_start": "2026-10-05",
+            "genie_questions": 10,
+            "all_synthetic": true
+          },
+          {
+            "persona": "AE",
+            "week_start": "2026-10-12",
+            "genie_questions": 22,
+            "all_synthetic": true
+          },
+          {
+            "persona": "ENABLEMENT_LEADER",
+            "week_start": "2026-10-12",
+            "genie_questions": 9,
+            "all_synthetic": true
+          },
+          {
+            "persona": "SC",
+            "week_start": "2026-10-12",
+            "genie_questions": 14,
+            "all_synthetic": true
+          },
+          {
+            "persona": "AE",
+            "week_start": "2026-10-19",
+            "genie_questions": 26,
+            "all_synthetic": true
+          },
+          {
+            "persona": "ENABLEMENT_LEADER",
+            "week_start": "2026-10-19",
+            "genie_questions": 11,
+            "all_synthetic": true
+          },
+          {
+            "persona": "SC",
+            "week_start": "2026-10-19",
+            "genie_questions": 12,
+            "all_synthetic": true
+          },
+          {
+            "persona": "AE",
+            "week_start": "2026-10-26",
+            "genie_questions": 29,
+            "all_synthetic": true
+          },
+          {
+            "persona": "ENABLEMENT_LEADER",
+            "week_start": "2026-10-26",
+            "genie_questions": 8,
+            "all_synthetic": true
+          },
+          {
+            "persona": "SC",
+            "week_start": "2026-10-26",
+            "genie_questions": 12,
+            "all_synthetic": true
+          },
+          {
+            "persona": "AE",
+            "week_start": "2026-11-02",
+            "genie_questions": 22,
+            "all_synthetic": true
+          },
+          {
+            "persona": "ENABLEMENT_LEADER",
+            "week_start": "2026-11-02",
+            "genie_questions": 9,
+            "all_synthetic": true
+          },
+          {
+            "persona": "SC",
+            "week_start": "2026-11-02",
+            "genie_questions": 13,
+            "all_synthetic": true
+          },
+          {
+            "persona": "AE",
+            "week_start": "2026-11-09",
+            "genie_questions": 22,
+            "all_synthetic": true
+          },
+          {
+            "persona": "ENABLEMENT_LEADER",
+            "week_start": "2026-11-09",
+            "genie_questions": 9,
+            "all_synthetic": true
+          },
+          {
+            "persona": "SC",
+            "week_start": "2026-11-09",
+            "genie_questions": 15,
+            "all_synthetic": true
+          },
+          {
+            "persona": "AE",
+            "week_start": "2026-11-16",
+            "genie_questions": 31,
+            "all_synthetic": true
+          },
+          {
+            "persona": "ENABLEMENT_LEADER",
+            "week_start": "2026-11-16",
+            "genie_questions": 7,
+            "all_synthetic": true
+          },
+          {
+            "persona": "SC",
+            "week_start": "2026-11-16",
+            "genie_questions": 5,
+            "all_synthetic": true
+          },
+          {
+            "persona": "AE",
+            "week_start": "2026-11-23",
+            "genie_questions": 28,
+            "all_synthetic": true
+          },
+          {
+            "persona": "ENABLEMENT_LEADER",
+            "week_start": "2026-11-23",
+            "genie_questions": 11,
+            "all_synthetic": true
+          },
+          {
+            "persona": "SC",
+            "week_start": "2026-11-23",
+            "genie_questions": 10,
+            "all_synthetic": true
+          },
+          {
+            "persona": "AE",
+            "week_start": "2026-11-30",
+            "genie_questions": 22,
+            "all_synthetic": true
+          },
+          {
+            "persona": "ENABLEMENT_LEADER",
+            "week_start": "2026-11-30",
+            "genie_questions": 7,
+            "all_synthetic": true
+          },
+          {
+            "persona": "SC",
+            "week_start": "2026-11-30",
+            "genie_questions": 11,
+            "all_synthetic": true
+          },
+          {
+            "persona": "AE",
+            "week_start": "2026-12-07",
+            "genie_questions": 26,
+            "all_synthetic": true
+          },
+          {
+            "persona": "ENABLEMENT_LEADER",
+            "week_start": "2026-12-07",
+            "genie_questions": 13,
+            "all_synthetic": true
+          },
+          {
+            "persona": "SC",
+            "week_start": "2026-12-07",
+            "genie_questions": 8,
+            "all_synthetic": true
+          },
+          {
+            "persona": "AE",
+            "week_start": "2026-12-14",
+            "genie_questions": 18,
+            "all_synthetic": true
+          },
+          {
+            "persona": "ENABLEMENT_LEADER",
+            "week_start": "2026-12-14",
+            "genie_questions": 7,
+            "all_synthetic": true
+          },
+          {
+            "persona": "SC",
+            "week_start": "2026-12-14",
+            "genie_questions": 8,
+            "all_synthetic": true
+          },
+          {
+            "persona": "AE",
+            "week_start": "2026-12-21",
+            "genie_questions": 29,
+            "all_synthetic": true
+          },
+          {
+            "persona": "ENABLEMENT_LEADER",
+            "week_start": "2026-12-21",
+            "genie_questions": 11,
+            "all_synthetic": true
+          },
+          {
+            "persona": "SC",
+            "week_start": "2026-12-21",
+            "genie_questions": 10,
+            "all_synthetic": true
+          }
+        ],
+        "verified": true,
+        "verify_detail": "same answer from both SQLs"
+      },
+      "verdict": "PASS",
+      "reason": "one row per persona and week: all 39 ground-truth rows matched"
+    }
+  ],
+  "summary": {
+    "pass": 7,
+    "fail": 0,
+    "info": 1,
+    "threshold": ">= 6 of 8 PASS",
+    "meets_threshold": true
+  },
+  "checks": [
+    {
+      "name": "first landing run (331423302514577) succeeded",
+      "status": "PASS",
+      "detail": "SUCCESS"
+    },
+    {
+      "name": "first landing inserted 1 / 1,071 rows",
+      "status": "PASS",
+      "detail": "fsa=1 fgu=1071"
+    },
+    {
+      "name": "space has the 9 configured tables incl. gold.account_play_priority",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "space instructions saved (all rules present)",
+      "status": "PASS",
+      "detail": "12 rules"
+    },
+    {
+      "name": "space sample questions = the 8 questions verbatim, in order",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "no temporary leader row before part 1",
+      "status": "PASS",
+      "detail": "leftover removed=0"
+    },
+    {
+      "name": "as seller: 4 accounts visible",
+      "status": "PASS",
+      "detail": "4 accounts"
+    },
+    {
+      "name": "Q6 ground truth verified (seller)",
+      "status": "PASS",
+      "detail": "same answer from both SQLs"
+    },
+    {
+      "name": "governance: Q6 as seller matches the 4-account ground truth",
+      "status": "PASS",
+      "detail": "ARR at risk per tier: all 1 ground-truth rows matched"
+    },
+    {
+      "name": "with leader row: 12 accounts visible",
+      "status": "PASS",
+      "detail": "12 accounts"
+    },
+    {
+      "name": "temporary leader row removed (0 at end)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "back to 4 visible accounts after cleanup",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q1 ground truth verified by second SQL",
+      "status": "PASS",
+      "detail": "same answer from both SQLs"
+    },
+    {
+      "name": "Q1 Genie SQL avoids current_date()/now()",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q1 Genie SQL excludes phase5_test",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q2 ground truth verified by second SQL",
+      "status": "PASS",
+      "detail": "same answer from both SQLs"
+    },
+    {
+      "name": "Q2 Genie SQL avoids current_date()/now()",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q3 ground truth verified by second SQL",
+      "status": "PASS",
+      "detail": "same answer from both SQLs"
+    },
+    {
+      "name": "Q3 Genie SQL avoids current_date()/now()",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q3 Genie SQL excludes phase5_test",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q4 ground truth verified by second SQL",
+      "status": "PASS",
+      "detail": "same answer from both SQLs"
+    },
+    {
+      "name": "Q4 Genie SQL avoids current_date()/now()",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q4 Genie SQL excludes phase5_test",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q5 ground truth verified by second SQL",
+      "status": "PASS",
+      "detail": "same answer from both SQLs"
+    },
+    {
+      "name": "Q5 Genie SQL avoids current_date()/now()",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q5 Genie SQL excludes phase5_test",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q6 ground truth verified by second SQL",
+      "status": "PASS",
+      "detail": "same answer from both SQLs"
+    },
+    {
+      "name": "Q6 Genie SQL avoids current_date()/now()",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q7 ground truth verified by second SQL",
+      "status": "PASS",
+      "detail": "same answer from both SQLs"
+    },
+    {
+      "name": "Q7 Genie SQL avoids current_date()/now()",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q8 ground truth verified by second SQL",
+      "status": "PASS",
+      "detail": "same answer from both SQLs"
+    },
+    {
+      "name": "Q8 Genie SQL avoids current_date()/now()",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "Q8 Genie SQL excludes phase5_test",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "governance: Q6 with leader row matches the 12-account ground truth",
+      "status": "PASS",
+      "detail": "ARR at risk per tier: all 2 ground-truth rows matched"
+    },
+    {
+      "name": "governance: seller and leader Q6 answers differ",
+      "status": "PASS",
+      "detail": ""
+    }
+  ],
+  "run_log": [
+    "run started: 2026-12-30T08:50:50+00:00",
+    "catalog: serverless_stable_vlngbx_catalog | warehouse: 272cd4da1eae0685 | space title: Renewal Copilot – Enablement Insights",
+    "seller_hash: ecbdfd76",
+    "first landing run exported: 2026-12-30T08:50:53+00:00",
+    "job_id: 90066124187300 | run_id: 331423302514577 | run_name: renewal_copilot_land_lakebase | trigger: ONE_TIME",
+    "life_cycle_state: TERMINATED | result_state: SUCCESS",
+    "start (UTC): 2026-12-30T08:02:49+00:00 | end (UTC): 2026-12-30T08:03:40+00:00 | duration_s: 51",
+    "task: land_lakebase_to_gold | task_run_id: 452289904729182 | notebook: 05_land_lakebase_to_gold | result_state: SUCCESS",
+    "notebook exit value: {\"fact_seller_actions_inserted\": 1, \"fact_genie_usage_inserted\": 1071, \"fact_seller_actions_total\": 1, \"fact_genie_usage_total\": 1071} | truncated: False",
+    "  fact_seller_actions_inserted: 1",
+    "  fact_genie_usage_inserted: 1071",
+    "  fact_seller_actions_total: 1",
+    "  fact_genie_usage_total: 1071",
+    "--- Genie space ---",
+    "space created | space_id: 01f2042e221a19eaa04df17f0162965a | tables: 9",
+    "  table: serverless_stable_vlngbx_catalog.gold.account_360",
+    "  table: serverless_stable_vlngbx_catalog.gold.account_brief_context",
+    "  table: serverless_stable_vlngbx_catalog.gold.account_play_matches",
+    "  table: serverless_stable_vlngbx_catalog.gold.account_play_priority",
+    "  table: serverless_stable_vlngbx_catalog.gold.fact_genie_usage",
+    "  table: serverless_stable_vlngbx_catalog.gold.fact_seller_actions",
+    "  table: serverless_stable_vlngbx_catalog.gold.transcript_insights",
+    "  table: serverless_stable_vlngbx_catalog.gold.upcoming_meetings",
+    "  table: serverless_stable_vlngbx_catalog.silver.complaints",
+    "--- Governance part 1 (seller) ---",
+    "leftover ENABLEMENT_LEADER rows for the seller at start: 0 | after cleanup: 0",
+    "accounts visible: 4 | ground truth: [{'risk_band': 'high', 'accounts': 2, 'arr_at_risk_usd': 1715000.0}] | verified: True",
+    "genie rows: [['high', '1715000.00']] | status: COMPLETED | verdict: PASS - ARR at risk per tier: all 1 ground-truth rows matched",
+    "--- Governance part 2 (temporary ENABLEMENT_LEADER row) ---",
+    "leader rows: 1 | accounts visible: 12",
+    "Q1 ground truth: 2 rows | verified: True",
+    "Q2 ground truth: 4 rows | verified: True",
+    "Q3 ground truth: 1 rows | verified: True",
+    "Q4 ground truth: 5 rows | verified: True",
+    "Q5 ground truth: 2 rows | verified: True",
+    "Q6 ground truth: 2 rows | verified: True",
+    "Q7 ground truth: 5 rows | verified: True",
+    "Q8 ground truth: 39 rows | verified: True",
+    "Q1 genie: status=COMPLETED rows=2 latency_s=18.5",
+    "Q2 genie: status=COMPLETED rows=4 latency_s=18.6",
+    "Q3 genie: status=COMPLETED rows=0 latency_s=41.7",
+    "Q4 genie: status=COMPLETED rows=5 latency_s=26.3",
+    "Q5 genie: status=COMPLETED rows=2 latency_s=18.3",
+    "Q6 genie: status=COMPLETED rows=2 latency_s=13.9",
+    "Q7 genie: status=COMPLETED rows=5 latency_s=19.2",
+    "Q8 genie: status=COMPLETED rows=39 latency_s=19.0",
+    "leader rows after finally: 0 | accounts visible: 4",
+    "--- Scores ---",
+    "Q1 PASS: Which renewals in the next 90 days have no accepted next best action? -- accounts: all 2 ground-truth rows matched",
+    "Q2 PASS: Which accounts have a competitor mentioned in discovery? -- accounts: all 4 ground-truth rows matched",
+    "Q3 INFO: What is the average time from meeting invite to an approved NBA this month versus baseline? -- No real invite -> decision pairs: the only decision in gold.fact_seller_actions is the excluded phase5_test row (0 pairs after the exclusion), so neither 'this month' nor the baseline can be computed. Re-ask after the Phase 7 end-to-end app run.",
+    "Q4 PASS: Which solution plays are rejected or edited most often? -- total per play: all 5 ground-truth rows matched",
+    "Q5 PASS: Which sellers haven't used the copilot in the last 14 days? -- sellers: all 2 ground-truth rows matched",
+    "Q6 PASS: What is total ARR at risk by risk tier? -- ARR at risk per tier: all 2 ground-truth rows matched",
+    "Q7 PASS: Top complaint categories for Telco Norte MX over the last 6 months? -- categories in order: all 5 ground-truth rows matched",
+    "Q8 PASS: How many Genie questions were asked per week, by persona? -- one row per persona and week: all 39 ground-truth rows matched",
+    "GENIE SCORE: 7 PASS, 0 FAIL, 1 INFO of 8 | threshold >= 6 PASS: met",
+    "--- Checks ---",
+    "[PASS] first landing run (331423302514577) succeeded (SUCCESS)",
+    "[PASS] first landing inserted 1 / 1,071 rows (fsa=1 fgu=1071)",
+    "[PASS] space has the 9 configured tables incl. gold.account_play_priority",
+    "[PASS] space instructions saved (all rules present) (12 rules)",
+    "[PASS] space sample questions = the 8 questions verbatim, in order",
+    "[PASS] no temporary leader row before part 1 (leftover removed=0)",
+    "[PASS] as seller: 4 accounts visible (4 accounts)",
+    "[PASS] Q6 ground truth verified (seller) (same answer from both SQLs)",
+    "[PASS] governance: Q6 as seller matches the 4-account ground truth (ARR at risk per tier: all 1 ground-truth rows matched)",
+    "[PASS] with leader row: 12 accounts visible (12 accounts)",
+    "[PASS] temporary leader row removed (0 at end)",
+    "[PASS] back to 4 visible accounts after cleanup",
+    "[PASS] Q1 ground truth verified by second SQL (same answer from both SQLs)",
+    "[PASS] Q1 Genie SQL avoids current_date()/now()",
+    "[PASS] Q1 Genie SQL excludes phase5_test",
+    "[PASS] Q2 ground truth verified by second SQL (same answer from both SQLs)",
+    "[PASS] Q2 Genie SQL avoids current_date()/now()",
+    "[PASS] Q3 ground truth verified by second SQL (same answer from both SQLs)",
+    "[PASS] Q3 Genie SQL avoids current_date()/now()",
+    "[PASS] Q3 Genie SQL excludes phase5_test",
+    "[PASS] Q4 ground truth verified by second SQL (same answer from both SQLs)",
+    "[PASS] Q4 Genie SQL avoids current_date()/now()",
+    "[PASS] Q4 Genie SQL excludes phase5_test",
+    "[PASS] Q5 ground truth verified by second SQL (same answer from both SQLs)",
+    "[PASS] Q5 Genie SQL avoids current_date()/now()",
+    "[PASS] Q5 Genie SQL excludes phase5_test",
+    "[PASS] Q6 ground truth verified by second SQL (same answer from both SQLs)",
+    "[PASS] Q6 Genie SQL avoids current_date()/now()",
+    "[PASS] Q7 ground truth verified by second SQL (same answer from both SQLs)",
+    "[PASS] Q7 Genie SQL avoids current_date()/now()",
+    "[PASS] Q8 ground truth verified by second SQL (same answer from both SQLs)",
+    "[PASS] Q8 Genie SQL avoids current_date()/now()",
+    "[PASS] Q8 Genie SQL excludes phase5_test",
+    "[PASS] governance: Q6 with leader row matches the 12-account ground truth (ARR at risk per tier: all 2 ground-truth rows matched)",
+    "[PASS] governance: seller and leader Q6 answers differ",
+    "CHECKS: 35 PASS, 0 FAIL, 0 INFO",
+    "run finished: 2026-12-30T08:55:43+00:00"
+  ]
+}

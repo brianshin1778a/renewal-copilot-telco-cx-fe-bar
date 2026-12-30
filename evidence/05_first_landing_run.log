@@ -1,0 +1,10 @@
+first landing run exported: 2026-12-30T08:50:53+00:00
+job_id: 90066124187300 | run_id: 331423302514577 | run_name: renewal_copilot_land_lakebase | trigger: ONE_TIME
+life_cycle_state: TERMINATED | result_state: SUCCESS
+start (UTC): 2026-12-30T08:02:49+00:00 | end (UTC): 2026-12-30T08:03:40+00:00 | duration_s: 51
+task: land_lakebase_to_gold | task_run_id: 452289904729182 | notebook: 05_land_lakebase_to_gold | result_state: SUCCESS
+notebook exit value: {"fact_seller_actions_inserted": 1, "fact_genie_usage_inserted": 1071, "fact_seller_actions_total": 1, "fact_genie_usage_total": 1071} | truncated: False
+  fact_seller_actions_inserted: 1
+  fact_genie_usage_inserted: 1071
+  fact_seller_actions_total: 1
+  fact_genie_usage_total: 1071
