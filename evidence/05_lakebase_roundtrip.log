@@ -1,0 +1,65 @@
+run started: 2026-12-30T08:28:25+00:00
+catalog: serverless_stable_vlngbx_catalog | lakebase: projects/renewal-copilot-db/branches/production/endpoints/primary | database: databricks_postgres | postgres: 17.12 (48557119) | psycopg: 3.3.11
+seller_hash: ecbdfd76
+ops.nba_decisions: columns=['decision_id', 'account_id', 'play_id', 'meeting_id', 'decision', 'agent_nba', 'final_nba', 'seller_hash', 'agent_trace_id', 'agent_latency_ms', 'generated_at', 'decided_at', 'notes']
+ops.app_events: columns=['event_id', 'seller_hash', 'persona', 'event_type', 'routing_mode', 'account_id', 'latency_ms', 'created_at', 'notes']
+CHECK rejects decision='maybe': True | CHECK rejects event_type='click': True
+--- Postgres (Lakebase) ---
+ops.nba_decisions row: {'decision_id': '28c9ee7f-0598-4d7b-ad64-27fe66e1767c', 'account_id': 'ACC-001', 'play_id': 'P5', 'meeting_id': 'INV-0001', 'decision': 'edited', 'agent_nba_differs_from_final_nba': True, 'seller_hash': 'ecbdfd76', 'notes': 'phase5_test', 'generated_before_decided': True}
+ops.app_events row: {'event_id': 'b43c3df2-8021-4377-bd94-0bf88912d8b4', 'seller_hash': 'ecbdfd76', 'persona': 'AE', 'event_type': 'genie_question', 'routing_mode': 'agent', 'account_id': 'ACC-001', 'notes': 'phase5_test'}
+agent_nba: Executive value review within 2 weeks: realized KPIs, roadmap, and a multi-year price-protection option. Engage procurement and the economic buyer, not only the retention team.
+final_nba: Lead the 2027-01-12 meeting with the Director of Customer Retention on the Nimbus price gap: show the outage-callback and repeat-contact cost per seat, then offer a multi-year renewal at a reduced uplift.
+postgres row counts: nba_decisions = 1 | app_events = 1
+--- Landing job renewal_copilot_land_lakebase (id 90066124187300 ) ---
+run 1: job run 848926327874123 SUCCESS in 43s -> {"fact_seller_actions_inserted": 0, "fact_genie_usage_inserted": 0, "fact_seller_actions_total": 1, "fact_genie_usage_total": 1071}
+run 2: job run 973991839574312 SUCCESS in 57s -> {"fact_seller_actions_inserted": 0, "fact_genie_usage_inserted": 0, "fact_seller_actions_total": 1, "fact_genie_usage_total": 1071}
+--- Delta (gold) ---
+gold.fact_seller_actions row: {'decision_id': '28c9ee7f-0598-4d7b-ad64-27fe66e1767c', 'account_id': 'ACC-001', 'play_id': 'P5', 'meeting_id': 'INV-0001', 'decision': 'edited', 'nba_edited': True, 'agent_nba_matches': True, 'seller_hash': 'ecbdfd76', 'notes': 'phase5_test', 'is_synthetic': False, 'source_system': 'lakebase.ops.nba_decisions'}
+gold.fact_genie_usage row: {'event_id': 'b43c3df2-8021-4377-bd94-0bf88912d8b4', 'seller_hash': 'ecbdfd76', 'persona': 'AE', 'event_type': 'genie_question', 'routing_mode': 'agent', 'account_id': 'ACC-001', 'notes': 'phase5_test', 'is_synthetic': False, 'source_system': 'lakebase.ops.app_events'}
+fact_genie_usage rows: synthetic = 1070 | real = 1 | silver.usage_history = 1070
+fact_seller_actions rows: 1 | postgres nba_decisions: 1
+fact_seller_actions rows after excluding phase5_test: 0
+--- Synced table ---
+source: serverless_stable_vlngbx_catalog.gold.v_account_brief_context_seller | synced table: serverless_stable_vlngbx_catalog.gold.account_brief_context_synced | mode: SNAPSHOT | key: account_id
+state (REST, 2026-12-30T08:25Z): SYNCED_TABLE_ONLINE_NO_PENDING_UPDATE
+postgres gold.account_brief_context_synced: 4 rows ['ACC-001', 'ACC-003', 'ACC-005', 'ACC-008'] | 59 columns
+delta source (as seller): 4 rows ['ACC-001', 'ACC-003', 'ACC-005', 'ACC-008'] | UC synced table: 4 rows
+postgres table grants (gold/ops tables): [('<seller_email>', 'DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE'), ('databricks_gateway', 'SELECT'), ('databricks_reader_16407', 'SELECT'), ('databricks_superuser', 'DELETE,INSERT,REFERENCES,SELECT,TRIGGER,TRUNCATE,UPDATE')]
+postgres login roles: ['<seller_email>', 'cloud_admin', 'databricks_control_plane', 'databricks_gateway', 'databricks_monitor', 'databricks_reader_16407', 'databricks_writer_16407']
+databricks_superuser members: ['<seller_email>']
+user roles other than the owner: grantees = 0 | login roles = 0 | superuser members = 0
+--- Checks ---
+[PASS] Lakebase endpoint reachable (OAuth login) (server_version=17.12 (48557119))
+[PASS] ops.nba_decisions has the approved columns (13 columns)
+[PASS] ops.nba_decisions table + every column commented (uncommented=[])
+[PASS] ops.app_events has the approved columns (9 columns)
+[PASS] ops.app_events table + every column commented (uncommented=[])
+[PASS] CHECK on nba_decisions.decision rejects invalid value
+[PASS] CHECK on app_events.event_type rejects invalid value
+[PASS] test decision in Postgres (ACC-001/P5/INV-0001/edited, agent_nba != final_nba) (decision_id=28c9ee7f-0598-4d7b-ad64-27fe66e1767c)
+[PASS] test genie_question event in Postgres (routing_mode=agent) (event_id=b43c3df2-8021-4377-bd94-0bf88912d8b4)
+[PASS] job run 1 succeeded (SUCCESS)
+[PASS] job run 2 succeeded (SUCCESS)
+[PASS] run 2 adds 0 rows to fact_seller_actions (inserted=0)
+[PASS] run 2 adds 0 rows to fact_genie_usage (inserted=0)
+[PASS] totals unchanged between runs (run1={'fact_seller_actions_inserted': 0, 'fact_genie_usage_inserted': 0, 'fact_seller_actions_total': 1, 'fact_genie_usage_total': 1071} run2={'fact_seller_actions_inserted': 0, 'fact_genie_usage_inserted': 0, 'fact_seller_actions_total': 1, 'fact_genie_usage_total': 1071})
+[PASS] same decision_id in Delta with matching fields (decision_id=28c9ee7f-0598-4d7b-ad64-27fe66e1767c)
+[PASS] same event_id in Delta with matching fields (event_id=b43c3df2-8021-4377-bd94-0bf88912d8b4)
+[PASS] fact_genie_usage synthetic rows = silver.usage_history rows (1070 vs 1070)
+[PASS] fact_genie_usage real rows = Postgres app_events rows (1 vs 1)
+[PASS] fact_seller_actions rows = Postgres nba_decisions rows (1 vs 1)
+[PASS] no email addresses in landed gold rows (rows with an email=0)
+[PASS] gold.fact_seller_actions table + every column commented (missing=[])
+[PASS] gold.fact_genie_usage table + every column commented (missing=[])
+[PASS] synced table online (SYNCED_TABLE_ONLINE_NO_PENDING_UPDATE)
+[PASS] synced table registered in UC
+[PASS] Postgres rows = 4 = Delta (seller-visible) rows, same ids (pg=['ACC-001', 'ACC-003', 'ACC-005', 'ACC-008'] delta=['ACC-001', 'ACC-003', 'ACC-005', 'ACC-008'])
+[PASS] hero ACC-001 in Postgres copy
+[PASS] no user role other than the owner can access the Lakebase tables (other grantees=0, other logins=0, other superuser members=0)
+[PASS] all 59 source columns synced (59 columns)
+RESULT: 27 PASS, 0 FAIL, 1 INFO
+--- Limitations ---
+(1) Row-filtered source rejected. Creating the synced table directly from gold.account_brief_context returned HTTP 400 INVALID_PARAMETER_VALUE: 'Table serverless_stable_vlngbx_catalog.gold.account_brief_context cannot have both row/column security and online materialized views.' Option A (plain view gold.v_account_brief_context_seller over the row-filtered table as the sync source) was accepted and the initial Snapshot sync went online, so option B (ops.account_brief_context_seller_snapshot) was not needed and not created.
+(2) Access control of the copy: the view keeps the account row filter for every UC reader; the Snapshot pipeline reads it as its owner (the seller), so Postgres holds only the seller's 4 accounts. Postgres has no row filter: access is by Postgres grants, and only the owner role holds grants on gold.account_brief_context_synced, ops.nba_decisions and ops.app_events (see grants above). Snapshot mode does not refresh on its own: re-sync (Sync now) after gold.account_brief_context changes. Postgres copy is seller-scoped.
+(3) Production design: a service principal in enablement_leaders owns the sync (all 12 accounts) and the app filters per signed-in seller using gold.seller_account_access (or Postgres RLS keyed on the app user); alternative: one seller-scoped sync per seller. Test rows (notes = 'phase5_test') stay in Postgres and gold and must be excluded in dashboards; agent_trace_id / agent_latency_ms are NULL on the test decision (no real agent call).
+run finished: 2026-12-30T08:30:51+00:00
