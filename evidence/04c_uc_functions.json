@@ -1,0 +1,98 @@
+{
+  "view": "gold.account_play_priority",
+  "ranking": [
+    "P5 first when competitor_in_play and days_to_renewal < 120",
+    "signal_share desc",
+    "persona_attends_next_meeting desc (required attendee role contained in play persona)",
+    "play_id"
+  ],
+  "functions": {
+    "gold.get_account_context(account_id)": "table (account_id, context_json); 0 rows = not visible / unknown",
+    "gold.match_plays(account_id)": "table (account_id, plays_json) from gold.account_play_priority; [] = no play",
+    "gold.get_upcoming_meetings()": "table (meetings_json), caller-visible meetings"
+  },
+  "tested_as": "seller_hash ecbdfd76 (no leader row)",
+  "results": {
+    "get_account_context('ACC-001')": {
+      "account_id": "ACC-001",
+      "account_name": "Telco Norte MX",
+      "renewal_risk_score": 80,
+      "risk_band": "high",
+      "abstain": false,
+      "source_record_ids": [
+        "gold.account_360:ACC-001",
+        "TR-0001",
+        "TR-0002",
+        "INV-0001",
+        "INV-0002",
+        "INV-0003",
+        "silver.complaints:ACC-001:outage_callback:6m"
+      ],
+      "json_chars": 7635
+    },
+    "match_plays('ACC-001')": [
+      {
+        "priority_rank": 1,
+        "play_id": "P5",
+        "play_name": "Competitive Renewal Defense: Value-Realized Review",
+        "signal_share": 1.0,
+        "p5_competitive_override": true,
+        "persona_attends_next_meeting": false
+      },
+      {
+        "priority_rank": 2,
+        "play_id": "P1",
+        "play_name": "First-Contact Resolution for Billing Disputes",
+        "signal_share": 1.0,
+        "p5_competitive_override": false,
+        "persona_attends_next_meeting": true
+      },
+      {
+        "priority_rank": 3,
+        "play_id": "P2",
+        "play_name": "Context-Preserving Transfers (IVR → Retention Desk)",
+        "signal_share": 1.0,
+        "p5_competitive_override": false,
+        "persona_attends_next_meeting": true
+      },
+      {
+        "priority_rank": 4,
+        "play_id": "P3",
+        "play_name": "Agent Assist for Save Desk",
+        "signal_share": 1.0,
+        "p5_competitive_override": false,
+        "persona_attends_next_meeting": true
+      },
+      {
+        "priority_rank": 5,
+        "play_id": "P4",
+        "play_name": "Proactive Outage Notifications (Cost to Serve)",
+        "signal_share": 1.0,
+        "p5_competitive_override": false,
+        "persona_attends_next_meeting": false
+      }
+    ],
+    "match_plays('Brief me on Telco Norte MX please').account_id": [
+      "ACC-001"
+    ],
+    "get_upcoming_meetings()": {
+      "meetings": 13,
+      "accounts": [
+        "ACC-001",
+        "ACC-003",
+        "ACC-005",
+        "ACC-008"
+      ],
+      "first": "INV-0001"
+    },
+    "get_account_context('ACC-002') rows (other seller)": 0,
+    "match_plays('ACC-002') rows (other seller)": 0,
+    "get_account_context('Telco Sur Imaginaria') rows": 0,
+    "match_plays('ACC-008')": "[]",
+    "function_comments": {
+      "get_account_context": true,
+      "get_upcoming_meetings": true,
+      "match_plays": true
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "uc_model": "<catalog>.ml.renewal_agent",
+  "catalog_widget": "serverless_stable_vlngbx_catalog",
+  "model_version": "1",
+  "mlflow_run_id": "63d6b3b40800436795338198a0d5a90d",
+  "agent_code": "agent/renewal_agent.py",
+  "interface": "mlflow.pyfunc.ResponsesAgent (LLM tool calling)",
+  "llm_endpoint": "databricks-claude-opus-4-6",
+  "pip_requirements": [
+    "mlflow==3.12.2",
+    "databricks-ai-bridge==0.22.0",
+    "databricks-sdk==0.122.0"
+  ],
+  "auth_policy": {
+    "system_resources": [
+      "databricks-claude-opus-4-6"
+    ],
+    "user_api_scopes": [
+      "sql.statement-execution",
+      "sql.warehouses"
+    ],
+    "note": "tools run on behalf of the caller on the SQL warehouse; the endpoint identity has no data access granted"
+  },
+  "isolated_validation": {
+    "env_manager": "uv",
+    "ok": true,
+    "detail": "uv env predict ok in 36s",
+    "play_id": "P5"
+  },
+  "endpoint": {
+    "name": "renewal_agent",
+    "deploy_started": "2026-12-30T01:38:02+00:00",
+    "ready": true,
+    "ready_detail": "120",
+    "state": "EndpointStateReady.READY",
+    "config_update": "EndpointStateConfigUpdate.NOT_UPDATING",
+    "served_entity": "serverless_stable_vlngbx_catalog.ml.renewal_agent",
+    "served_version": "1",
+    "scale_to_zero": true
+  },
+  "serving_status": "PASS",
+  "endpoint_tests_as_caller": {
+    "hero_by_name": {
+      "account_id": "ACC-001",
+      "abstained": false,
+      "abstain_reason": null,
+      "play_id": "P5",
+      "confidence": "high",
+      "citations": [
+        "gold.account_360:ACC-001",
+        "TR-0001",
+        "TR-0002",
+        "INV-0001",
+        "INV-0002",
+        "INV-0003",
+        "silver.complaints:ACC-001:outage_callback:6m",
+        "silver.renewals:ACC-001"
+      ],
+      "post_checks": {
+        "citations_from_tool_outputs": true,
+        "model_play_id": "P5",
+        "top_priority_play": "P5",
+        "tools_called": [
+          "get_account_context",
+          "match_plays:ACC-001"
+        ],
+        "removed_citations": [],
+        "play_id_matched_or_null": true,
+        "model_called_match_plays": true
+      },
+      "error": null
+    },
+    "other_seller_ACC-002": {
+      "account_id": null,
+      "abstained": true,
+      "abstain_reason": "no account you can access matches the request",
+      "play_id": null,
+      "confidence": "abstain",
+      "citations": [],
+      "post_checks": {},
+      "error": null
+    }
+  }
+}

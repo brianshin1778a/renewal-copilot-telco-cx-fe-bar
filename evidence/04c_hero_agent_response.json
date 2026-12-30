@@ -1,0 +1,163 @@
+{
+  "question": "Prepare me for my January 12 meeting with Telco Norte MX.",
+  "notebook_response": {
+    "brief": "Telco Norte MX (ACC-001) is a $215K ARR convergent-telecom account with 120 seats, renewing March 31 — just 85 days out. The renewal risk score is 80 (high band), driven by an active competitive threat from Nimbus Contact, which has quoted ~$176K ARR — 18% below Aurora's proposed $225.75K renewal. Key operational pain points remain unresolved since the October QBR: repeat billing-dispute contacts at 33%, a 40.5% transferred-call rate with 13% transfer loops, and agent-assist adoption stuck at 35% of seats. Alejandra Ruiz (Director of Customer Retention) warned that leadership will evaluate alternatives if resolution metrics don't improve, and Procurement's Miguel Estrada confirmed finance requires a market benchmark by end of February. The January 12 retention-metrics review is your best chance to demonstrate measurable progress before the January 26 renewal planning session where Ricardo Navarro (VP Customer Care Ops) and Miguel Estrada will both attend as required.",
+    "risks": [
+      "Renewal risk score 80 (high) — competitor actively in play",
+      "Nimbus Contact quote $176.3K vs. proposed $225.75K — $49.45K price gap (−18%)",
+      "Repeat billing-dispute contact rate at 33.3% within 30 days",
+      "Agent-assist adoption only 35% of 120 seats",
+      "Economic buyer (Ricardo Navarro, VP Care Ops) listed as optional on Jan 12 — not confirmed"
+    ],
+    "discovery_questions": [
+      "Alejandra, since the October QBR you flagged declining save rates — can you share the current save-rate trend so we can baseline a 90-day improvement target together?",
+      "Roberto, of the 40.5% of calls arriving via transfer, how many are cold transfers forcing re-authentication, and what handle-time impact does your team see per transferred call?",
+      "Elena, with 85 complaints in the last 90 days and the September outage spike of 99, are there specific billing-dispute categories driving the repeat contacts you'd want us to prioritize?",
+      "Alejandra, only about 40 of 120 seats are actively using agent assist — what barriers have your agents encountered in adopting it, and would a focused 30-day sprint be feasible?",
+      "Is Ricardo Navarro planning to join today? We'd like to align on the value metrics he'll need for the January 26 renewal planning session with procurement."
+    ],
+    "next_best_action": "Use the January 12 retention-metrics review with Alejandra Ruiz, Roberto Fuentes, and Elena Duarte to present realized KPIs (resolution rate 69%, repeat-contact rate 26.5%, IVR containment 72%) and outline a concrete improvement roadmap addressing billing-dispute FCR and agent-assist adoption. Critically, confirm Ricardo Navarro's attendance (currently optional) so you can preview the executive value review and multi-year price-protection option ahead of the January 26 renewal planning session where both Ricardo and Miguel Estrada (Procurement) are required.",
+    "play_id": "P5",
+    "citations": [
+      "gold.account_360:ACC-001",
+      "TR-0001",
+      "TR-0002",
+      "INV-0001",
+      "INV-0002",
+      "INV-0003",
+      "silver.complaints:ACC-001:outage_callback:6m",
+      "silver.renewals:ACC-001"
+    ],
+    "confidence": "high",
+    "account_id": "ACC-001",
+    "abstained": false,
+    "abstain_reason": null,
+    "supporting_play_ids": [
+      "P1",
+      "P2"
+    ],
+    "post_checks": {
+      "citations_from_tool_outputs": true,
+      "removed_citations": [],
+      "play_id_matched_or_null": true,
+      "model_play_id": "P5",
+      "top_priority_play": "P5",
+      "model_called_match_plays": true,
+      "tools_called": [
+        "get_account_context",
+        "match_plays:ACC-001"
+      ]
+    }
+  },
+  "endpoint_response": {
+    "next_best_action": "Use the January 12 retention-metrics review with Alejandra Ruiz, Roberto Fuentes, and Elena Duarte to present realized KPIs (repeat-contact rate, transfer-loop rate, agent-assist adoption) and secure agreement on a 90-day improvement plan. Critically, push to convert Ricardo Navarro from optional to confirmed for this meeting — or at minimum lock in his required attendance at the Jan 26 renewal planning session (INV-0002) — so you can deliver the executive value review and multi-year price-protection option to the economic buyer and procurement before the end-of-February benchmark deadline.",
+    "abstain_reason": null,
+    "risks": [
+      "Renewal risk score 80 (high) — competitor Nimbus Contact quoting $176.3K, an 18% price gap vs. our proposed $225.8K",
+      "Repeat-contact rate 26.5% overall; billing-dispute repeat rate 33.3% within 30 days",
+      "Agent-assist adoption at only 35% of 120 seats — customer views this as unrealized value",
+      "Transfer rate 40.5% with 13% transfer-loop rate — cold transfers force re-authentication, worst CSAT scores",
+      "Economic buyer (Ricardo Navarro, VP Care Ops) is only optional on Jan 12; not confirmed required until Jan 26 (INV-0002)"
+    ],
+    "confidence": "high",
+    "supporting_play_ids": [
+      "P1",
+      "P2"
+    ],
+    "abstained": false,
+    "account_id": "ACC-001",
+    "discovery_questions": [
+      "Alejandra, since the November call you mentioned save rate was still not improving — can you share the latest save-rate numbers so we can baseline a 90-day improvement target together?",
+      "Roberto, of the ~40 seats currently using agent assist, what's the main barrier to rolling it out to the remaining 80 — is it training, workflow fit, or something else?",
+      "Elena, you track retention metrics closely — can you quantify how many billing-dispute contacts are repeat contacts that could have been resolved on the first call?",
+      "Alejandra, for the transfers that force re-authentication, would a warm-transfer pilot on the top 2-3 IVR paths be something your team could test in the next 30 days?",
+      "Is Ricardo planning to join this session? We'd like to align on the value metrics his team needs before the January 26 renewal planning session."
+    ],
+    "brief": "Telco Norte MX (ACC-001) is a $215K ARR convergent-telecom account with 120 seats, renewing March 31 — only 85 days out. The renewal risk score is 80 (high band), driven by an active competitive threat from Nimbus Contact, which has quoted ~$176K ARR — 18% below our proposed $225.8K renewal. Procurement (Miguel Estrada) disclosed a finance-mandated market benchmark deadline at end of February, and operations lead Alejandra Ruiz has warned that leadership will evaluate alternatives if resolution metrics don't improve. The January 12 meeting is a retention-metrics review with Alejandra Ruiz, Roberto Fuentes, and Elena Duarte (Ricardo Navarro, VP Customer Care Operations, is optional); this is your best opportunity to demonstrate tangible progress on billing-dispute repeat contacts, cold transfers, and agent-assist adoption before the Jan 26 renewal planning session where procurement and the VP join. Save rate has been declining since summer, and only 35% of seats actively use agent assist — both facts the customer has flagged as renewal-blocking concerns.",
+    "post_checks": {
+      "citations_from_tool_outputs": true,
+      "model_play_id": "P5",
+      "top_priority_play": "P5",
+      "tools_called": [
+        "get_account_context",
+        "match_plays:ACC-001"
+      ],
+      "removed_citations": [],
+      "play_id_matched_or_null": true,
+      "model_called_match_plays": true
+    },
+    "citations": [
+      "gold.account_360:ACC-001",
+      "TR-0001",
+      "TR-0002",
+      "INV-0001",
+      "INV-0002",
+      "INV-0003",
+      "silver.complaints:ACC-001:outage_callback:6m",
+      "silver.renewals:ACC-001"
+    ],
+    "play_id": "P5"
+  },
+  "other_cases": {
+    "no_play_ACC-008": {
+      "account_id": "ACC-008",
+      "abstained": false,
+      "abstain_reason": null,
+      "play_id": null,
+      "next_best_action": "No play was triggered. Conduct a generic renewal health check in the 2027-02-10 renewal planning session with Paula Ibarra and Miguel Cordero: validate the analytics-module proposal status, quantify agent-assist ROI for the billing queue, and request an introduction to the economic buyer to close the engagement gap before the renewal cycle advances.",
+      "citations": [
+        "gold.account_360:ACC-008",
+        "TR-0042",
+        "TR-0043",
+        "TR-0044",
+        "TR-0045",
+        "TR-0046",
+        "INV-0029",
+        "INV-0028",
+        "INV-0030",
+        "silver.complaints:ACC-008:outage_callback:6m"
+      ],
+      "post_checks": {
+        "citations_from_tool_outputs": true,
+        "removed_citations": [],
+        "play_id_matched_or_null": true,
+        "model_play_id": null,
+        "top_priority_play": null,
+        "model_called_match_plays": true,
+        "tools_called": [
+          "get_account_context",
+          "match_plays:ACC-008"
+        ]
+      }
+    },
+    "other_seller_ACC-002": {
+      "account_id": null,
+      "abstained": true,
+      "abstain_reason": "no account you can access matches the request",
+      "play_id": null,
+      "next_best_action": "No recommendation. Check the account id or name, your account access, or the data sources.",
+      "citations": [],
+      "post_checks": {}
+    },
+    "unknown_name": {
+      "account_id": null,
+      "abstained": true,
+      "abstain_reason": "no account you can access matches the request",
+      "play_id": null,
+      "next_best_action": "No recommendation. Check the account id or name, your account access, or the data sources.",
+      "citations": [],
+      "post_checks": {}
+    },
+    "insufficient_ACC-012": {
+      "account_id": "ACC-012",
+      "abstained": true,
+      "abstain_reason": "Insufficient data: no call transcripts for this account; the agent must abstain and must not invent metrics.",
+      "play_id": null,
+      "next_best_action": "No recommendation. Check the account id or name, your account access, or the data sources.",
+      "citations": [
+        "gold.account_360:ACC-012"
+      ],
+      "post_checks": {}
+    }
+  }
+}

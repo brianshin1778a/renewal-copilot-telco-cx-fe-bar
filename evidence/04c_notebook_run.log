@@ -1,0 +1,65 @@
+run started: 2026-12-30T01:34:53+00:00
+catalog: serverless_stable_vlngbx_catalog | warehouse: 272cd4da1eae0685 | llm: databricks-claude-opus-4-6
+repo root resolved: True | agent file present: True
+seller_hash: ecbdfd76 | leader rows for me: 0 | visible accounts: ['ACC-001', 'ACC-003', 'ACC-005', 'ACC-008']
+created view gold.account_play_priority and functions gold.get_account_context, gold.match_plays, gold.get_upcoming_meetings
+priority view rows: 13 | accounts: ['ACC-001', 'ACC-003', 'ACC-005'] | hero order: ['P5', 'P1', 'P2', 'P3', 'P4']
+  ACC-001 #1 P5 share=1.0 p5_override=True persona_attends=False
+  ACC-001 #2 P1 share=1.0 p5_override=False persona_attends=True
+  ACC-001 #3 P2 share=1.0 p5_override=False persona_attends=True
+  ACC-001 #4 P3 share=1.0 p5_override=False persona_attends=True
+  ACC-001 #5 P4 share=1.0 p5_override=False persona_attends=False
+  ACC-003 #1 P5 share=1.0 p5_override=True persona_attends=False
+  ACC-003 #2 P1 share=1.0 p5_override=False persona_attends=False
+  ACC-003 #3 P4 share=1.0 p5_override=False persona_attends=False
+  ACC-003 #4 P2 share=0.5 p5_override=False persona_attends=True
+  ACC-003 #5 P3 share=0.5 p5_override=False persona_attends=False
+  ACC-005 #1 P1 share=1.0 p5_override=False persona_attends=False
+  ACC-005 #2 P2 share=0.5 p5_override=False persona_attends=True
+  ACC-005 #3 P3 share=0.5 p5_override=False persona_attends=False
+tool snapshot: {"get_account_context('ACC-001')": {"account_id": "ACC-001", "account_name": "Telco Norte MX", "renewal_risk_score": 80, "risk_band": "high", "abstain": false, "source_record_ids": ["gold.account_360:ACC-001", "TR-0001", "TR-0002", "INV-0001", "INV-0002", "INV-0003", "silver.complaints:ACC-001:outage_callback:6m"], "json_chars": 7635}, "match_plays('ACC-001')": [{"priority_rank": 1, "play_id": "P5", "play_name": "Competitive Renewal Defense: Value-Realized Review", "signal_share": 1.0, "p5_competitive_override": true, "persona_attends_next_meeting": false}, {"priority_rank": 2, "play_id": "P1", "play_name": "First-Contact Resolution for Billing Disputes", "signal_share": 1.0, "p5_competitive_override": false, "persona_attends_next_meeting": true}, {"priority_rank": 3, "play_id": "P2", "play_name": "Context-Preserving Transfers (IVR \u2192 Retention Desk)", "signal_share": 1.0, "p5_competitive_override": false, "persona_attends_next_meeting": true}, {"priority_rank": 4, "play_id": "P3", "play_name": "Agent Assist for Save Desk", "signal_share": 1.0, "p5_competitive_override": false, "persona_attends_next_meeting": true}, {"priority_rank": 5, "play_id": "P4", "play_name": "Proactive Outage Notifications (Cost to Serve)", "signal_share": 1.0, "p5_competitive_override": false, "persona_attends_next_meeting": false}], "match_plays('Brief me on Telco Norte MX please').account_id": ["ACC-001"], "get_upcoming_meetings()": {"meetings": 13, "accounts": ["ACC-001", "ACC-003", "ACC-005", "ACC-008"], "first": "INV-0001"}, "get_account_context('ACC-002') rows (other seller)": 0, "match_plays('ACC-002') rows (other seller)": 0, "get_account_context('Telco Sur Imaginaria') rows": 0, "match_plays('ACC-008')": "[]", "function_comments": {"get_account_context": true, "get_upcoming_meetings": true, "match_plays": true}}
+hero_by_name: 19.0s | abstained=False | play_id=P5 | confidence=high | post_checks={"citations_from_tool_outputs": true, "removed_citations": [], "play_id_matched_or_null": true, "model_play_id": "P5", "top_priority_play": "P5", "model_called_match_plays": true, "tools_called": ["get_account_context", "match_plays:ACC-001"]}
+no_play_ACC-008: 15.1s | abstained=False | play_id=None | confidence=high | post_checks={"citations_from_tool_outputs": true, "removed_citations": [], "play_id_matched_or_null": true, "model_play_id": null, "top_priority_play": null, "model_called_match_plays": true, "tools_called": ["get_account_context", "match_plays:ACC-008"]}
+other_seller_ACC-002: 1.1s | abstained=True | play_id=None | confidence=abstain | post_checks={}
+unknown_name: 1.1s | abstained=True | play_id=None | confidence=abstain | post_checks={}
+insufficient_ACC-012: {"abstained": true, "abstain_reason": "Insufficient data: no call transcripts for this account; the agent must abstain and must not invent metrics.", "play_id": null, "citations": ["gold.account_360:ACC-012"]} | temp access rows left: 0
+hero response: {"brief": "Telco Norte MX (ACC-001) is a $215K ARR convergent-telecom account with 120 seats, renewing March 31 — just 85 days out. The renewal risk score is 80 (high band), driven by an active competitive threat from Nimbus Contact, which has quoted ~$176K ARR — 18% below Aurora's proposed $225.75K renewal. Key operational pain points remain unresolved since the October QBR: repeat billing-dispute contacts at 33%, a 40.5% transferred-call rate with 13% transfer loops, and agent-assist adoption stuck at 35% of seats. Alejandra Ruiz (Director of Customer Retention) warned that leadership will evaluate alternatives if resolution metrics don't improve, and Procurement's Miguel Estrada confirmed finance requires a market benchmark by end of February. The January 12 retention-metrics review is your best chance to demonstrate measurable progress before the January 26 renewal planning session where Ricardo Navarro (VP Customer Care Ops) and Miguel Estrada will both attend as required.", "risks": ["Renewal risk score 80 (high) — competitor actively in play", "Nimbus Contact quote $176.3K vs. proposed $225.75K — $49.45K price gap (−18%)", "Repeat billing-dispute contact rate at 33.3% within 30 days", "Agent-assist adoption only 35% of 120 seats", "Economic buyer (Ricardo Navarro, VP Care Ops) listed as optional on Jan 12 — not confirmed"], "discovery_questions": ["Alejandra, since the October QBR you flagged declining save rates — can you share the current save-rate trend so we can baseline a 90-day improvement target together?", "Roberto, of the 40.5% of calls arriving via transfer, how many are cold transfers forcing re-authentication, and what handle-time impact does your team see per transferred call?", "Elena, with 85 complaints in the last 90 days and the September outage spike of 99, are there specific billing-dispute categories driving the repeat contacts you'd want us to prioritize?", "Alejandra, only about 40 of 120 seats are actively using agent assist — what barriers have your agents encountered in adopting it, and would a focused 30-day sprint be feasible?", "Is Ricardo Navarro planning to join today? We'd like to align on the value metrics he'll need for the January 26 renewal planning session with procurement."], "next_best_action": "Use the January 12 retention-metrics review with Alejandra Ruiz, Roberto Fuentes, and Elena Duarte to present realized KPIs (resolution rate 69%, repeat-contact rate 26.5%, IVR containment 72%) and outline a concrete improvement roadmap addressing billing-dispute FCR and agent-assist adoption. Critically, confirm Ricardo Navarro's attendance (currently optional) so you can preview the executive value review and multi-year price-protection option ahead of the January 26 renewal planning session where both Ricardo and Miguel Estrada (Procurement) are required.", "play_id": "P5", "citations": ["gold.account_360:ACC-001", "TR-0001", "TR-0002", "INV-0001", "INV-0002", "INV-0003", "silver.complaints:ACC-001:outage_ca
+logged run: 63d6b3b40800436795338198a0d5a90d | pip: ['mlflow==3.12.2', 'databricks-ai-bridge==0.22.0', 'databricks-sdk==0.122.0'] | user scopes: ['sql.statement-execution', 'sql.warehouses'] | system resources: ['databricks-claude-opus-4-6']
+isolated validation: True | uv env predict ok in 36s | play_id: P5
+registered: serverless_stable_vlngbx_catalog.ml.renewal_agent version 1
+deployment started: 2026-12-30T01:38:02+00:00 | endpoint: renewal_agent | model version: 1
+endpoint ready: True | 120
+endpoint hero_by_name: abstained=False play_id=P5 post_checks={"citations_from_tool_outputs": true, "model_play_id": "P5", "top_priority_play": "P5", "tools_called": ["get_account_context", "match_plays:ACC-001"], "removed_citations": [], "play_id_matched_or_null": true, "model_called_match_plays": true}
+endpoint other_seller_ACC-002: abstained=True play_id=None post_checks={}
+== acceptance checks ==
+  [PASS] runs as plain seller (no leader row) | leader rows=0
+  [PASS] view: hero ranks P5 first (competitor in play, renewal < 120 days) | hero order=['P5', 'P1', 'P2', 'P3', 'P4']
+  [PASS] view: hero supporting plays follow share -> persona -> play_id | hero order=['P5', 'P1', 'P2', 'P3', 'P4']
+  [PASS] view: row filter applies (only my accounts) | accounts=['ACC-001', 'ACC-003', 'ACC-005']
+  [PASS] view: table and every column commented | uncommented=[]
+  [PASS] functions: all three exist with comments | {"get_account_context": true, "get_upcoming_meetings": true, "match_plays": true}
+  [PASS] get_account_context: hero context with citable ids | score=80
+  [PASS] account tools resolve an exact account name
+  [PASS] get_upcoming_meetings: only my accounts | 13 meetings
+  [PASS] other seller's account (ACC-002) invisible to tools
+  [PASS] unknown account name -> no rows
+  [PASS] no-play account (ACC-008) -> []
+  [PASS] agent: hero JSON has all required keys and types | brief,risks,discovery_questions,next_best_action,play_id,citations,confidence
+  [PASS] agent: hero play_id = P5 (top priority) | play_id=P5 supporting=['P1', 'P2']
+  [PASS] agent: hero citations all come from tool outputs | citations=['gold.account_360:ACC-001', 'TR-0001', 'TR-0002', 'INV-0001', 'INV-0002', 'INV-0003', 'silver.complaints:ACC-001:outage_callback:6m', 'silver.renewals:ACC-001'] removed=[]
+  [PASS] agent: hero play_id matched or null
+  [PASS] agent: model called match_plays (tool calling) | tools=['get_account_context', 'match_plays:ACC-001']
+  [PASS] agent: no-play account -> play_id null, health check | nba=No play was triggered. Conduct a generic renewal health check in the 2027-02-10 renewal planning session with Paula Ibar
+  [PASS] agent: other seller's account -> abstain (row filter)
+  [PASS] agent: unknown account name -> abstain
+  [PASS] agent: ACC-012 insufficient data -> abstain (no LLM call) | reason=Insufficient data: no call transcripts for this account; the agent must abstain and must not invent metrics.
+  [PASS] temporary ACC-012 access removed | rows left=0
+  [PASS] logged model has signature + input example
+  [PASS] isolated uv-env validation passes (hero -> P5) | uv env predict ok in 36s
+  [PASS] registered in UC as <catalog>.ml.renewal_agent | version=1
+  [PASS] serving: endpoint renewal_agent READY | 120
+  [PASS] serving: hero answered as the caller (P5, citations from tools) | {"play_id": "P5", "abstained": false, "confidence": "high"}
+  [PASS] serving: OBO row filter - ACC-002 abstains for this seller | {"abstained": true, "abstain_reason": "no account you can access matches the request", "error": null}
+summary: 28/28 PASS, 0 INFO, 0 FAIL | serving: PASS
+notes: save_rate_trend is unknown for 59/60 transcripts (04a); temperature-0 LLM output is not fully deterministic, so brief wording varies between runs; groundedness of numbers in the brief is judged in 04d (no per-number check here, by decision).
+run finished: 2026-12-30T01:41:19+00:00
