@@ -1,0 +1,18 @@
+# Renewal Copilot app. Values come from the app's declared resources (valueFrom = resource key);
+# no hostnames, tokens or secrets here. User authorization scopes: sql, model-serving, genie.
+command: ["streamlit", "run", "app.py"]
+env:
+  - name: LAKEBASE_ENDPOINT        # resource "postgres": Lakebase renewal-copilot-db, branch production
+    valueFrom: postgres
+  - name: DATABRICKS_WAREHOUSE_ID  # resource "sql-warehouse"
+    valueFrom: sql-warehouse
+  - name: SERVING_ENDPOINT         # resource "serving-endpoint": renewal_agent
+    valueFrom: serving-endpoint
+  - name: GENIE_SPACE_ID           # resource "genie-space": Renewal Copilot – Enablement Insights
+    valueFrom: genie-space
+  - name: CATALOG
+    value: serverless_stable_vlngbx_catalog
+  - name: SYNCED_TABLE             # Postgres schema.table of the synced brief context
+    value: gold.account_brief_context_synced
+  - name: DASHBOARD_ID             # Phase 8 AI/BI dashboard id (linked, not embedded); empty until published
+    value: ""

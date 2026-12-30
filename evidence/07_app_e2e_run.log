@@ -1,0 +1,202 @@
+# Phase 07 - Renewal Copilot app end-to-end run
+# generated_at: 2026-12-30T09:32:16+00:00 | seller_hash: ecbdfd76 | as_of_date: 2027-01-05
+# Run as the signed-in user via the app's copilot_core module (notebook identity); Postgres writes used the user's Lakebase role.
+
+run started: 2026-12-30T09:27:40+00:00
+catalog: serverless_stable_vlngbx_catalog | app: renewal-copilot | endpoint: renewal_agent | genie space: 01f2042e221a19eaa04df17f0162965a
+seller_hash: ecbdfd76
+--- App service principal Postgres privileges ---
+  gold.account_brief_context_synced: SELECT=yes, INSERT=no, UPDATE=no, DELETE=no
+  ops.nba_decisions: SELECT=yes, INSERT=yes, UPDATE=no, DELETE=no
+  ops.app_events: SELECT=yes, INSERT=yes, UPDATE=no, DELETE=no
+--- App status ---
+  app_status: RUNNING
+  compute_status: ACTIVE
+  deployment_id: 01f2043315001f65a8293be6558e8b1e
+  deployment_state: SUCCEEDED
+  deployed_at: 2026-12-30T09:26:40Z
+  resources: {'postgres': 'postgres', 'sql-warehouse': 'sql_warehouse', 'serving-endpoint': 'serving_endpoint', 'genie-space': 'genie_space'}
+  user_api_scopes: ['genie', 'model-serving', 'sql']
+  deployed_from_git_folder_app_dir: True
+  anonymous_http_status: 302
+[2026-12-30T09:28:01+00:00] STEP 1: Meeting Queue loaded; opened INV-0001 | as_of_date=2027-01-05 | accounts=['ACC-001', 'ACC-003', 'ACC-005', 'ACC-008'] | meetings=13 | order=['ACC-001:high:85d', '...'] | meeting=INV-0001 Telco Norte MX 2027-01-12 (7 d)
+[2026-12-30T09:28:18+00:00] STEP 2: Brief generated | generated_at=2026-12-30T09:28:01+00:00 | latency_ms=16296 | trace_id=tr-051e6a77d909b235fb81f42af1abcee6 | play_id=P5 | confidence=high | risks=5 | discovery_questions=5 | citations=8 | brief_generated_event_id=6782d693-8035-4f6f-ac54-4d5ad7ba721e
+  NBA (agent): Use the Jan 12 retention-metrics review with Alejandra Ruiz, Roberto Fuentes, and Elena Duarte to present realized KPIs (resolution rate, repeat-contact rate, transfer metrics) and secure Ricardo Navarro's confirmed attendance for the Jan 26 renewal planning session, where you will deliver a full executive value review including roadmap commitments and a multi-year price-protection option to counter the Nimbus Contact quote before procurement's end-of-February deadline.
+  citations: gold.account_360:ACC-001, TR-0001, TR-0002, INV-0001, INV-0002, INV-0003, silver.complaints:ACC-001:outage_callback:6m, silver.renewals:ACC-001
+[2026-12-30T09:28:18+00:00] STEP 3: NBA edited and accepted | decision_id=3e75eefe-0f69-462c-8a6a-f1f512d3285f | decision=edited | decided_at=2026-12-30T09:28:18+00:00 | time_to_nba_seconds=16.9
+  NBA (final): Use the Jan 12 retention-metrics review with Alejandra Ruiz, Roberto Fuentes, and Elena Duarte to present realized KPIs (resolution rate, repeat-contact rate, transfer metrics) and secure Ricardo Navarro's confirmed attendance for the Jan 26 renewal planning session, where you will deliver a full executive value review including roadmap commitments and a multi-year price-protection option to counter the Nimbus Contact quote before procurement's end-of-February deadline. Seller edit: open the 2027-01-12 meeting with the retention metrics recovery plan and confirm the Director of Customer Retention as sponsor before discussing the +5% uplift.
+[2026-12-30T09:28:47+00:00] STEP 4: Genie Q1 before landing | routing_mode=standard | target=genie_chat_mode | status=COMPLETED | latency_ms=24256 | event_id=de2d99ee-a5c6-44b9-a64c-d3c43fcad5ff | signals=none
+  question: Which renewals in the next 90 days have no accepted next best action?
+  sql: WITH `asof` AS ( SELECT max(`as_of_date`) AS `as_of_date` FROM `serverless_stable_vlngbx_catalog`.`gold`.`account_360` ), `accepted_nba_accounts` AS ( SELECT DISTINCT `account_id` FROM `serverless_stable_vlngbx_catalog`.`gold`.`fact_seller_actions` WHERE `decision` IN ('accepted', 'edited') AND coalesce(`notes`, '') <> 'phase5_test' AND `account_id` IS NOT NULL ) SELECT `a`.`account_id`, `a`.`account_name`, `a`.`renewal_end_date`, `a`.`days_to_renewal`, `a`.`arr_usd`, `a`.`proposed_renewal_arr_usd`, `a`.`risk_band` FROM ( SELECT `account_id`, `account_name`, `renewal_end_date`, `days_to_renewa
+  rows: [["ACC-001", "Telco Norte MX", "2027-03-31", "85", "215000.00", "225750.00", "high"]]
+  answer: You want to see the list of renewals happening in the next 90 days that do not have any accepted next best action associated with them.
+  ground truth (as me): ['ACC-001']
+[2026-12-30T09:29:19+00:00] STEP 5: Genie meeting-prep question | routing_mode=agent | target=genie_agent_mode | status=completed | latency_ms=30661 | event_id=98f2dbed-f2c8-4657-af44-394e99bd7393 | signals=['prep:\\bprep(are|aring)?\\b', 'prep:\\bINV-\\d{4}\\b', 'prep:\\blead with\\b', 'multi:\\bshould (i|we)\\b']
+  question: Help me prepare for meeting INV-0001 with Telco Norte MX: which risks should I lead with, and what should I ask the Director of Customer Retention about the competitor quote?
+  sql: SELECT account_id, account_name, as_of_date, renewal_end_date, days_to_renewal, arr_usd, seats, proposed_uplift_pct, proposed_renewal_arr_usd, competitor_name, competitor_quote_arr_usd, competitor_price_delta_pct, price_gap_vs_proposed_usd, agent_assist_adoption_pct, ivr_containment_pct, ivr_containment_trend, complaints_total, complaints_last_90d, repeat_contact_rate, repeat_rate_billing_dispute, transferred_rate, transfer_loop_rate, resolution_rate, complaint_trend_6m, complaint_trend_6m_pct_change, outage_callback_volume_6m, outage_spike_month, renewal_risk_score, risk_band, risk_components
+  answer: # Prep for INV-0001: Telco Norte MX retention metrics review (12 Jan 2027)  **Lead with the competitive and price risk.** Telco Norte MX is high risk, with a score of 80. The renewal is 85 days out, and Nimbus Contact has quoted 18% below current spend. Open with operational proof points (save rate, repeat billing disputes, transfers, agent-assist adoption), because the customer has said those decide whether they stay. \[[1](<workspace_url>)\] \[[2](<workspace_url>)\]  ## Risks to lead with, in order  1. **Competitor price gap.** Current ARR is $215,000 and the proposed renewal is $225,750 (a 5% uplift). Nimbus Contact's quote is $176,300, so the gap against our proposal is $49,450. This is the main reason the account scores high. \[[1](<workspace_url>)\] 2. **Declining save rate.** The save-rate trend is declining. Alejandra Ruiz said in the October QBR that her leadership will evaluate alternative
+[2026-12-30T09:30:15+00:00] STEP 6: Landing job run (after decision, Q1 and meeting-prep) | run_id=821583311882532 | started_at=2026-12-30T09:29:24+00:00 | result_state=SUCCESS | output={'fact_seller_actions_inserted': 1, 'fact_genie_usage_inserted': 3, 'fact_seller_actions_total': 2, 'fact_genie_usage_total': 1074}
+  gold.fact_seller_actions: [{'decision_id': '3e75eefe-0f69-462c-8a6a-f1f512d3285f', 'account_id': 'ACC-001', 'meeting_id': 'INV-0001', 'play_id': 'P5', 'decision': 'edited', 'seller_hash': 'ecbdfd76', 'agent_trace_id': 'tr-051e6a77d909b235fb81f42af1abcee6', 'agent_latency_ms': 16296, 'generated_at': datetime.datetime(2026, 12, 30, 9, 28, 1, 425282), 'decided_at': datetime.datetime(2026, 12, 30, 9, 28, 18, 308583), 'is_synthetic': False}]
+[2026-12-30T09:31:02+00:00] STEP 7: Genie Q1 after landing | routing_mode=standard | target=genie_chat_mode | status=COMPLETED | latency_ms=41626 | event_id=75de167e-3950-401b-be1e-edd4fb9d8827 | signals=none
+  question: Which renewals in the next 90 days have no accepted next best action?
+  sql: WITH `asof` AS ( SELECT MAX(`as_of_date`) AS `as_of_date` FROM `serverless_stable_vlngbx_catalog`.`gold`.`account_360` ), `renewals_90d` AS ( SELECT `a`.`account_id`, `a`.`account_name`, `a`.`renewal_end_date`, `a`.`days_to_renewal`, `a`.`arr_usd`, `a`.`region`, `a`.`country`, `a`.`industry_segment` FROM `serverless_stable_vlngbx_catalog`.`gold`.`account_360` `a` CROSS JOIN `asof` `x` WHERE `a`.`as_of_date` = `x`.`as_of_date` AND `a`.`renewal_end_date` IS NOT NULL AND `a`.`days_to_renewal` BETWEEN 0 AND 90 ), `accepted_nba_for_upcoming_renewals` AS ( SELECT DISTINCT `m`.`account_id` FROM `serv
+  rows: []
+  answer: You want to see the list of renewals that are due in the next 90 days and currently have no accepted next best action associated with them.
+  ground truth (as me): []
+[2026-12-30T09:31:28+00:00] STEP 8: Genie Q3 after landing | routing_mode=standard | target=genie_chat_mode | status=COMPLETED | latency_ms=25020 | event_id=abc1e1fb-9407-4c0a-8445-dbcce2181d2a | signals=none
+  question: What is the average time from meeting invite to an approved NBA this month versus baseline?
+  sql: WITH asof AS ( SELECT MAX(account_360.as_of_date) AS as_of_date FROM `serverless_stable_vlngbx_catalog`.`gold`.`account_360` ), this_month AS ( SELECT AVG(try_divide((unix_timestamp(fact_seller_actions.decided_at) - unix_timestamp(fact_seller_actions.generated_at)),3600.0)) AS avg_time_to_nba_hours, AVG(try_divide((unix_timestamp(fact_seller_actions.decided_at) - unix_timestamp(fact_seller_actions.generated_at)),60.0)) AS avg_time_to_nba_minutes, MAX(fact_seller_actions.is_synthetic) AS is_synthetic FROM `serverless_stable_vlngbx_catalog`.`gold`.`fact_seller_actions` CROSS JOIN asof WHERE fact
+  rows: [["this_month", null, null, null, "Baseline is an assumption of 5 business days (120 hours / 7200 minutes), not computed from data."], ["baseline_assumption_5_business_days", "120.0000000000", "7200.0000000000", null, "Baseline is an assumption of 5 business days (120 hours / 7200 minutes), not computed from data."]]
+  answer: You want to see the average time it takes from when a meeting invite is generated to when the next best action (NBA) is approved by the seller during the current month, compared to a baseline assumption of 5 business days.
+  ground truth (decided_at - generated_at): {'decisions_total': 1, 'decisions_this_month': 0, 'avg_hours_all_real': Decimal('0.0047'), 'avg_minutes_all_real': Decimal('0.28'), 'baseline_business_days_assumption': 5}
+[2026-12-30T09:32:10+00:00] STEP 9: Landing job run (after Q1/Q3 re-ask) | run_id=505953636323497 | started_at=2026-12-30T09:31:29+00:00 | result_state=SUCCESS | output={'fact_seller_actions_inserted': 0, 'fact_genie_usage_inserted': 2, 'fact_seller_actions_total': 2, 'fact_genie_usage_total': 1076}
+--- gold.fact_genie_usage rows for this run's event ids ---
+  6782d693-8035-4f6f-ac54-4d5ad7ba721e: {'event_id': '6782d693-8035-4f6f-ac54-4d5ad7ba721e', 'event_type': 'brief_generated', 'routing_mode': None, 'latency_ms': 16296, 'account_id': 'ACC-001', 'seller_hash': 'ecbdfd76', 'persona': 'AE', 'is_synthetic': False}
+  de2d99ee-a5c6-44b9-a64c-d3c43fcad5ff: {'event_id': 'de2d99ee-a5c6-44b9-a64c-d3c43fcad5ff', 'event_type': 'genie_question', 'routing_mode': 'standard', 'latency_ms': 24256, 'account_id': None, 'seller_hash': 'ecbdfd76', 'persona': 'AE', 'is_synthetic': False}
+  98f2dbed-f2c8-4657-af44-394e99bd7393: {'event_id': '98f2dbed-f2c8-4657-af44-394e99bd7393', 'event_type': 'genie_question', 'routing_mode': 'agent', 'latency_ms': 30661, 'account_id': None, 'seller_hash': 'ecbdfd76', 'persona': 'AE', 'is_synthetic': False}
+  75de167e-3950-401b-be1e-edd4fb9d8827: {'event_id': '75de167e-3950-401b-be1e-edd4fb9d8827', 'event_type': 'genie_question', 'routing_mode': 'standard', 'latency_ms': 41626, 'account_id': None, 'seller_hash': 'ecbdfd76', 'persona': 'AE', 'is_synthetic': False}
+  abc1e1fb-9407-4c0a-8445-dbcce2181d2a: {'event_id': 'abc1e1fb-9407-4c0a-8445-dbcce2181d2a', 'event_type': 'genie_question', 'routing_mode': 'standard', 'latency_ms': 25020, 'account_id': None, 'seller_hash': 'ecbdfd76', 'persona': 'AE', 'is_synthetic': False}
+--- Checks ---
+[PASS] app SP can read the synced table (SELECT only)
+[PASS] app SP can insert into ops.nba_decisions, no UPDATE/DELETE
+[PASS] app SP can insert into ops.app_events, no UPDATE/DELETE
+[PASS] app status RUNNING (RUNNING)
+[PASS] active deployment SUCCEEDED from apps/renewal_copilot in the Git folder
+[PASS] 4 resources: postgres, sql-warehouse, serving-endpoint, genie-space ({'postgres': 'postgres', 'sql-warehouse': 'sql_warehouse', 'serving-endpoint': 'serving_endpoint', 'genie-space': 'genie_space'})
+[PASS] user authorization scopes sql, model-serving, genie
+[PASS] anonymous request is redirected to sign-in / refused (302)
+[PASS] app source has no hostnames, tokens or secrets ([])
+[PASS] app.yaml uses valueFrom for the 4 resources
+[PASS] all app Python files compile
+[PASS] app identity hash = seller hash
+[PASS] queue uses as_of_date 2027-01-05 (2027-01-05)
+[PASS] queue = my 4 UC-visible accounts
+[PASS] queue sorted by risk band, then days to renewal
+[PASS] hero meeting INV-0001 first in queue (INV-0001)
+[PASS] brief has brief, risks, discovery questions, NBA, play_id, citations
+[PASS] hero brief play P5 (priority rank 1) (P5)
+[PASS] agent trace id captured (tr-051e6a77d909b235fb81f42af1abcee6)
+[PASS] ops.nba_decisions row has all 11 fields
+[PASS] Q1 routed to standard mode
+[PASS] Q1 before landing: Genie answered (COMPLETED)
+[PASS] Q1 before landing: hero ACC-001 listed (ground truth agrees) (['ACC-001'])
+[PASS] meeting-prep question routed to agent mode (Genie Agent mode API)
+[PASS] agent mode response completed with an answer (completed)
+[PASS] landing job run (after decision, Q1 and meeting-prep) SUCCESS (SUCCESS)
+[PASS] decision_id in gold.fact_seller_actions (1 row, same fields)
+[PASS] landing run 1 inserted exactly 1 decision ({'fact_seller_actions_inserted': 1, 'fact_genie_usage_inserted': 3, 'fact_seller_actions_total': 2, 'fact_genie_usage_total': 1074})
+[PASS] Q1 after landing: routed to standard mode
+[PASS] Q1 after landing: hero ACC-001 dropped out (Genie and ground truth) (genie mentions hero=False gt=[])
+[PASS] Q3 routed to standard mode (metric lookup) ([])
+[PASS] Q3 answered by Genie (COMPLETED)
+[PASS] Q3 Genie SQL uses decided_at - generated_at, not invites
+[INFO] Q3 'this month' has decisions (as_of month 2027-01) (1 real decision(s), decided on the wall-clock date, none in the synthetic as_of month)
+[PASS] landing job run (after Q1/Q3 re-ask) SUCCESS (SUCCESS)
+[PASS] all 5 event ids in gold.fact_genie_usage with the same routing_mode / latency_ms ({'6782d693-8035-4f6f-ac54-4d5ad7ba721e': None, 'de2d99ee-a5c6-44b9-a64c-d3c43fcad5ff': 'standard', '98f2dbed-f2c8-4657-af44-394e99bd7393': 'agent', '75de167e-3950-401b-be1e-edd4fb9d8827': 'standard', 'abc1e1fb-9407-4c0a-8445-dbcce2181d2a': 'standard'})
+[PASS] brief_generated event latency = agent latency
+[PASS] landing run 2 inserted the 2 later events and no decisions ({'fact_seller_actions_inserted': 0, 'fact_genie_usage_inserted': 2, 'fact_seller_actions_total': 2, 'fact_genie_usage_total': 1076})
+CHECKS: 37 PASS, 0 FAIL, 1 INFO
+run finished: 2026-12-30T09:32:16+00:00
+
+--- Summary (JSON) ---
+{
+  "app": {
+    "app_status": "RUNNING",
+    "compute_status": "ACTIVE",
+    "deployment_id": "01f2043315001f65a8293be6558e8b1e",
+    "deployment_state": "SUCCEEDED",
+    "deployed_at": "2026-12-30T09:26:40Z",
+    "resources": {
+      "postgres": "postgres",
+      "sql-warehouse": "sql_warehouse",
+      "serving-endpoint": "serving_endpoint",
+      "genie-space": "genie_space"
+    },
+    "user_api_scopes": [
+      "genie",
+      "model-serving",
+      "sql"
+    ],
+    "deployed_from_git_folder_app_dir": true,
+    "anonymous_http_status": 302
+  },
+  "routing": {
+    "Q1 before landing": {
+      "routing_mode": "standard",
+      "target": "genie_chat_mode",
+      "latency_ms": 24256,
+      "event_id": "de2d99ee-a5c6-44b9-a64c-d3c43fcad5ff"
+    },
+    "meeting-prep question": {
+      "routing_mode": "agent",
+      "target": "genie_agent_mode",
+      "latency_ms": 30661,
+      "event_id": "98f2dbed-f2c8-4657-af44-394e99bd7393"
+    },
+    "Q1 after landing": {
+      "routing_mode": "standard",
+      "target": "genie_chat_mode",
+      "latency_ms": 41626,
+      "event_id": "75de167e-3950-401b-be1e-edd4fb9d8827"
+    },
+    "Q3 after landing": {
+      "routing_mode": "standard",
+      "target": "genie_chat_mode",
+      "latency_ms": 25020,
+      "event_id": "abc1e1fb-9407-4c0a-8445-dbcce2181d2a"
+    }
+  },
+  "agent_mode_check": "Genie Agent mode API (POST /api/2.0/genie/agents/{space_id}/responses, SSE) is supported in this workspace: meeting-prep / multi-step questions use it; simple lookups use the Conversation API chat mode. No renewal_agent fallback needed.",
+  "decision_id": "3e75eefe-0f69-462c-8a6a-f1f512d3285f",
+  "event_ids": [
+    "6782d693-8035-4f6f-ac54-4d5ad7ba721e",
+    "de2d99ee-a5c6-44b9-a64c-d3c43fcad5ff",
+    "98f2dbed-f2c8-4657-af44-394e99bd7393",
+    "75de167e-3950-401b-be1e-edd4fb9d8827",
+    "abc1e1fb-9407-4c0a-8445-dbcce2181d2a"
+  ],
+  "landing_runs": [
+    821583311882532,
+    505953636323497
+  ],
+  "q1_before": {
+    "genie_mentions_hero": true,
+    "ground_truth": [
+      "ACC-001"
+    ]
+  },
+  "q1_after": {
+    "genie_mentions_hero": false,
+    "ground_truth": []
+  },
+  "q3": {
+    "definition": "decided_at - generated_at (brief request -> seller decision); baseline = 5 business days (assumption from the spec)",
+    "ground_truth": {
+      "decisions_total": 1,
+      "decisions_this_month": 0,
+      "avg_hours_all_real": "0.0047",
+      "avg_minutes_all_real": "0.28",
+      "baseline_business_days_assumption": 5
+    },
+    "genie_answer": "You want to see the average time it takes from when a meeting invite is generated to when the next best action (NBA) is approved by the seller during the current month, compared to a baseline assumption of 5 business days.",
+    "genie_sql": [
+      "WITH asof AS (\n  SELECT MAX(account_360.as_of_date) AS as_of_date\n  FROM `serverless_stable_vlngbx_catalog`.`gold`.`account_360`\n), this_month AS (\n  SELECT\n    AVG(try_divide((unix_timestamp(fact_seller_actions.decided_at) - unix_timestamp(fact_seller_actions.generated_at)),3600.0)) AS avg_time_to_nba_hours,\n    AVG(try_divide((unix_timestamp(fact_seller_actions.decided_at) - unix_timestamp(fact_seller_actions.generated_at)),60.0)) AS avg_time_to_nba_minutes,\n    MAX(fact_seller_actions.is_synthetic) AS is_synthetic\n  FROM `serverless_stable_vlngbx_catalog`.`gold`.`fact_seller_actions`\n  CROSS JOIN asof\n  WHERE fact_seller_actions.decision IN ('accepted', 'edited')\n    AND COALESCE(fact_seller_actions.notes, '') <> 'phase5_test'\n    AND fact_seller_actions.generated_at IS NOT NULL\n    AND fact_seller_actions.decided_at IS NOT NULL\n    AND CAST(fact_seller_actions.decided_at AS DATE) >= CAST(date_trunc('MONTH', asof.as_of_date) AS DATE)\n    AND CAST(fact_seller_actions.decided_at AS DATE) <= asof.as_of_date\n)\nSELECT\n  'this_month' AS period,\n  avg_time_to_nba_hours,\n  avg_time_to_nba_minutes,\n  is_synthetic,\n  'Baseline is an assumption of 5 business days (120 hours / 7200 minutes), not computed from data.' AS baseline_note\nFROM this_month\nUNION ALL\nSELECT\n  'baseline_assumption_5_business_days' AS period,\n  120.0 AS avg_time_to_nba_hours,\n  7200.0 AS avg_time_to_nba_minutes,\n  CAST(NULL AS BOOLEAN) AS is_synthetic,\n  'Baseline is an assumption of 5 business days (120 hours / 7200 minutes), not computed from data.' AS baseline_note"
+    ],
+    "genie_rows": [
+      [
+        "this_month",
+        null,
+        null,
+        null,
+        "Baseline is an assumption of 5 business days (120 hours / 7200 minutes), not computed from data."
+      ],
+      [
+        "baseline_assumption_5_business_days",
+        "120.0000000000",
+        "7200.0000000000",
+        null,
+        "Baseline is an assumption of 5 business days (120 hours / 7200 minutes), not computed from data."
+      ]
+    ]
+  }
+}
