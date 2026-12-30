@@ -1,0 +1,5 @@
+# rerun_reason: review fixes: baseline 40 working h (assumption), eval tile reads ml.agent_eval_results, 4 browser-run decisions landed (job run 1015411720289910)
+sort_order,metric,accounts,arr_usd,account_ids,as_of_date
+1,ARR at risk (high + medium) with no accepted NBA,0,0.00,,
+2,Renewals within 90 days of as_of_date,1,215000.00,ACC-001,2027-01-05
+3,Accounts in scope (row filter: visible to viewer),4,8015000.00,"ACC-001, ACC-003, ACC-005, ACC-008",2027-01-05

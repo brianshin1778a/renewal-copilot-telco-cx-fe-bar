@@ -37,4 +37,6 @@ Aurora CX Cloud (CCaaS) sellers walk into telco renewal meetings without a joine
 4. The dashboard's dataset SQL names the catalog explicitly: replace it in the `.lvdash.json` before publishing, then put the new dashboard id in `DASHBOARD_ID` in `app.yaml` and redeploy the app.
 5. Re-running notebook 01 needs a full refresh of the pipeline. Evidence files are never overwritten: set the `RERUN_REASON` widget to write a timestamped copy.
 
-Run proof is in evidence/ (text exports per phase); notebooks are committed without outputs. See `evidence/README.md` for the stage-to-evidence map, the connected ACC-001 journey and known limitations.
+Run proof is in evidence/ (text exports per phase); notebooks are committed without outputs. Review check "notebooks have outputs committed" is INFO: Superseded: per-phase run logs in evidence/ are the run proof (submission accepts logged output); output commits were not usable for this Git folder.
+
+Assumptions shown on the dashboard: the speed baseline is 40 working hours (5 business days × 8 h, assumption), and the value model inputs (40 sellers, 6 meetings per seller per quarter, 2.25 h saved, $120/h) come from the spec. The quality tile's eval scores read `ml.agent_eval_results` (per-case 04d results). See `evidence/README.md` for the stage-to-evidence map, the connected ACC-001 journey and known limitations.

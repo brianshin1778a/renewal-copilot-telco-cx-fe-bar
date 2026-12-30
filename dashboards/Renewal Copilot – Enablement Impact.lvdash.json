@@ -45,7 +45,7 @@
         "  concat(round(percentile_cont(0.5) WITHIN GROUP (ORDER BY brief_to_decision_sec), 1), ' seconds') AS value_display\n",
         "FROM real_dec\n",
         "UNION ALL\n",
-        "SELECT 2, 'Baseline brief -> decision time', 'assumption (spec): 5 business days', CAST(NULL AS BIGINT), 120.0, '120 h (5 days x 24 h)'\n",
+        "SELECT 2, 'Baseline brief -> decision time', 'assumption (spec): 5 business days x 8 working h', CAST(NULL AS BIGINT), 40.0, '40 h (assumption)'\n",
         "UNION ALL\n",
         "SELECT 3, 'Median agent latency (brief generation)', 'real', count(*),\n",
         "  round(percentile_cont(0.5) WITHIN GROUP (ORDER BY agent_latency_ms) / 3600000, 6),\n",
@@ -63,7 +63,7 @@
       "name": "quality",
       "displayName": "quality",
       "queryLines": [
-        "-- Tile 3 Quality: NBA accept / edit / reject counts and rates (real and synthetic separately) + 04d eval scores (evidence/04d_eval_summary.json).\n",
+        "-- Tile 3 Quality: NBA accept / edit / reject counts and rates (real and synthetic separately) + 04d eval scores read from ml.agent_eval_results.\n",
         "WITH d AS (\n",
         "  SELECT 'real' AS source, decision FROM serverless_stable_vlngbx_catalog.gold.fact_seller_actions\n",
         "  WHERE is_synthetic = false AND coalesce(notes, '') <> 'phase5_test'\n",
@@ -83,8 +83,14 @@
         "  sum(cnt) OVER (PARTITION BY source) AS out_of, round(cnt / nullif(sum(cnt) OVER (PARTITION BY source), 0), 3) AS rate\n",
         "FROM c\n",
         "UNION ALL\n",
-        "SELECT '04d offline eval (run fa09cda0)', item, 'eval, 10 cases', cnt, total, round(cnt / total, 3)\n",
-        "FROM VALUES ('expected behaviour', 10, 10), ('groundedness (non-abstained)', 6, 6), ('guidelines', 8, 10) AS e(item, cnt, total)\n",
+        "SELECT concat('04d offline eval (run ', left(run, 8), ')'), item, concat('eval, ', n_cases, ' cases'), cnt, total, round(cnt / nullif(total, 0), 3)\n",
+        "FROM (\n",
+        "  SELECT max(eval_run_id) AS run, count(*) AS n_cases,\n",
+        "    count_if(expected_behavior = 'yes') AS eb_yes, count(expected_behavior) AS eb_n,\n",
+        "    count_if(groundedness = 'yes') AS gr_yes, count(groundedness) AS gr_n,\n",
+        "    count_if(guidelines = 'yes') AS gl_yes, count(guidelines) AS gl_n\n",
+        "  FROM serverless_stable_vlngbx_catalog.ml.agent_eval_results\n",
+        ") LATERAL VIEW stack(3, 'expected behaviour', eb_yes, eb_n, 'groundedness (non-abstained)', gr_yes, gr_n, 'guidelines', gl_yes, gl_n) s AS item, cnt, total\n",
         "ORDER BY section DESC, source, item"
       ]
     },
@@ -345,7 +351,7 @@
               "version": 2,
               "widgetType": "table",
               "frame": {
-                "title": "2 · Speed: brief → decision vs 5-business-day baseline (assumption), agent latency",
+                "title": "2 · Speed: brief → decision vs 40 h baseline (assumption: 5 business days × 8 h), agent latency",
                 "showTitle": true,
                 "description": "Time-to-NBA = decided_at − generated_at on gold.fact_seller_actions, all real decisions (not only this month). Baseline is an assumption from the spec, not measured.",
                 "showDescription": true
@@ -530,7 +536,7 @@
               "frame": {
                 "title": "3 · Quality: NBA accept / edit / reject (real and synthetic) and 04d eval scores",
                 "showTitle": true,
-                "description": "Real = gold.fact_seller_actions (phase5_test excluded). Synthetic = nba_* events in synthetic usage history. Eval = 04d run (behaviour 10/10, groundedness 6/6, guidelines 8/10).",
+                "description": "Real = gold.fact_seller_actions (phase5_test excluded). Synthetic = nba_* events in synthetic usage history. Eval = ml.agent_eval_results (per-case verdicts of the 04d MLflow eval run).",
                 "showDescription": true
               },
               "encodings": {

@@ -1,0 +1,162 @@
+# rerun_reason: governance controls text: row-filtered table count now read from information_schema (first run said 4 gold tables; live is more)
+# Journey trace: ACC-001, decision 3e75eefe-0f69-462c-8a6a-f1f512d3285f
+# generated_at: 2026-12-30T23:56:03+00:00 | seller_hash: ecbdfd76 | queries run as the notebook user (row-filtered)
+
+## 1. Bronze: raw renewal record (+ raw complaint rows)
+queried_at: 2026-12-30T23:55:48+00:00
+data_timestamp: 2026-12-29 00:43:47.309000
+query:
+SELECT account_id, arr_usd, seats, contract_start_date, contract_end_date, proposed_uplift_pct, competitor_name,
+       competitor_price_delta_pct, regexp_extract(_source_file, '[^/]+$', 0) AS source_file, _ingested_at,
+       (SELECT count(*) FROM serverless_stable_vlngbx_catalog.bronze.complaints WHERE account_id = :acc) AS bronze_complaint_rows
+FROM serverless_stable_vlngbx_catalog.bronze.renewals WHERE account_id = :acc
+rows (1):
+account_id arr_usd seats contract_start_date contract_end_date proposed_uplift_pct competitor_name competitor_price_delta_pct  source_file            _ingested_at  bronze_complaint_rows
+   ACC-001  215000   120          2024-04-01        2027-03-31                 5.0  Nimbus Contact                      -18.0 renewals.csv 2026-12-29 00:43:47.309                    400
+
+## 2. Silver: cleaned renewal (+ complaint and transcript rows)
+queried_at: 2026-12-30T23:55:49+00:00
+data_timestamp: 2026-12-29 00:43:47.309000
+query:
+SELECT account_id, arr_usd, seats, contract_start_date, renewal_end_date, competitor_name, _ingested_at,
+       (SELECT count(*) FROM serverless_stable_vlngbx_catalog.silver.complaints WHERE account_id = :acc) AS silver_complaints,
+       (SELECT count(*) FROM serverless_stable_vlngbx_catalog.silver.transcripts WHERE account_id = :acc) AS silver_transcripts
+FROM serverless_stable_vlngbx_catalog.silver.renewals WHERE account_id = :acc
+rows (1):
+account_id   arr_usd  seats contract_start_date renewal_end_date competitor_name            _ingested_at  silver_complaints  silver_transcripts
+   ACC-001 215000.00    120          2024-04-01       2027-03-31  Nimbus Contact 2026-12-29 00:43:47.309                400                   2
+
+## 3. Gold: account_360
+queried_at: 2026-12-30T23:55:50+00:00
+data_timestamp: 2027-01-05
+query:
+SELECT account_id, account_name, arr_usd, seats, renewal_end_date, as_of_date, days_to_renewal, proposed_uplift_pct,
+       proposed_renewal_arr_usd, competitor_name, competitor_quote_arr_usd, complaints_total, repeat_rate_billing_dispute,
+       transfer_loop_rate, agent_assist_adoption_pct, data_sufficiency
+FROM serverless_stable_vlngbx_catalog.gold.account_360 WHERE account_id = :acc
+rows (1):
+account_id   account_name   arr_usd  seats renewal_end_date as_of_date  days_to_renewal proposed_uplift_pct proposed_renewal_arr_usd competitor_name competitor_quote_arr_usd  complaints_total  repeat_rate_billing_dispute  transfer_loop_rate  agent_assist_adoption_pct data_sufficiency
+   ACC-001 Telco Norte MX 215000.00    120       2027-03-31 2027-01-05               85                5.00                225750.00  Nimbus Contact                176300.00               400                       0.3333                0.13                       35.0       sufficient
+
+## 4. Row-filter visibility as the notebook user
+queried_at: 2026-12-30T23:55:56+00:00
+data_timestamp: n/a
+query:
+SELECT count(DISTINCT account_id) AS visible_accounts, array_sort(collect_set(account_id)) AS visible_account_ids,
+       array_contains(collect_set(account_id), :acc) AS hero_visible,
+       is_account_group_member('enablement_leaders') AS is_enablement_leader
+FROM serverless_stable_vlngbx_catalog.gold.account_360
+rows (1):
+ visible_accounts                  visible_account_ids  hero_visible  is_enablement_leader
+                4 [ACC-001, ACC-003, ACC-005, ACC-008]          True                 False
+row filters:
+  gold.account_360: row filter = `serverless_stable_vlngbx_catalog`.`gold`.`fn_account_row_filter` ON (account_id)
+  gold.account_brief_context: row filter = `serverless_stable_vlngbx_catalog`.`gold`.`fn_account_row_filter` ON (account_id)
+  gold.account_brief_context_synced: row filter = none
+  gold.account_play_matches: row filter = `serverless_stable_vlngbx_catalog`.`gold`.`fn_account_row_filter` ON (account_id)
+  gold.account_play_priority: row filter = none
+  gold.fact_genie_usage: row filter = none
+  gold.fact_seller_actions: row filter = none
+  gold.seller_account_access: row filter = none
+  gold.transcript_insights: row filter = `serverless_stable_vlngbx_catalog`.`gold`.`fn_account_row_filter` ON (account_id)
+  gold.upcoming_meetings: row filter = `serverless_stable_vlngbx_catalog`.`gold`.`fn_account_row_filter` ON (account_id)
+  gold.v_account_brief_context_seller: row filter = none
+(enablement leaders see all 12 accounts: evidence/03_governance.txt, 06_genie_answers.json)
+
+## 5. Gold: transcript_insights (AI-function extraction)
+queried_at: 2026-12-30T23:55:57+00:00
+data_timestamp: 2026-12-30 00:17:12.315010
+query:
+SELECT transcript_id, call_date, call_type, competitor_mentions, price_pressure, save_rate_trend,
+       transcript_mentions_transfer_or_reauth, extraction_status, extracted_at
+FROM serverless_stable_vlngbx_catalog.gold.transcript_insights WHERE account_id = :acc ORDER BY call_date
+rows (2):
+transcript_id  call_date              call_type competitor_mentions  price_pressure save_rate_trend  transcript_mentions_transfer_or_reauth extraction_status               extracted_at
+      TR-0001 2026-10-14                    QBR                  []            True       declining                                    True                ok 2026-12-30 00:17:12.315010
+      TR-0002 2026-11-18 Renewal discovery call    [Nimbus Contact]            True         unknown                                    True                ok 2026-12-30 00:17:12.315010
+
+## 6. Gold: risk score and play priority
+queried_at: 2026-12-30T23:55:59+00:00
+data_timestamp: 2026-12-30 00:37:49.843609
+query:
+SELECT b.account_id, b.renewal_risk_score, b.risk_band, b.next_invite_id, b.built_at,
+       p.play_id, p.play_name, p.priority_rank, p.signals_met, p.signals_total, p.p5_competitive_override
+FROM serverless_stable_vlngbx_catalog.gold.account_brief_context b LEFT JOIN serverless_stable_vlngbx_catalog.gold.account_play_priority p ON p.account_id = b.account_id
+WHERE b.account_id = :acc ORDER BY p.priority_rank
+rows (5):
+account_id  renewal_risk_score risk_band next_invite_id                   built_at play_id                                           play_name  priority_rank  signals_met  signals_total  p5_competitive_override
+   ACC-001                  80      high       INV-0001 2026-12-30 00:37:49.843609      P5  Competitive Renewal Defense: Value-Realized Review              1            2              2                     True
+   ACC-001                  80      high       INV-0001 2026-12-30 00:37:49.843609      P1       First-Contact Resolution for Billing Disputes              2            1              1                    False
+   ACC-001                  80      high       INV-0001 2026-12-30 00:37:49.843609      P2 Context-Preserving Transfers (IVR → Retention Desk)              3            2              2                    False
+   ACC-001                  80      high       INV-0001 2026-12-30 00:37:49.843609      P3                          Agent Assist for Save Desk              4            2              2                    False
+   ACC-001                  80      high       INV-0001 2026-12-30 00:37:49.843609      P4      Proactive Outage Notifications (Cost to Serve)              5            2              2                    False
+
+## 7. Agent response file (evidence/04c_hero_agent_response.json) and the app brief for this decision
+queried_at: 2026-12-30T23:55:59+00:00
+data_timestamp: brief generated 2026-12-30T09:28:01Z (07_app_e2e_run.log)
+query:
+json.load(evidence/04c_hero_agent_response.json)['endpoint_response']; grep STEP lines with the brief in evidence/07_app_e2e_run.log
+rows (1):
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     next_best_action confidence  abstained account_id                                                              citations play_id
+Use the January 12 retention-metrics review with Alejandra Ruiz, Roberto Fuentes, and Elena Duarte to present realized KPIs (repeat-contact rate, transfer-loop rate, agent-assist adoption) and secure agreement on a 90-day improvement plan. Critically, push to convert Ricardo Navarro from optional to confirmed for this meeting — or at minimum lock in his required attendance at the Jan 26 renewal planning session (INV-0002) — so you can deliver the executive value review and multi-year price-protection option to the economic buyer and procurement before the end-of-February benchmark deadline.       high      False    ACC-001 ["gold.account_360:ACC-001", "TR-0001", "TR-0002", "INV-0001", "INV-00      P5
+07 log lines:
+[2026-12-30T09:28:18+00:00] STEP 2: Brief generated | generated_at=2026-12-30T09:28:01+00:00 | latency_ms=16296 | trace_id=tr-051e6a77d909b235fb81f42af1abcee6 | play_id=P5 | confidence=high | risks=5 | discovery_questions=5 | citations=8 | brief_generated_event_id=6782d693-8035-4f6f-ac54-4d5ad7ba721e
+
+## 8. Lakebase Postgres: ops.nba_decisions
+queried_at: 2026-12-30T23:55:59+00:00
+data_timestamp: generated_at 2026-12-30 09:28:01.425282+00:00, decided_at 2026-12-30 09:28:18.308583+00:00
+query:
+SELECT decision_id::text, account_id, meeting_id, play_id, decision, seller_hash, agent_trace_id, agent_latency_ms,
+       generated_at, decided_at, notes
+FROM ops.nba_decisions WHERE decision_id = '3e75eefe-0f69-462c-8a6a-f1f512d3285f'::uuid
+rows (1):
+                         decision_id account_id meeting_id play_id decision seller_hash                      agent_trace_id  agent_latency_ms                     generated_at                       decided_at notes
+3e75eefe-0f69-462c-8a6a-f1f512d3285f    ACC-001   INV-0001      P5   edited    ecbdfd76 tr-051e6a77d909b235fb81f42af1abcee6             16296 2026-12-30 09:28:01.425282+00:00 2026-12-30 09:28:18.308583+00:00  None
+
+## 9. Gold: fact_seller_actions (landed from Lakebase)
+queried_at: 2026-12-30T23:56:00+00:00
+data_timestamp: 2026-12-30 09:29:53.455114
+query:
+SELECT decision_id, account_id, meeting_id, play_id, decision, agent_trace_id, agent_latency_ms, generated_at, decided_at,
+       landed_at, is_synthetic, source_system
+FROM serverless_stable_vlngbx_catalog.gold.fact_seller_actions WHERE decision_id = :dec
+rows (1):
+                         decision_id account_id meeting_id play_id decision                      agent_trace_id  agent_latency_ms               generated_at                 decided_at                  landed_at  is_synthetic              source_system
+3e75eefe-0f69-462c-8a6a-f1f512d3285f    ACC-001   INV-0001      P5   edited tr-051e6a77d909b235fb81f42af1abcee6             16296 2026-12-30 09:28:01.425282 2026-12-30 09:28:18.308583 2026-12-30 09:29:53.455114         False lakebase.ops.nba_decisions
+
+## 10. Genie Q1 before / after landing (app events in gold.fact_genie_usage)
+queried_at: 2026-12-30T23:56:01+00:00
+data_timestamp: 2026-12-30 09:28:47.282666, 2026-12-30 09:31:02.663460
+query:
+SELECT CASE event_id WHEN 'de2d99ee-a5c6-44b9-a64c-d3c43fcad5ff' THEN 'before landing' ELSE 'after landing' END AS ask, event_id, event_ts,
+       event_type, routing_mode, latency_ms, landed_at, is_synthetic
+FROM serverless_stable_vlngbx_catalog.gold.fact_genie_usage WHERE event_id IN ('de2d99ee-a5c6-44b9-a64c-d3c43fcad5ff', '75de167e-3950-401b-be1e-edd4fb9d8827') ORDER BY event_ts
+rows (2):
+           ask                             event_id                   event_ts     event_type routing_mode  latency_ms                  landed_at  is_synthetic
+before landing de2d99ee-a5c6-44b9-a64c-d3c43fcad5ff 2026-12-30 09:28:47.282666 genie_question     standard       24256 2026-12-30 09:30:02.576739         False
+ after landing 75de167e-3950-401b-be1e-edd4fb9d8827 2026-12-30 09:31:02.663460 genie_question     standard       41626 2026-12-30 09:31:57.193621         False
+Q1: Which renewals in the next 90 days have no accepted next best action?
+07 log lines:
+[2026-12-30T09:28:47+00:00] STEP 4: Genie Q1 before landing | routing_mode=standard | target=genie_chat_mode | status=COMPLETED | latency_ms=24256 | event_id=de2d99ee-a5c6-44b9-a64c-d3c43fcad5ff | signals=none
+[2026-12-30T09:30:15+00:00] STEP 6: Landing job run (after decision, Q1 and meeting-prep) | run_id=821583311882532 | started_at=2026-12-30T09:29:24+00:00 | result_state=SUCCESS | output={'fact_seller_actions_inserted': 1, 'fact_genie_usage_inserted': 3, 'fact_seller_actions_total': 2, 'fact_genie_usage_total': 1074}
+[2026-12-30T09:31:02+00:00] STEP 7: Genie Q1 after landing | routing_mode=standard | target=genie_chat_mode | status=COMPLETED | latency_ms=41626 | event_id=75de167e-3950-401b-be1e-edd4fb9d8827 | signals=none
+[2026-12-30T09:32:10+00:00] STEP 9: Landing job run (after Q1/Q3 re-ask) | run_id=505953636323497 | started_at=2026-12-30T09:31:29+00:00 | result_state=SUCCESS | output={'fact_seller_actions_inserted': 0, 'fact_genie_usage_inserted': 2, 'fact_seller_actions_total': 2, 'fact_genie_usage_total': 1076}
+[PASS] Q1 before landing: hero ACC-001 listed (ground truth agrees) (['ACC-001'])
+[PASS] Q1 after landing: hero ACC-001 dropped out (Genie and ground truth) (genie mentions hero=False gt=[])
+
+## 11. Dashboard tile 4 coverage and tile 2 speed (published dashboard)
+queried_at: 2026-12-30T23:56:03+00:00
+data_timestamp: published revision 2026-12-30T22:23:45.789Z
+query:
+dataset 'coverage' and dataset 'speed' SQL from dashboards/Renewal Copilot – Enablement Impact.lvdash.json
+rows (3):
+ sort_order                                            metric  accounts    arr_usd                        account_ids as_of_date
+          1  ARR at risk (high + medium) with no accepted NBA         0       0.00                                          None
+          2             Renewals within 90 days of as_of_date         1  215000.00                            ACC-001 2027-01-05
+          3 Accounts in scope (row filter: visible to viewer)         4 8015000.00 ACC-001, ACC-003, ACC-005, ACC-008 2027-01-05
+tile 2 speed rows:
+ sort_order                                  metric                                            basis     n  value_hours     value_display
+          1           Median brief -> decision time             real (all rows, not only this month)   5.0     0.006800      24.5 seconds
+          2         Baseline brief -> decision time assumption (spec): 5 business days x 8 working h   NaN    40.000000 40 h (assumption)
+          3 Median agent latency (brief generation)                                             real   5.0     0.005713      20.6 seconds
+          4 Median agent latency (brief generation)                                        synthetic 247.0     0.001548       5.6 seconds

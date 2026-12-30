@@ -1,0 +1,30 @@
+# rerun_reason: governance controls text: row-filtered table count now read from information_schema (first run said 4 gold tables; live is more)
+run started: 2026-12-30T23:55:43+00:00 | account: ACC-001 | decision: 3e75eefe-0f69-462c-8a6a-f1f512d3285f | seller_hash: ecbdfd76
+dashboard datasets: ['adoption', 'coverage', 'quality', 'speed', 'value_model']
+layer 1 Bronze: raw renewal record (+ raw complaint rows): 1 row(s)
+layer 2 Silver: cleaned renewal (+ complaint and transcript rows): 1 row(s)
+layer 3 Gold: account_360: 1 row(s)
+layer 4 Row-filter visibility as the notebook user: 1 row(s)
+layer 5 Gold: transcript_insights (AI-function extraction): 2 row(s)
+layer 6 Gold: risk score and play priority: 5 row(s)
+layer 7 Agent response file (evidence/04c_hero_agent_response.json) and the app brief for this decision: 1 row(s)
+layer 8 Lakebase Postgres: ops.nba_decisions: 1 row(s)
+layer 9 Gold: fact_seller_actions (landed from Lakebase): 1 row(s)
+layer 10 Genie Q1 before / after landing (app events in gold.fact_genie_usage): 2 row(s)
+layer 11 Dashboard tile 4 coverage and tile 2 speed (published dashboard): 3 row(s)
+[PASS] bronze, silver and gold each have the hero renewal row
+[PASS] hero visible through the row filter (4 accounts visible)
+[PASS] transcript insights extracted for the hero (2 transcripts)
+[PASS] hero risk score and top play present (score 80, top play P5)
+[PASS] decision row in Lakebase (edited)
+[PASS] decision row in gold matches Lakebase (decision and trace id equal)
+[PASS] Genie Q1 before and after events in gold
+[PASS] hero in the dashboard coverage tile
+[PASS] deck: median brief->decision equals tile 2 (24.5 s vs 24.5 seconds)
+[PASS] deck: median agent latency equals tile 2 (20568 ms vs 20.6 seconds)
+[PASS] deck: decision counts equal tile 3 ({'accepted': 1, 'edited': 2, 'rejected': 2} vs {'accepted': 1, 'edited': 2, 'rejected': 2})
+[PASS] deck: value model = 40 x 6 x 2.25 x $120
+[PASS] deck: eval = 10/10, 6/6, 8/10 (no rubric change)
+[PASS] deck: hero ARR 215,000 and 120 seats
+[INFO] deck: real sample size (n=5 real decisions: medians are not statistically meaningful)
+14 PASS / 0 FAIL / 1 INFO | files: 09_journey_trace_20261230T235603.txt, 09_deck_facts_20261230T235615.json | run finished: 2026-12-30T23:56:19+00:00

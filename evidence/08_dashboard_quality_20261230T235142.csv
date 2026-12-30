@@ -1,0 +1,11 @@
+# rerun_reason: review fixes: baseline 40 working h (assumption), eval tile reads ml.agent_eval_results, 4 browser-run decisions landed (job run 1015411720289910)
+section,item,source,count,out_of,rate
+Seller decisions on NBA,accepted,real,1,5,0.2
+Seller decisions on NBA,edited,real,2,5,0.4
+Seller decisions on NBA,rejected,real,2,5,0.4
+Seller decisions on NBA,accepted,synthetic,114,247,0.462
+Seller decisions on NBA,edited,synthetic,76,247,0.308
+Seller decisions on NBA,rejected,synthetic,57,247,0.231
+04d offline eval (run fa09cda0),expected behaviour,"eval, 10 cases",10,10,1.0
+04d offline eval (run fa09cda0),groundedness (non-abstained),"eval, 10 cases",6,6,1.0
+04d offline eval (run fa09cda0),guidelines,"eval, 10 cases",8,10,0.8

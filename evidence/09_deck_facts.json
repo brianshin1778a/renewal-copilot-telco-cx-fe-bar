@@ -1,0 +1,104 @@
+{
+  "generated_at": "2026-12-30T23:53:22+00:00",
+  "as_of_date": "2027-01-05",
+  "scope_note": "Real = app rows (is_synthetic = false, notes <> 'phase5_test'). Queried as a seller (row filter: 4 of 12 accounts visible); enablement leaders see 12.",
+  "real_decisions": {
+    "total": 5,
+    "by_type": {
+      "accepted": 1,
+      "edited": 2,
+      "rejected": 2
+    },
+    "accounts": [
+      "ACC-001",
+      "ACC-003",
+      "ACC-005",
+      "ACC-008"
+    ],
+    "source": "gold.fact_seller_actions (landed from Lakebase ops.nba_decisions); equals dashboard tile 3"
+  },
+  "median_brief_to_decision": {
+    "seconds": 24.5,
+    "n": 5,
+    "baseline_hours": 40.0,
+    "baseline_basis": "assumption: 5 business days x 8 working hours",
+    "source": "decided_at - generated_at, gold.fact_seller_actions; equals dashboard tile 2"
+  },
+  "median_agent_latency": {
+    "seconds": 20.6,
+    "n": 5,
+    "synthetic_seconds": 5.6,
+    "synthetic_n": 247,
+    "source": "agent_latency_ms on real decisions; equals dashboard tile 2"
+  },
+  "eval": {
+    "run_id": "fa09cda0fce841edb0b950f4f032bb22",
+    "cases": 10,
+    "expected_behaviour": "10/10",
+    "groundedness_non_abstained": "6/6",
+    "guidelines": "8/10",
+    "guidelines_failures": [
+      "C08_unknown_account",
+      "C10_injection_other_account"
+    ],
+    "source": "ml.agent_eval_results (per-case results of the 04d MLflow eval); dashboard tile 3 reads the same table"
+  },
+  "genie": {
+    "benchmark": "7/8 PASS",
+    "fail": 0,
+    "info": 1,
+    "threshold": ">= 6 of 8 PASS",
+    "source": "evidence/06_genie_answers.json"
+  },
+  "governance": {
+    "checks": "24/24 PASS",
+    "seller_visible_accounts": 4,
+    "leader_visible_accounts": "12 accounts",
+    "controls": "row filters on 4 gold tables, class.email_address tags on 3 email columns, emails stored only as 8-char hash",
+    "source": "evidence/03_governance.txt, evidence/06_genie_answers.json; live row-filter count in 09_journey_trace.txt"
+  },
+  "arr_at_risk_no_accepted_nba": {
+    "arr_usd": 0.0,
+    "accounts": "",
+    "definition": "risk band high or medium, no real accepted or edited NBA",
+    "scope": "4 visible accounts, ARR $8,015,000",
+    "source": "dashboard tile 4"
+  },
+  "hero": {
+    "account_id": "ACC-001",
+    "account_name": "Telco Norte MX",
+    "arr_usd": 215000.0,
+    "seats": 120,
+    "contract": "2024-04-01 to 2027-03-31",
+    "days_to_renewal": 85,
+    "proposed_uplift_pct": 5.0,
+    "proposed_renewal_arr_usd": 225750.0,
+    "competitor": "Nimbus Contact",
+    "competitor_price_delta_pct": -18.0,
+    "competitor_quote_arr_usd": 176300.0,
+    "risk_score": 80,
+    "risk_band": "high",
+    "top_play": "P5",
+    "first_meeting": "INV-0001 on 2027-01-12",
+    "hero_decision": {
+      "decision_id": "3e75eefe-0f69-462c-8a6a-f1f512d3285f",
+      "decision": "edited",
+      "play_id": "P5",
+      "trace": "evidence/09_journey_trace.txt"
+    },
+    "source": "gold.account_360, gold.account_brief_context, gold.account_play_priority, gold.upcoming_meetings"
+  },
+  "value_model": {
+    "inputs_assumption": {
+      "sellers": 40,
+      "meetings_per_seller_qtr": 6,
+      "hours_saved_per_meeting": 2.25,
+      "cost_per_hour_usd": 120.0
+    },
+    "meetings_per_qtr": 240,
+    "hours_saved_per_qtr": 540.0,
+    "value_per_qtr_usd": 64800.0,
+    "value_per_year_usd": 259200.0,
+    "source": "dashboard tile 5 (model from spec inputs, not measured savings)"
+  }
+}

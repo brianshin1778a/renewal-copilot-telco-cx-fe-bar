@@ -1,0 +1,6 @@
+# rerun_reason: review fixes: baseline 40 working h (assumption), eval tile reads ml.agent_eval_results, 4 browser-run decisions landed (job run 1015411720289910)
+sort_order,metric,basis,n,value_hours,value_display
+1,Median brief -> decision time,"real (all rows, not only this month)",5.0,0.0068,24.5 seconds
+2,Baseline brief -> decision time,assumption (spec): 5 business days x 8 working h,,40.0,40 h (assumption)
+3,Median agent latency (brief generation),real,5.0,0.005713,20.6 seconds
+4,Median agent latency (brief generation),synthetic,247.0,0.001548,5.6 seconds

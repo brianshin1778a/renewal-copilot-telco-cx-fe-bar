@@ -1,0 +1,62 @@
+# rerun_reason: browser-run check-code fix: Lakebase built-in databricks_superuser is a valid INSERT role (first file failed that check); mask only [HTTP] client IPs
+# Phase 07 - browser runs in the deployed app (review fix #3)
+# generated_at: 2026-12-30T23:50:37+00:00 | seller_hash: ecbdfd76 | Postgres and gold read as the notebook user (read-only)
+
+run started: 2026-12-30T23:50:34+00:00 | seller_hash: ecbdfd76
+--- 1. Lakebase ops.nba_decisions (browser runs) ---
+  dda283fd-8b2b-49fd-a865-a6ad3f17e2f6 | ACC-001 INV-0003 play=P5 | rejected | final_nba changed=True | generated 21:25:16 decided 21:29:46 UTC | brief->decision 270.4 s | agent 48266 ms | trace tr-9e820184be2b15d42fec2cbf323a9e00 | notes=None
+  dc9c2115-d1ff-4839-83a6-3bb005d859bb | ACC-005 INV-0019 play=P1 | accepted | final_nba changed=False | generated 23:30:00 decided 23:35:39 UTC | brief->decision 339.5 s | agent 42428 ms | trace tr-6f32f51a9125316a0aa3c38cff412cee | notes=None
+  f0192041-1309-4550-b30f-8ce1941b33f2 | ACC-003 INV-0009 play=P5 | edited | final_nba changed=False | generated 23:36:18 decided 23:36:42 UTC | brief->decision 24.5 s | agent 20568 ms | trace tr-d185b7a0c817b5bf03817e1357e51525 | notes=None
+  d034a546-c670-4d7b-907b-798212fdcf94 | ACC-008 INV-0028 play=None | rejected | final_nba changed=True | generated 23:42:27 decided 23:42:48 UTC | brief->decision 21.8 s | agent 17016 ms | trace tr-6677d0e0635bb0821e354f42eb4b65f8 | notes=None
+--- 1b. Lakebase ops.app_events in the browser window ---
+  001490a8-a8b1-4a30-a89e-e0f41240e67f | 21:26:04 | brief_generated | ACC-001 | latency 48266 | meeting_id=INV-0003; trace=tr-9e820184be2b15d42fec2cbf323a9e00
+  1fbd6812-e160-4ac1-8881-683338629548 | 21:30:50 | genie_question | None | latency 25921 | target=genie_chat_mode; status=COMPLETED; conversation_id=01f2049839611fb1ba0536f6dd40b18a
+  1fedf2e8-8d50-4379-a325-0db140115179 | 21:37:38 | genie_question | None | latency 28703 | target=genie_agent_mode; status=completed; conversation_id=01f204992af81a1dbc03ae4419e6d0d3
+  d8f3d8a3-bf9a-429e-b10e-092e9f13d531 | 23:30:42 | brief_generated | ACC-005 | latency 42428 | meeting_id=INV-0019; trace=tr-6f32f51a9125316a0aa3c38cff412cee
+  528cb616-3e3f-44a4-815e-41b7e4225313 | 23:36:38 | brief_generated | ACC-003 | latency 20568 | meeting_id=INV-0009; trace=tr-d185b7a0c817b5bf03817e1357e51525
+  a01cdbdc-cda2-496c-b8cf-5a2504e223ad | 23:42:44 | brief_generated | ACC-008 | latency 17016 | meeting_id=INV-0028; trace=tr-6677d0e0635bb0821e354f42eb4b65f8
+  roles with INSERT on ops.nba_decisions / ops.app_events: ['app service principal', 'databricks_superuser', 'table owner (notebook user)']
+--- 2. Landing job run ---
+  run_id=1015411720289910 | result_state=SUCCESS | started=2026-12-30T23:43:28Z | output={"fact_seller_actions_inserted": 4, "fact_genie_usage_inserted": 6, "fact_seller_actions_total": 6, "fact_genie_usage_total": 1082}
+--- 3. Gold ---
+  fact_seller_actions dda283fd-8b2b-49fd-a865-a6ad3f17e2f6: {'decision_id': 'dda283fd-8b2b-49fd-a865-a6ad3f17e2f6', 'decision': 'rejected', 'agent_trace_id': 'tr-9e820184be2b15d42fec2cbf323a9e00', 'agent_latency_ms': 48266, 'is_synthetic': False, 'source_system': 'lakebase.ops.nba_decisions', 'landed_at': datetime.datetime(2026, 12, 30, 23, 43, 53, 537298)}
+  fact_seller_actions dc9c2115-d1ff-4839-83a6-3bb005d859bb: {'decision_id': 'dc9c2115-d1ff-4839-83a6-3bb005d859bb', 'decision': 'accepted', 'agent_trace_id': 'tr-6f32f51a9125316a0aa3c38cff412cee', 'agent_latency_ms': 42428, 'is_synthetic': False, 'source_system': 'lakebase.ops.nba_decisions', 'landed_at': datetime.datetime(2026, 12, 30, 23, 43, 53, 537298)}
+  fact_seller_actions f0192041-1309-4550-b30f-8ce1941b33f2: {'decision_id': 'f0192041-1309-4550-b30f-8ce1941b33f2', 'decision': 'edited', 'agent_trace_id': 'tr-d185b7a0c817b5bf03817e1357e51525', 'agent_latency_ms': 20568, 'is_synthetic': False, 'source_system': 'lakebase.ops.nba_decisions', 'landed_at': datetime.datetime(2026, 12, 30, 23, 43, 53, 537298)}
+  fact_seller_actions d034a546-c670-4d7b-907b-798212fdcf94: {'decision_id': 'd034a546-c670-4d7b-907b-798212fdcf94', 'decision': 'rejected', 'agent_trace_id': 'tr-6677d0e0635bb0821e354f42eb4b65f8', 'agent_latency_ms': 17016, 'is_synthetic': False, 'source_system': 'lakebase.ops.nba_decisions', 'landed_at': datetime.datetime(2026, 12, 30, 23, 43, 53, 537298)}
+  fact_genie_usage: 6 of 6 window events landed (['brief_generated', 'genie_question'])
+  real decisions now in gold (all, incl. the phase 7 E2E row): {'accepted': 1, 'edited': 2, 'rejected': 2}
+--- 4. App logs (source: databricks apps logs CLI; HTTP stream lines are logged when the websocket closes) ---
+  1798665801 [HTTP] <client_ip> - - [30/Dec/2026:21:23:20 +0000] "GET / HTTP/1.1" 302 495 "-" "<Chrome/159 macOS>"
+  1798665809 [HTTP] <client_ip> - <user_id>@<workspace_id> [30/Dec/2026:21:23:28 +0000] "GET / HTTP/1.1" 200 2943 "-" "<Chrome/159 macOS>"
+  1798665913 [APP] 2026-12-30 21:25:12.958 Please replace `use_container_width` with `width`.
+  1798665913 [APP] 2026-12-30 21:25:13.913 Please replace `use_container_width` with `width`.
+  1798666707 [APP] 2026-12-30 21:38:27.051 Please replace `use_container_width` with `width`.
+  1798667549 [BUILD] [INFO] Starting deployment... (phase 8 deployment)
+  1798667557 [APP] 2026-12-30 21:52:37.530 Uvicorn server started on 0.0.0.0:8000
+  1798667590 [HTTP] <client_ip> - <user_id>@<workspace_id> [30/Dec/2026:21:23:29 +0000] "GET /_stcore/stream HTTP/1.1" 101 0 "-" "<Chrome/159 macOS>"
+  1798667593 [HTTP] <client_ip> - <user_id>@<workspace_id> [30/Dec/2026:21:53:13 +0000] "GET /_stcore/health HTTP/1.1" 200 2 "-" "<Chrome/159 macOS>"
+  1798671665 [HTTP] <client_ip> - <user_id>@<workspace_id> [30/Dec/2026:23:01:04 +0000] "GET / HTTP/1.1" 304 0 "-" "<Chrome/159 macOS>"
+  1798671666 [HTTP] <client_ip> - <user_id>@<workspace_id> [30/Dec/2026:21:53:13 +0000] "GET /_stcore/stream HTTP/1.1" 101 0 "-" "<Chrome/159 macOS>"
+  1798671672 [APP] 2026-12-30 23:01:12.322 Please replace `use_container_width` with `width`.
+  1798673347 [APP] 2026-12-30 23:29:07.530 Please replace `use_container_width` with `width`.
+  1798673371 [APP] 2026-12-30 23:29:31.067 Please replace `use_container_width` with `width`.
+  1798673389 [APP] 2026-12-30 23:29:49.017 Please replace `use_container_width` with `width`.
+  1798674138 [APP] 2026-12-30 23:42:18.352 Please replace `use_container_width` with `width`.
+  active deployment now: 01f2049b4ce211dc8030384afe7e887b (the 21:29 ACC-001 reject ran on the phase 7 deployment, the other 3 on phase 8)
+--- Checks ---
+[PASS] 4 browser decisions in Lakebase (['dda283fd', 'dc9c2115', 'f0192041', 'd034a546'])
+[PASS] accept, edit and reject all present (['accepted', 'edited', 'rejected'])
+[PASS] the 3 requested runs are on 3 different accounts (['ACC-003', 'ACC-005', 'ACC-008'])
+[PASS] all rows carry this seller's hash and no test note
+[PASS] accepted decision kept the agent NBA unchanged
+[INFO] edited decision changed the NBA text (ACC-003 was saved with 'Edit and accept' and the agent text unchanged)
+[PASS] each decision has its brief_generated event (same trace id)
+[PASS] INSERT roles are only the app service principal, the table owner and Lakebase's built-in databricks_superuser (['app service principal', 'databricks_superuser', 'table owner (notebook user)'])
+[PASS] no other decisions written in the browser window (0 other rows)
+[INFO] writer identity: app service principal (inferred, Postgres keeps no per-row writer) (the app writes as PGUSER = app service principal (copilot_core.pg_connect); the other INSERT roles are the table owner, who made no writes in the window, and the built-in databricks_superuser admin role. Not directly provable from Postgres.)
+[PASS] landing job run succeeded
+[PASS] all 4 decisions in gold with the same decision, trace and latency, is_synthetic = false
+[PASS] all app events in the window landed in gold.fact_genie_usage (6/6)
+[INFO] app logs: per-request lines for each decision (app has no request-level logging (Streamlit websocket); log shows the browser sessions and page renders 10-30 s before each brief)
+CHECKS: 11 PASS, 0 FAIL, 3 INFO
+run finished: 2026-12-30T23:50:37+00:00
