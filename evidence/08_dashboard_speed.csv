@@ -1,0 +1,5 @@
+sort_order,metric,basis,n,value_hours,value_display
+1,Median brief -> decision time,"real (all rows, not only this month)",1.0,0.0047,16.9 seconds
+2,Baseline brief -> decision time,assumption (spec): 5 business days,,120.0,120 h (5 days x 24 h)
+3,Median agent latency (brief generation),real,1.0,0.004527,16.3 seconds
+4,Median agent latency (brief generation),synthetic,247.0,0.001548,5.6 seconds

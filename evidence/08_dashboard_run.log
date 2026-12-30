@@ -1,0 +1,99 @@
+run started: 2026-12-30T21:53:07+00:00
+catalog: serverless_stable_vlngbx_catalog | dashboard: 01f2049a6800143cbd85fe497c9e1eac | app: renewal-copilot
+seller_hash: ecbdfd76
+dashboard file datasets: ['adoption', 'coverage', 'quality', 'speed', 'value_model'] | widgets: 5
+exported adoption: 40 rows, columns ['week', 'source', 'persona', 'series', 'genie_questions', 'active_sellers_synthetic', 'active_sellers_real']
+exported speed: 4 rows, columns ['sort_order', 'metric', 'basis', 'n', 'value_hours', 'value_display']
+exported quality: 9 rows, columns ['section', 'item', 'source', 'count', 'out_of', 'rate']
+exported coverage: 3 rows, columns ['sort_order', 'metric', 'accounts', 'arr_usd', 'account_ids', 'as_of_date']
+exported value_model: 8 rows, columns ['sort_order', 'item', 'value', 'unit', 'type']
+04d eval summary keys: ['aggregate_metrics', 'cases', 'checks', 'code_check', 'eval_run_id', 'eval_seconds', 'judges', 'known_limitations', 'known_limitations_added_utc', 'phase', 'results', 'target', 'tested_as']
+dashboard: Renewal Copilot – Enablement Impact | warehouse: 272cd4da1eae0685
+[PASS] dashboard has at most 5 tiles: 5 widgets
+[PASS] dashboard file has no absolute workspace path or email: 
+[PASS] dataset adoption returns rows: 40 rows
+[PASS] dataset adoption has no seller identity column: week,source,persona,series,genie_questions,active_sellers_synthetic,active_sellers_real
+[PASS] dataset speed returns rows: 4 rows
+[PASS] dataset speed has no seller identity column: sort_order,metric,basis,n,value_hours,value_display
+[PASS] dataset quality returns rows: 9 rows
+[PASS] dataset quality has no seller identity column: section,item,source,count,out_of,rate
+[PASS] dataset coverage returns rows: 3 rows
+[PASS] dataset coverage has no seller identity column: sort_order,metric,accounts,arr_usd,account_ids,as_of_date
+[PASS] dataset value_model returns rows: 8 rows
+[PASS] dataset value_model has no seller identity column: sort_order,item,value,unit,type
+[PASS] adoption: real Genie questions match fact_genie_usage: 4 vs 4
+[PASS] adoption: synthetic Genie questions match fact_genie_usage: 576 vs 576
+[PASS] adoption: phase5_test rows excluded: test rows exist in gold and are not counted
+[PASS] speed: median brief->decision matches recomputation: 16.9 seconds (n=1); recomputed 16.9 s over 1 real decisions
+[PASS] speed: baseline row is labelled as assumption: assumption (spec): 5 business days
+[INFO] speed: real sample size: n=1 real decision(s); median is not statistically meaningful yet
+[FAIL] quality: synthetic accept/edit/reject counts match: {<bound method IndexOpsMixin.item of section    Seller decisions on NBA
+item                      accepted
+source                   synthetic
+count                          114
+out_of                         247
+rate                         0.462
+Name: 3, dtype: object>: 114, <bound method IndexOpsMixin.item of section    Seller decisions on NBA
+item                        edited
+source                   synthetic
+count                           76
+out_of                         247
+rate                         0.308
+Name: 4, dtype: object>: 76, <bound method IndexOpsMixin.item of section    Seller decisions on NBA
+item                      rejected
+source                   synthetic
+count                           57
+out_of                         247
+rate                         0.231
+Name: 5, dtype: object>: 57} vs {'edited': 76, 'rejected': 57, 'accepted': 114}
+[FAIL] quality: real accept/edit/reject counts match: {<bound method IndexOpsMixin.item of section    Seller decisions on NBA
+item                      accepted
+source                        real
+count                            0
+out_of                           1
+rate                           0.0
+Name: 0, dtype: object>: 0, <bound method IndexOpsMixin.item of section    Seller decisions on NBA
+item                        edited
+source                        real
+count                            1
+out_of                           1
+rate                           1.0
+Name: 1, dtype: object>: 1, <bound method IndexOpsMixin.item of section    Seller decisions on NBA
+item                      rejected
+source                        real
+count                            0
+out_of                           1
+rate                           0.0
+Name: 2, dtype: object>: 0} vs {'edited': 1}
+[FAIL] quality: 04d eval scores shown as 10/10, 6/6, 8/10: {<bound method IndexOpsMixin.item of section    04d offline eval (run fa09cda0)
+item                    expected behaviour
+source                      eval, 10 cases
+count                                   10
+out_of                                  10
+rate                                   1.0
+Name: 6, dtype: object>: '10/10', <bound method IndexOpsMixin.item of section    04d offline eval (run fa09cda0)
+item          groundedness (non-abstained)
+source                      eval, 10 cases
+count                                    6
+out_of                                   6
+rate                                   1.0
+Name: 7, dtype: object>: '6/6', <bound method IndexOpsMixin.item of section    04d offline eval (run fa09cda0)
+item                            guidelines
+source                      eval, 10 cases
+count                                    8
+out_of                                  10
+rate                                   0.8
+Name: 8, dtype: object>: '8/10'}
+[INFO] quality: 04d eval values are static (typed from evidence/04d_eval_summary.json): not live: re-running 04d does not update the tile
+[PASS] coverage: ARR at risk with no accepted NBA matches recomputation: ACC-003 $1,500,000 vs $1,500,000
+[PASS] coverage: renewals within 90 days matches recomputation: ACC-001 $215,000 vs $215,000
+[INFO] coverage: scoped by row filter to the viewer's accounts: 4 account(s) visible to this user (enablement leaders see 12)
+[PASS] value model: 40 x 6 x 2.25 h x $120 = $64,800 per quarter: 64,800
+[PASS] value model: inputs labelled assumption: 
+[PASS] dashboard published: published revision at 2026-12-30T22:09:46.367Z
+[PASS] dashboard published without embedded credentials: embed_credentials=False
+[FAIL] app.yaml DASHBOARD_ID set to this dashboard: not found
+[PASS] app RUNNING: ApplicationState.RUNNING / ComputeState.ACTIVE
+[PASS] app active deployment is newer than Phase 7 deployment: 01f2049b4ce211dc8030384afe7e887b AppDeploymentState.SUCCEEDED
+summary: 25 PASS / 4 FAIL / 3 INFO
+run finished: 2026-12-30T22:11:00+00:00

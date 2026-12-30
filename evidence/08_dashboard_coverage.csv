@@ -1,0 +1,4 @@
+sort_order,metric,accounts,arr_usd,account_ids,as_of_date
+1,ARR at risk (high + medium) with no accepted NBA,1,1500000.00,ACC-003,2027-01-05
+2,Renewals within 90 days of as_of_date,1,215000.00,ACC-001,2027-01-05
+3,Accounts in scope (row filter: visible to viewer),4,8015000.00,"ACC-001, ACC-003, ACC-005, ACC-008",2027-01-05

@@ -1,0 +1,692 @@
+{
+  "datasets": [
+    {
+      "name": "adoption",
+      "displayName": "adoption",
+      "queryLines": [
+        "-- Tile 1 Adoption: Genie questions per week by persona and source; weekly active sellers (AE/SC, any event).\n",
+        "-- real = is_synthetic false, excluding notes = 'phase5_test'.\n",
+        "WITH ev AS (\n",
+        "  SELECT DATE(DATE_TRUNC('WEEK', event_ts)) AS week, CASE WHEN is_synthetic THEN 'synthetic' ELSE 'real' END AS source, persona, event_type, seller_hash\n",
+        "  FROM serverless_stable_vlngbx_catalog.gold.fact_genie_usage\n",
+        "  WHERE is_synthetic OR coalesce(notes, '') <> 'phase5_test'\n",
+        "),\n",
+        "q AS (\n",
+        "  SELECT week, source, persona, concat(persona, ' · ', source) AS series, count(*) AS genie_questions\n",
+        "  FROM ev WHERE event_type = 'genie_question' GROUP BY ALL\n",
+        "),\n",
+        "s AS (\n",
+        "  -- NULLIF: a week with no events of a source is no data (not 0), so the line does not fake a drop.\n",
+        "  SELECT week, nullif(count(DISTINCT CASE WHEN source = 'synthetic' THEN seller_hash END), 0) AS active_sellers_synthetic,\n",
+        "         nullif(count(DISTINCT CASE WHEN source = 'real' THEN seller_hash END), 0) AS active_sellers_real\n",
+        "  FROM ev WHERE persona IN ('AE', 'SC') AND seller_hash IS NOT NULL GROUP BY week\n",
+        ")\n",
+        "SELECT q.week, q.source, q.persona, q.series, q.genie_questions, s.active_sellers_synthetic, s.active_sellers_real\n",
+        "FROM q LEFT JOIN s USING (week)\n",
+        "ORDER BY week, source, persona"
+      ]
+    },
+    {
+      "name": "speed",
+      "displayName": "speed",
+      "queryLines": [
+        "-- Tile 2 Speed: median brief -> decision (decided_at - generated_at) over ALL real decisions; baseline is a spec assumption.\n",
+        "WITH real_dec AS (\n",
+        "  SELECT (unix_millis(decided_at) - unix_millis(generated_at)) / 1000.0 AS brief_to_decision_sec, agent_latency_ms\n",
+        "  FROM serverless_stable_vlngbx_catalog.gold.fact_seller_actions\n",
+        "  WHERE is_synthetic = false AND coalesce(notes, '') <> 'phase5_test'\n",
+        "),\n",
+        "syn_brief AS (\n",
+        "  SELECT latency_ms FROM serverless_stable_vlngbx_catalog.gold.fact_genie_usage\n",
+        "  WHERE is_synthetic AND event_type = 'brief_generated' AND latency_ms IS NOT NULL\n",
+        ")\n",
+        "SELECT 1 AS sort_order, 'Median brief -> decision time' AS metric, 'real (all rows, not only this month)' AS basis, count(*) AS n,\n",
+        "  round(percentile_cont(0.5) WITHIN GROUP (ORDER BY brief_to_decision_sec) / 3600, 4) AS value_hours,\n",
+        "  concat(round(percentile_cont(0.5) WITHIN GROUP (ORDER BY brief_to_decision_sec), 1), ' seconds') AS value_display\n",
+        "FROM real_dec\n",
+        "UNION ALL\n",
+        "SELECT 2, 'Baseline brief -> decision time', 'assumption (spec): 5 business days', CAST(NULL AS BIGINT), 120.0, '120 h (5 days x 24 h)'\n",
+        "UNION ALL\n",
+        "SELECT 3, 'Median agent latency (brief generation)', 'real', count(*),\n",
+        "  round(percentile_cont(0.5) WITHIN GROUP (ORDER BY agent_latency_ms) / 3600000, 6),\n",
+        "  concat(round(percentile_cont(0.5) WITHIN GROUP (ORDER BY agent_latency_ms) / 1000, 1), ' seconds')\n",
+        "FROM real_dec\n",
+        "UNION ALL\n",
+        "SELECT 4, 'Median agent latency (brief generation)', 'synthetic', count(*),\n",
+        "  round(percentile_cont(0.5) WITHIN GROUP (ORDER BY latency_ms) / 3600000, 6),\n",
+        "  concat(round(percentile_cont(0.5) WITHIN GROUP (ORDER BY latency_ms) / 1000, 1), ' seconds')\n",
+        "FROM syn_brief\n",
+        "ORDER BY sort_order"
+      ]
+    },
+    {
+      "name": "quality",
+      "displayName": "quality",
+      "queryLines": [
+        "-- Tile 3 Quality: NBA accept / edit / reject counts and rates (real and synthetic separately) + 04d eval scores (evidence/04d_eval_summary.json).\n",
+        "WITH d AS (\n",
+        "  SELECT 'real' AS source, decision FROM serverless_stable_vlngbx_catalog.gold.fact_seller_actions\n",
+        "  WHERE is_synthetic = false AND coalesce(notes, '') <> 'phase5_test'\n",
+        "  UNION ALL\n",
+        "  SELECT 'synthetic', replace(event_type, 'nba_', '') FROM serverless_stable_vlngbx_catalog.gold.fact_genie_usage\n",
+        "  WHERE is_synthetic AND event_type IN ('nba_accepted', 'nba_edited', 'nba_rejected')\n",
+        "),\n",
+        "grid AS (\n",
+        "  SELECT source, decision FROM (VALUES ('real'), ('synthetic')) s(source)\n",
+        "  CROSS JOIN (VALUES ('accepted', 1), ('edited', 2), ('rejected', 3)) k(decision, o)\n",
+        "),\n",
+        "c AS (\n",
+        "  SELECT g.source, g.decision, count(d.decision) AS cnt\n",
+        "  FROM grid g LEFT JOIN d ON d.source = g.source AND d.decision = g.decision GROUP BY ALL\n",
+        ")\n",
+        "SELECT 'Seller decisions on NBA' AS section, decision AS item, source, cnt AS count,\n",
+        "  sum(cnt) OVER (PARTITION BY source) AS out_of, round(cnt / nullif(sum(cnt) OVER (PARTITION BY source), 0), 3) AS rate\n",
+        "FROM c\n",
+        "UNION ALL\n",
+        "SELECT '04d offline eval (run fa09cda0)', item, 'eval, 10 cases', cnt, total, round(cnt / total, 3)\n",
+        "FROM VALUES ('expected behaviour', 10, 10), ('groundedness (non-abstained)', 6, 6), ('guidelines', 8, 10) AS e(item, cnt, total)\n",
+        "ORDER BY section DESC, source, item"
+      ]
+    },
+    {
+      "name": "coverage",
+      "displayName": "coverage",
+      "queryLines": [
+        "-- Tile 4 Coverage: ARR at risk (high + medium) with no accepted NBA (real accepted or edited), renewals within 90 days of as_of_date.\n",
+        "-- account_brief_context is row-filtered: each viewer sees only the accounts they may see.\n",
+        "WITH acc AS (\n",
+        "  SELECT account_id, risk_band, arr_usd, days_to_renewal, as_of_date FROM serverless_stable_vlngbx_catalog.gold.account_brief_context\n",
+        "),\n",
+        "nba AS (\n",
+        "  SELECT DISTINCT account_id FROM serverless_stable_vlngbx_catalog.gold.fact_seller_actions\n",
+        "  WHERE is_synthetic = false AND coalesce(notes, '') <> 'phase5_test' AND decision IN ('accepted', 'edited')\n",
+        ")\n",
+        "SELECT 1 AS sort_order, 'ARR at risk (high + medium) with no accepted NBA' AS metric, count(*) AS accounts, coalesce(sum(arr_usd), 0) AS arr_usd,\n",
+        "  coalesce(concat_ws(', ', sort_array(collect_list(account_id))), '') AS account_ids, max(as_of_date) AS as_of_date\n",
+        "FROM acc WHERE risk_band IN ('high', 'medium') AND account_id NOT IN (SELECT account_id FROM nba)\n",
+        "UNION ALL\n",
+        "SELECT 2, 'Renewals within 90 days of as_of_date', count(*), coalesce(sum(arr_usd), 0), coalesce(concat_ws(', ', sort_array(collect_list(account_id))), ''), max(as_of_date)\n",
+        "FROM acc WHERE days_to_renewal BETWEEN 0 AND 90\n",
+        "UNION ALL\n",
+        "SELECT 3, 'Accounts in scope (row filter: visible to viewer)', count(*), sum(arr_usd), concat_ws(', ', sort_array(collect_list(account_id))), max(as_of_date)\n",
+        "FROM acc\n",
+        "ORDER BY sort_order"
+      ]
+    },
+    {
+      "name": "value_model",
+      "displayName": "value_model",
+      "queryLines": [
+        "-- Tile 5 Value model: meetings x 2.25 h x $120. All inputs are assumptions from the spec.\n",
+        "WITH i AS (SELECT 40 AS sellers, 6 AS meetings_per_seller_qtr, 2.25 AS hours_saved_per_meeting, 120 AS cost_per_hour_usd)\n",
+        "SELECT * FROM (\n",
+        "  SELECT 1 AS sort_order, 'Sellers' AS item, CAST(sellers AS DECIMAL(12,2)) AS value, 'sellers' AS unit, 'assumption' AS type FROM i\n",
+        "  UNION ALL SELECT 2, 'Meetings per seller per quarter', meetings_per_seller_qtr, 'meetings', 'assumption' FROM i\n",
+        "  UNION ALL SELECT 3, 'Prep time saved per meeting', hours_saved_per_meeting, 'hours', 'assumption' FROM i\n",
+        "  UNION ALL SELECT 4, 'Loaded cost per hour', cost_per_hour_usd, 'USD', 'assumption' FROM i\n",
+        "  UNION ALL SELECT 5, 'Meetings per quarter (sellers x meetings)', sellers * meetings_per_seller_qtr, 'meetings', 'calculated' FROM i\n",
+        "  UNION ALL SELECT 6, 'Hours saved per quarter (meetings x 2.25 h)', sellers * meetings_per_seller_qtr * hours_saved_per_meeting, 'hours', 'calculated' FROM i\n",
+        "  UNION ALL SELECT 7, 'Value per quarter (hours x $120)', sellers * meetings_per_seller_qtr * hours_saved_per_meeting * cost_per_hour_usd, 'USD', 'calculated' FROM i\n",
+        "  UNION ALL SELECT 8, 'Value per year (quarter x 4)', sellers * meetings_per_seller_qtr * hours_saved_per_meeting * cost_per_hour_usd * 4, 'USD', 'calculated' FROM i\n",
+        ") ORDER BY sort_order"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "impact",
+      "displayName": "Enablement Impact",
+      "layout": [
+        {
+          "widget": {
+            "name": "t1_adoption",
+            "queries": [
+              {
+                "name": "combo_primary_1",
+                "query": {
+                  "datasetName": "adoption",
+                  "fields": [
+                    {
+                      "name": "week",
+                      "expression": "`week`"
+                    },
+                    {
+                      "name": "series",
+                      "expression": "`series`"
+                    },
+                    {
+                      "name": "genie_questions",
+                      "expression": "SUM(`genie_questions`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "combo_secondary_1",
+                "query": {
+                  "datasetName": "adoption",
+                  "fields": [
+                    {
+                      "name": "week",
+                      "expression": "`week`"
+                    },
+                    {
+                      "name": "active_sellers_synthetic",
+                      "expression": "MAX(`active_sellers_synthetic`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "combo_secondary_2",
+                "query": {
+                  "datasetName": "adoption",
+                  "fields": [
+                    {
+                      "name": "week",
+                      "expression": "`week`"
+                    },
+                    {
+                      "name": "active_sellers_real",
+                      "expression": "MAX(`active_sellers_real`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "combo",
+              "frame": {
+                "title": "1 · Adoption: Genie questions per week by persona, and weekly active sellers",
+                "showTitle": true,
+                "description": "Bars: Genie questions per week, split by persona and source (synthetic history vs real app events). Lines: weekly active sellers (AE/SC with any event). Real = is_synthetic false, phase5_test excluded.",
+                "showDescription": true
+              },
+              "encodings": {
+                "x": {
+                  "fieldName": "week",
+                  "displayName": "Week",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "primary": {
+                    "scale": {
+                      "type": "quantitative"
+                    },
+                    "axis": {
+                      "title": "Genie questions"
+                    },
+                    "layers": [
+                      {
+                        "visual": "bar",
+                        "queryName": "combo_primary_1",
+                        "mark": {
+                          "layout": "stack"
+                        },
+                        "encodings": {
+                          "value": {
+                            "fieldName": "genie_questions",
+                            "displayName": "Genie questions"
+                          },
+                          "color": {
+                            "fieldName": "series",
+                            "displayName": "Persona · source",
+                            "scale": {
+                              "type": "categorical"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "secondary": {
+                    "scale": {
+                      "type": "quantitative"
+                    },
+                    "axis": {
+                      "title": "Weekly active sellers"
+                    },
+                    "layers": [
+                      {
+                        "visual": "line",
+                        "queryName": "combo_secondary_1",
+                        "mark": {
+                          "colors": [
+                            "#1B3139"
+                          ]
+                        },
+                        "encodings": {
+                          "value": {
+                            "fieldName": "active_sellers_synthetic",
+                            "displayName": "Weekly active sellers · synthetic"
+                          }
+                        }
+                      },
+                      {
+                        "visual": "line",
+                        "queryName": "combo_secondary_2",
+                        "mark": {
+                          "colors": [
+                            "#FF3621"
+                          ],
+                          "linePatterns": [
+                            "dashed"
+                          ],
+                          "marker": {
+                            "shape": "circle"
+                          },
+                          "size": 2
+                        },
+                        "encodings": {
+                          "value": {
+                            "fieldName": "active_sellers_real",
+                            "displayName": "Weekly active sellers · real"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "t2_speed",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "speed",
+                  "fields": [
+                    {
+                      "name": "sort_order",
+                      "expression": "`sort_order`"
+                    },
+                    {
+                      "name": "metric",
+                      "expression": "`metric`"
+                    },
+                    {
+                      "name": "basis",
+                      "expression": "`basis`"
+                    },
+                    {
+                      "name": "n",
+                      "expression": "`n`"
+                    },
+                    {
+                      "name": "value_display",
+                      "expression": "`value_display`"
+                    },
+                    {
+                      "name": "value_hours",
+                      "expression": "`value_hours`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "frame": {
+                "title": "2 · Speed: brief → decision vs 5-business-day baseline (assumption), agent latency",
+                "showTitle": true,
+                "description": "Time-to-NBA = decided_at − generated_at on gold.fact_seller_actions, all real decisions (not only this month). Baseline is an assumption from the spec, not measured.",
+                "showDescription": true
+              },
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "metric",
+                    "displayName": "Metric"
+                  },
+                  {
+                    "fieldName": "basis",
+                    "displayName": "Basis"
+                  },
+                  {
+                    "fieldName": "n",
+                    "displayName": "n"
+                  },
+                  {
+                    "fieldName": "value_display",
+                    "displayName": "Value"
+                  },
+                  {
+                    "fieldName": "value_hours",
+                    "displayName": "Hours",
+                    "format": {
+                      "type": "number-plain",
+                      "abbreviation": "none",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 4
+                      }
+                    }
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "t4_coverage",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "coverage",
+                  "fields": [
+                    {
+                      "name": "metric",
+                      "expression": "`metric`"
+                    },
+                    {
+                      "name": "accounts",
+                      "expression": "`accounts`"
+                    },
+                    {
+                      "name": "arr_usd",
+                      "expression": "`arr_usd`"
+                    },
+                    {
+                      "name": "account_ids",
+                      "expression": "`account_ids`"
+                    },
+                    {
+                      "name": "as_of_date",
+                      "expression": "`as_of_date`"
+                    },
+                    {
+                      "name": "sort_order",
+                      "expression": "`sort_order`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "frame": {
+                "title": "4 · Coverage: ARR at risk with no accepted NBA, renewals within 90 days",
+                "showTitle": true,
+                "description": "At risk = risk_band high or medium. Accepted NBA = a real seller decision accepted or edited. Window = days_to_renewal 0–90 from as_of_date. Row-filtered: each viewer sees only accounts they can access.",
+                "showDescription": true
+              },
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "metric",
+                    "displayName": "Metric"
+                  },
+                  {
+                    "fieldName": "accounts",
+                    "displayName": "Accounts"
+                  },
+                  {
+                    "fieldName": "arr_usd",
+                    "displayName": "ARR (USD)",
+                    "format": {
+                      "type": "number-currency",
+                      "currencyCode": "USD",
+                      "abbreviation": "none",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 0
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "account_ids",
+                    "displayName": "Account ids"
+                  },
+                  {
+                    "fieldName": "as_of_date",
+                    "displayName": "as_of_date"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 8,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "t3_quality",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "quality",
+                  "fields": [
+                    {
+                      "name": "section",
+                      "expression": "`section`"
+                    },
+                    {
+                      "name": "source",
+                      "expression": "`source`"
+                    },
+                    {
+                      "name": "item",
+                      "expression": "`item`"
+                    },
+                    {
+                      "name": "count",
+                      "expression": "`count`"
+                    },
+                    {
+                      "name": "out_of",
+                      "expression": "`out_of`"
+                    },
+                    {
+                      "name": "rate",
+                      "expression": "`rate`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "frame": {
+                "title": "3 · Quality: NBA accept / edit / reject (real and synthetic) and 04d eval scores",
+                "showTitle": true,
+                "description": "Real = gold.fact_seller_actions (phase5_test excluded). Synthetic = nba_* events in synthetic usage history. Eval = 04d run (behaviour 10/10, groundedness 6/6, guidelines 8/10).",
+                "showDescription": true
+              },
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "section",
+                    "displayName": "Section",
+                    "columnWidth": 190
+                  },
+                  {
+                    "fieldName": "source",
+                    "displayName": "Source"
+                  },
+                  {
+                    "fieldName": "item",
+                    "displayName": "Item"
+                  },
+                  {
+                    "fieldName": "count",
+                    "displayName": "Count"
+                  },
+                  {
+                    "fieldName": "out_of",
+                    "displayName": "Out of"
+                  },
+                  {
+                    "fieldName": "rate",
+                    "displayName": "Rate",
+                    "format": {
+                      "type": "number-percent",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 1
+                      }
+                    }
+                  }
+                ],
+                "rowOrder": [
+                  {
+                    "by": "column-reversed",
+                    "field": {
+                      "index": 0
+                    }
+                  },
+                  {
+                    "by": "column",
+                    "field": {
+                      "index": 1
+                    }
+                  },
+                  {
+                    "by": "column",
+                    "field": {
+                      "index": 2
+                    }
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 14,
+            "width": 7,
+            "height": 8
+          }
+        },
+        {
+          "widget": {
+            "name": "t5_value_model",
+            "queries": [
+              {
+                "name": "main",
+                "query": {
+                  "datasetName": "value_model",
+                  "fields": [
+                    {
+                      "name": "sort_order",
+                      "expression": "`sort_order`"
+                    },
+                    {
+                      "name": "item",
+                      "expression": "`item`"
+                    },
+                    {
+                      "name": "value",
+                      "expression": "`value`"
+                    },
+                    {
+                      "name": "unit",
+                      "expression": "`unit`"
+                    },
+                    {
+                      "name": "type",
+                      "expression": "`type`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "frame": {
+                "title": "5 · Value model: meetings × 2.25 h × $120 (inputs are assumptions)",
+                "showTitle": true,
+                "description": "Model, not measured savings. Inputs from the spec: 40 sellers, 6 meetings per seller per quarter, 2.25 h prep saved per meeting, $120 per hour.",
+                "showDescription": true
+              },
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "item",
+                    "displayName": "Item"
+                  },
+                  {
+                    "fieldName": "value",
+                    "displayName": "Value",
+                    "format": {
+                      "type": "number-plain",
+                      "abbreviation": "none",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 2
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "unit",
+                    "displayName": "Unit"
+                  },
+                  {
+                    "fieldName": "type",
+                    "displayName": "Type"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main"
+              }
+            }
+          },
+          "position": {
+            "x": 7,
+            "y": 14,
+            "width": 5,
+            "height": 8
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ]
+}

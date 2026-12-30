@@ -1,0 +1,9 @@
+sort_order,item,value,unit,type
+1,Sellers,40.00,sellers,assumption
+2,Meetings per seller per quarter,6.00,meetings,assumption
+3,Prep time saved per meeting,2.25,hours,assumption
+4,Loaded cost per hour,120.00,USD,assumption
+5,Meetings per quarter (sellers x meetings),240.00,meetings,calculated
+6,Hours saved per quarter (meetings x 2.25 h),540.00,hours,calculated
+7,Value per quarter (hours x $120),64800.00,USD,calculated
+8,Value per year (quarter x 4),259200.00,USD,calculated

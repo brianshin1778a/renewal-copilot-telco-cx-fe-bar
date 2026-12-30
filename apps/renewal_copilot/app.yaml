@@ -14,5 +14,5 @@ env:
     value: serverless_stable_vlngbx_catalog
   - name: SYNCED_TABLE             # Postgres schema.table of the synced brief context
     value: gold.account_brief_context_synced
-  - name: DASHBOARD_ID             # Phase 8 AI/BI dashboard id (linked, not embedded); empty until published
-    value: ""
+  - name: DASHBOARD_ID             # Phase 8 AI/BI dashboard "Renewal Copilot – Enablement Impact" (linked, not embedded)
+    value: "01f2049a6800143cbd85fe497c9e1eac"

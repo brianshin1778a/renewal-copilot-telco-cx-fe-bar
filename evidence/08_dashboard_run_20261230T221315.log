@@ -1,0 +1,51 @@
+# rerun_reason: fixed check-code bugs (pandas r.item, app.yaml regex) after first run
+run started: 2026-12-30T22:12:51+00:00
+catalog: serverless_stable_vlngbx_catalog | dashboard: 01f2049a6800143cbd85fe497c9e1eac | app: renewal-copilot
+seller_hash: ecbdfd76
+dashboard file datasets: ['adoption', 'coverage', 'quality', 'speed', 'value_model'] | widgets: 5
+exported adoption: 40 rows, columns ['week', 'source', 'persona', 'series', 'genie_questions', 'active_sellers_synthetic', 'active_sellers_real']
+exported speed: 4 rows, columns ['sort_order', 'metric', 'basis', 'n', 'value_hours', 'value_display']
+exported quality: 9 rows, columns ['section', 'item', 'source', 'count', 'out_of', 'rate']
+exported coverage: 3 rows, columns ['sort_order', 'metric', 'accounts', 'arr_usd', 'account_ids', 'as_of_date']
+exported value_model: 8 rows, columns ['sort_order', 'item', 'value', 'unit', 'type']
+04d eval summary keys: ['aggregate_metrics', 'cases', 'checks', 'code_check', 'eval_run_id', 'eval_seconds', 'judges', 'known_limitations', 'known_limitations_added_utc', 'phase', 'results', 'target', 'tested_as']
+dashboard: Renewal Copilot – Enablement Impact | warehouse: 272cd4da1eae0685
+[PASS] dashboard has at most 5 tiles: 5 widgets
+[PASS] dashboard file has no absolute workspace path or email: 
+[PASS] dataset adoption returns rows: 40 rows
+[PASS] dataset adoption has no seller identity column: week,source,persona,series,genie_questions,active_sellers_synthetic,active_sellers_real
+[PASS] dataset adoption: re-run result identical to evidence/08_dashboard_adoption.csv: unchanged, not rewritten
+[PASS] dataset speed returns rows: 4 rows
+[PASS] dataset speed has no seller identity column: sort_order,metric,basis,n,value_hours,value_display
+[PASS] dataset speed: re-run result identical to evidence/08_dashboard_speed.csv: unchanged, not rewritten
+[PASS] dataset quality returns rows: 9 rows
+[PASS] dataset quality has no seller identity column: section,item,source,count,out_of,rate
+[PASS] dataset quality: re-run result identical to evidence/08_dashboard_quality.csv: unchanged, not rewritten
+[PASS] dataset coverage returns rows: 3 rows
+[PASS] dataset coverage has no seller identity column: sort_order,metric,accounts,arr_usd,account_ids,as_of_date
+[PASS] dataset coverage: re-run result identical to evidence/08_dashboard_coverage.csv: unchanged, not rewritten
+[PASS] dataset value_model returns rows: 8 rows
+[PASS] dataset value_model has no seller identity column: sort_order,item,value,unit,type
+[PASS] dataset value_model: re-run result identical to evidence/08_dashboard_value_model.csv: unchanged, not rewritten
+[PASS] adoption: real Genie questions match fact_genie_usage: 4 vs 4
+[PASS] adoption: synthetic Genie questions match fact_genie_usage: 576 vs 576
+[PASS] adoption: phase5_test rows excluded: test rows exist in gold and are not counted
+[PASS] speed: median brief->decision matches recomputation: 16.9 seconds (n=1); recomputed 16.9 s over 1 real decisions
+[PASS] speed: baseline row is labelled as assumption: assumption (spec): 5 business days
+[INFO] speed: real sample size: n=1 real decision(s); median is not statistically meaningful yet
+[PASS] quality: synthetic accept/edit/reject counts match: {'accepted': 114, 'edited': 76, 'rejected': 57} vs {'edited': 76, 'rejected': 57, 'accepted': 114}
+[PASS] quality: real accept/edit/reject counts match: {'accepted': 0, 'edited': 1, 'rejected': 0} vs {'edited': 1}
+[PASS] quality: 04d eval scores shown as 10/10, 6/6, 8/10: {'expected behaviour': '10/10', 'groundedness (non-abstained)': '6/6', 'guidelines': '8/10'}
+[INFO] quality: 04d eval values are static (typed from evidence/04d_eval_summary.json): not live: re-running 04d does not update the tile
+[PASS] coverage: ARR at risk with no accepted NBA matches recomputation: ACC-003 $1,500,000 vs $1,500,000
+[PASS] coverage: renewals within 90 days matches recomputation: ACC-001 $215,000 vs $215,000
+[INFO] coverage: scoped by row filter to the viewer's accounts: 4 account(s) visible to this user (enablement leaders see 12)
+[PASS] value model: 40 x 6 x 2.25 h x $120 = $64,800 per quarter: 64,800
+[PASS] value model: inputs labelled assumption: 
+[PASS] dashboard published: published revision at 2026-12-30T22:09:46.367Z
+[PASS] dashboard published without embedded credentials: embed_credentials=False
+[PASS] app.yaml DASHBOARD_ID set to this dashboard: 01f2049a6800143cbd85fe497c9e1eac
+[PASS] app RUNNING: ApplicationState.RUNNING / ComputeState.ACTIVE
+[PASS] app active deployment is newer than Phase 7 deployment: 01f2049b4ce211dc8030384afe7e887b AppDeploymentState.SUCCEEDED
+summary: 34 PASS / 0 FAIL / 3 INFO
+run finished: 2026-12-30T22:13:15+00:00
