@@ -1,0 +1,1727 @@
+{
+  "generated_at": "2026-12-30T00:39:09+00:00",
+  "table": "gold.account_play_matches",
+  "rows": 55,
+  "notes": [
+    "designed profile = test-data intent, not ground truth; differences explained by fixed rules (weights kept, not tuned).",
+    "4 sufficient-data accounts match no play (ACC-008, ACC-009, ACC-010, ACC-011): 04c gives a brief plus a generic renewal health check, play_id = null, and states no play was triggered.",
+    "save_rate_trend is 'unknown' in 59/60 transcripts (04a), so play P3 effectively triggers on agent_assist_adoption_pct < 50 alone.",
+    "Extraction (04a) ran once and is stored; temperature 0 on system.ai.claude-opus-4-6 was not fully deterministic (TR-0001 probe vs batch), so 04b reads the stored batch and never re-calls the model."
+  ],
+  "matched_plays_by_account": {
+    "ACC-001": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5"
+    ],
+    "ACC-002": [
+      "P1",
+      "P2",
+      "P3"
+    ],
+    "ACC-003": [
+      "P1",
+      "P2",
+      "P3",
+      "P4",
+      "P5"
+    ],
+    "ACC-004": [
+      "P2"
+    ],
+    "ACC-005": [
+      "P1",
+      "P2",
+      "P3"
+    ],
+    "ACC-006": [
+      "P1",
+      "P2"
+    ],
+    "ACC-007": [
+      "P1",
+      "P2",
+      "P5"
+    ],
+    "ACC-008": [],
+    "ACC-009": [],
+    "ACC-010": [],
+    "ACC-011": [],
+    "ACC-012": []
+  },
+  "evaluations": [
+    {
+      "account_id": "ACC-001",
+      "play_id": "P1",
+      "play_name": "First-Contact Resolution for Billing Disputes",
+      "trigger_logic": "ALL",
+      "is_match": true,
+      "signals_met": 1,
+      "signals_total": 1,
+      "signal_evaluations": [
+        {
+          "signal": "billing_dispute_repeat_rate",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "0.25",
+          "actual": "0.3333",
+          "met": true
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-001"
+      ],
+      "match_rank": 5
+    },
+    {
+      "account_id": "ACC-001",
+      "play_id": "P2",
+      "play_name": "Context-Preserving Transfers (IVR → Retention Desk)",
+      "trigger_logic": "ANY",
+      "is_match": true,
+      "signals_met": 2,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "transcript_mentions_transfer_or_reauth",
+          "source": "transcripts",
+          "op": "=",
+          "threshold": "true",
+          "actual": "true",
+          "met": true
+        },
+        {
+          "signal": "transfer_rate",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "0.2",
+          "actual": "0.405",
+          "met": true
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-001",
+        "TR-0001",
+        "TR-0002"
+      ],
+      "match_rank": 1
+    },
+    {
+      "account_id": "ACC-001",
+      "play_id": "P3",
+      "play_name": "Agent Assist for Save Desk",
+      "trigger_logic": "ANY",
+      "is_match": true,
+      "signals_met": 2,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "agent_assist_adoption_pct",
+          "source": "accounts",
+          "op": "<",
+          "threshold": "50",
+          "actual": "35.0",
+          "met": true
+        },
+        {
+          "signal": "save_rate_trend",
+          "source": "transcripts",
+          "op": "=",
+          "threshold": "falling",
+          "actual": "falling",
+          "met": true
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-001",
+        "TR-0001",
+        "TR-0002"
+      ],
+      "match_rank": 2
+    },
+    {
+      "account_id": "ACC-001",
+      "play_id": "P4",
+      "play_name": "Proactive Outage Notifications (Cost to Serve)",
+      "trigger_logic": "ANY",
+      "is_match": true,
+      "signals_met": 2,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "outage_spike_month",
+          "source": "complaints",
+          "op": "exists",
+          "threshold": "true",
+          "actual": "true",
+          "met": true
+        },
+        {
+          "signal": "outage_callback_volume_6m",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "40",
+          "actual": "103",
+          "met": true
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-001",
+        "silver.complaints:ACC-001:outage_callback:6m"
+      ],
+      "match_rank": 3
+    },
+    {
+      "account_id": "ACC-001",
+      "play_id": "P5",
+      "play_name": "Competitive Renewal Defense: Value-Realized Review",
+      "trigger_logic": "ALL",
+      "is_match": true,
+      "signals_met": 2,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "competitor_mentioned_or_price_benchmark",
+          "source": "transcripts/renewals",
+          "op": "=",
+          "threshold": "true",
+          "actual": "true",
+          "met": true
+        },
+        {
+          "signal": "days_to_renewal",
+          "source": "renewals",
+          "op": "<",
+          "threshold": "120",
+          "actual": "85",
+          "met": true
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-001",
+        "TR-0001",
+        "TR-0002",
+        "silver.renewals:ACC-001"
+      ],
+      "match_rank": 4
+    },
+    {
+      "account_id": "ACC-002",
+      "play_id": "P1",
+      "play_name": "First-Contact Resolution for Billing Disputes",
+      "trigger_logic": "ALL",
+      "is_match": true,
+      "signals_met": 1,
+      "signals_total": 1,
+      "signal_evaluations": [
+        {
+          "signal": "billing_dispute_repeat_rate",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "0.25",
+          "actual": "0.3235",
+          "met": true
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-002"
+      ],
+      "match_rank": 2
+    },
+    {
+      "account_id": "ACC-002",
+      "play_id": "P2",
+      "play_name": "Context-Preserving Transfers (IVR → Retention Desk)",
+      "trigger_logic": "ANY",
+      "is_match": true,
+      "signals_met": 2,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "transcript_mentions_transfer_or_reauth",
+          "source": "transcripts",
+          "op": "=",
+          "threshold": "true",
+          "actual": "true",
+          "met": true
+        },
+        {
+          "signal": "transfer_rate",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "0.2",
+          "actual": "0.4545",
+          "met": true
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-002",
+        "TR-0003",
+        "TR-0004",
+        "TR-0005",
+        "TR-0006",
+        "TR-0007",
+        "TR-0008",
+        "TR-0009",
+        "TR-0010"
+      ],
+      "match_rank": 1
+    },
+    {
+      "account_id": "ACC-002",
+      "play_id": "P3",
+      "play_name": "Agent Assist for Save Desk",
+      "trigger_logic": "ANY",
+      "is_match": true,
+      "signals_met": 1,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "agent_assist_adoption_pct",
+          "source": "accounts",
+          "op": "<",
+          "threshold": "50",
+          "actual": "28.0",
+          "met": true
+        },
+        {
+          "signal": "save_rate_trend",
+          "source": "transcripts",
+          "op": "=",
+          "threshold": "falling",
+          "actual": "unknown",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-002"
+      ],
+      "match_rank": 3
+    },
+    {
+      "account_id": "ACC-002",
+      "play_id": "P4",
+      "play_name": "Proactive Outage Notifications (Cost to Serve)",
+      "trigger_logic": "ANY",
+      "is_match": false,
+      "signals_met": 0,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "outage_spike_month",
+          "source": "complaints",
+          "op": "exists",
+          "threshold": "true",
+          "actual": "false",
+          "met": false
+        },
+        {
+          "signal": "outage_callback_volume_6m",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "40",
+          "actual": "27",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-002"
+      ],
+      "match_rank": 5
+    },
+    {
+      "account_id": "ACC-002",
+      "play_id": "P5",
+      "play_name": "Competitive Renewal Defense: Value-Realized Review",
+      "trigger_logic": "ALL",
+      "is_match": false,
+      "signals_met": 1,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "competitor_mentioned_or_price_benchmark",
+          "source": "transcripts/renewals",
+          "op": "=",
+          "threshold": "true",
+          "actual": "true",
+          "met": true
+        },
+        {
+          "signal": "days_to_renewal",
+          "source": "renewals",
+          "op": "<",
+          "threshold": "120",
+          "actual": "176",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-002",
+        "TR-0003",
+        "TR-0004",
+        "TR-0005",
+        "TR-0006",
+        "TR-0007",
+        "TR-0008",
+        "TR-0009",
+        "TR-0010",
+        "silver.renewals:ACC-002"
+      ],
+      "match_rank": 4
+    },
+    {
+      "account_id": "ACC-003",
+      "play_id": "P1",
+      "play_name": "First-Contact Resolution for Billing Disputes",
+      "trigger_logic": "ALL",
+      "is_match": true,
+      "signals_met": 1,
+      "signals_total": 1,
+      "signal_evaluations": [
+        {
+          "signal": "billing_dispute_repeat_rate",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "0.25",
+          "actual": "0.4059",
+          "met": true
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-003"
+      ],
+      "match_rank": 3
+    },
+    {
+      "account_id": "ACC-003",
+      "play_id": "P2",
+      "play_name": "Context-Preserving Transfers (IVR → Retention Desk)",
+      "trigger_logic": "ANY",
+      "is_match": true,
+      "signals_met": 1,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "transcript_mentions_transfer_or_reauth",
+          "source": "transcripts",
+          "op": "=",
+          "threshold": "true",
+          "actual": "false",
+          "met": false
+        },
+        {
+          "signal": "transfer_rate",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "0.2",
+          "actual": "0.4226",
+          "met": true
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-003"
+      ],
+      "match_rank": 4
+    },
+    {
+      "account_id": "ACC-003",
+      "play_id": "P3",
+      "play_name": "Agent Assist for Save Desk",
+      "trigger_logic": "ANY",
+      "is_match": true,
+      "signals_met": 1,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "agent_assist_adoption_pct",
+          "source": "accounts",
+          "op": "<",
+          "threshold": "50",
+          "actual": "40.0",
+          "met": true
+        },
+        {
+          "signal": "save_rate_trend",
+          "source": "transcripts",
+          "op": "=",
+          "threshold": "falling",
+          "actual": "unknown",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-003"
+      ],
+      "match_rank": 5
+    },
+    {
+      "account_id": "ACC-003",
+      "play_id": "P4",
+      "play_name": "Proactive Outage Notifications (Cost to Serve)",
+      "trigger_logic": "ANY",
+      "is_match": true,
+      "signals_met": 2,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "outage_spike_month",
+          "source": "complaints",
+          "op": "exists",
+          "threshold": "true",
+          "actual": "true",
+          "met": true
+        },
+        {
+          "signal": "outage_callback_volume_6m",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "40",
+          "actual": "49",
+          "met": true
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-003",
+        "silver.complaints:ACC-003:outage_callback:6m"
+      ],
+      "match_rank": 1
+    },
+    {
+      "account_id": "ACC-003",
+      "play_id": "P5",
+      "play_name": "Competitive Renewal Defense: Value-Realized Review",
+      "trigger_logic": "ALL",
+      "is_match": true,
+      "signals_met": 2,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "competitor_mentioned_or_price_benchmark",
+          "source": "transcripts/renewals",
+          "op": "=",
+          "threshold": "true",
+          "actual": "true",
+          "met": true
+        },
+        {
+          "signal": "days_to_renewal",
+          "source": "renewals",
+          "op": "<",
+          "threshold": "120",
+          "actual": "115",
+          "met": true
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-003",
+        "TR-0011",
+        "TR-0012",
+        "TR-0013",
+        "TR-0014",
+        "TR-0015",
+        "TR-0016",
+        "TR-0017",
+        "silver.renewals:ACC-003"
+      ],
+      "match_rank": 2
+    },
+    {
+      "account_id": "ACC-004",
+      "play_id": "P1",
+      "play_name": "First-Contact Resolution for Billing Disputes",
+      "trigger_logic": "ALL",
+      "is_match": false,
+      "signals_met": 0,
+      "signals_total": 1,
+      "signal_evaluations": [
+        {
+          "signal": "billing_dispute_repeat_rate",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "0.25",
+          "actual": "0.2273",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-004"
+      ],
+      "match_rank": 2
+    },
+    {
+      "account_id": "ACC-004",
+      "play_id": "P2",
+      "play_name": "Context-Preserving Transfers (IVR → Retention Desk)",
+      "trigger_logic": "ANY",
+      "is_match": true,
+      "signals_met": 1,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "transcript_mentions_transfer_or_reauth",
+          "source": "transcripts",
+          "op": "=",
+          "threshold": "true",
+          "actual": "false",
+          "met": false
+        },
+        {
+          "signal": "transfer_rate",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "0.2",
+          "actual": "0.3227",
+          "met": true
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-004"
+      ],
+      "match_rank": 1
+    },
+    {
+      "account_id": "ACC-004",
+      "play_id": "P3",
+      "play_name": "Agent Assist for Save Desk",
+      "trigger_logic": "ANY",
+      "is_match": false,
+      "signals_met": 0,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "agent_assist_adoption_pct",
+          "source": "accounts",
+          "op": "<",
+          "threshold": "50",
+          "actual": "55.0",
+          "met": false
+        },
+        {
+          "signal": "save_rate_trend",
+          "source": "transcripts",
+          "op": "=",
+          "threshold": "falling",
+          "actual": "unknown",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-004"
+      ],
+      "match_rank": 3
+    },
+    {
+      "account_id": "ACC-004",
+      "play_id": "P4",
+      "play_name": "Proactive Outage Notifications (Cost to Serve)",
+      "trigger_logic": "ANY",
+      "is_match": false,
+      "signals_met": 0,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "outage_spike_month",
+          "source": "complaints",
+          "op": "exists",
+          "threshold": "true",
+          "actual": "false",
+          "met": false
+        },
+        {
+          "signal": "outage_callback_volume_6m",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "40",
+          "actual": "19",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-004"
+      ],
+      "match_rank": 4
+    },
+    {
+      "account_id": "ACC-004",
+      "play_id": "P5",
+      "play_name": "Competitive Renewal Defense: Value-Realized Review",
+      "trigger_logic": "ALL",
+      "is_match": false,
+      "signals_met": 0,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "competitor_mentioned_or_price_benchmark",
+          "source": "transcripts/renewals",
+          "op": "=",
+          "threshold": "true",
+          "actual": "false",
+          "met": false
+        },
+        {
+          "signal": "days_to_renewal",
+          "source": "renewals",
+          "op": "<",
+          "threshold": "120",
+          "actual": "146",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-004"
+      ],
+      "match_rank": 5
+    },
+    {
+      "account_id": "ACC-005",
+      "play_id": "P1",
+      "play_name": "First-Contact Resolution for Billing Disputes",
+      "trigger_logic": "ALL",
+      "is_match": true,
+      "signals_met": 1,
+      "signals_total": 1,
+      "signal_evaluations": [
+        {
+          "signal": "billing_dispute_repeat_rate",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "0.25",
+          "actual": "0.2917",
+          "met": true
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-005"
+      ],
+      "match_rank": 1
+    },
+    {
+      "account_id": "ACC-005",
+      "play_id": "P2",
+      "play_name": "Context-Preserving Transfers (IVR → Retention Desk)",
+      "trigger_logic": "ANY",
+      "is_match": true,
+      "signals_met": 1,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "transcript_mentions_transfer_or_reauth",
+          "source": "transcripts",
+          "op": "=",
+          "threshold": "true",
+          "actual": "false",
+          "met": false
+        },
+        {
+          "signal": "transfer_rate",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "0.2",
+          "actual": "0.2913",
+          "met": true
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-005"
+      ],
+      "match_rank": 2
+    },
+    {
+      "account_id": "ACC-005",
+      "play_id": "P3",
+      "play_name": "Agent Assist for Save Desk",
+      "trigger_logic": "ANY",
+      "is_match": true,
+      "signals_met": 1,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "agent_assist_adoption_pct",
+          "source": "accounts",
+          "op": "<",
+          "threshold": "50",
+          "actual": "48.0",
+          "met": true
+        },
+        {
+          "signal": "save_rate_trend",
+          "source": "transcripts",
+          "op": "=",
+          "threshold": "falling",
+          "actual": "unknown",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-005"
+      ],
+      "match_rank": 3
+    },
+    {
+      "account_id": "ACC-005",
+      "play_id": "P4",
+      "play_name": "Proactive Outage Notifications (Cost to Serve)",
+      "trigger_logic": "ANY",
+      "is_match": false,
+      "signals_met": 0,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "outage_spike_month",
+          "source": "complaints",
+          "op": "exists",
+          "threshold": "true",
+          "actual": "false",
+          "met": false
+        },
+        {
+          "signal": "outage_callback_volume_6m",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "40",
+          "actual": "18",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-005"
+      ],
+      "match_rank": 4
+    },
+    {
+      "account_id": "ACC-005",
+      "play_id": "P5",
+      "play_name": "Competitive Renewal Defense: Value-Realized Review",
+      "trigger_logic": "ALL",
+      "is_match": false,
+      "signals_met": 0,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "competitor_mentioned_or_price_benchmark",
+          "source": "transcripts/renewals",
+          "op": "=",
+          "threshold": "true",
+          "actual": "false",
+          "met": false
+        },
+        {
+          "signal": "days_to_renewal",
+          "source": "renewals",
+          "op": "<",
+          "threshold": "120",
+          "actual": "207",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-005"
+      ],
+      "match_rank": 5
+    },
+    {
+      "account_id": "ACC-006",
+      "play_id": "P1",
+      "play_name": "First-Contact Resolution for Billing Disputes",
+      "trigger_logic": "ALL",
+      "is_match": true,
+      "signals_met": 1,
+      "signals_total": 1,
+      "signal_evaluations": [
+        {
+          "signal": "billing_dispute_repeat_rate",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "0.25",
+          "actual": "0.3043",
+          "met": true
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-006"
+      ],
+      "match_rank": 2
+    },
+    {
+      "account_id": "ACC-006",
+      "play_id": "P2",
+      "play_name": "Context-Preserving Transfers (IVR → Retention Desk)",
+      "trigger_logic": "ANY",
+      "is_match": true,
+      "signals_met": 2,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "transcript_mentions_transfer_or_reauth",
+          "source": "transcripts",
+          "op": "=",
+          "threshold": "true",
+          "actual": "true",
+          "met": true
+        },
+        {
+          "signal": "transfer_rate",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "0.2",
+          "actual": "0.2875",
+          "met": true
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-006",
+        "TR-0030",
+        "TR-0031",
+        "TR-0032",
+        "TR-0033",
+        "TR-0034",
+        "TR-0035"
+      ],
+      "match_rank": 1
+    },
+    {
+      "account_id": "ACC-006",
+      "play_id": "P3",
+      "play_name": "Agent Assist for Save Desk",
+      "trigger_logic": "ANY",
+      "is_match": false,
+      "signals_met": 0,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "agent_assist_adoption_pct",
+          "source": "accounts",
+          "op": "<",
+          "threshold": "50",
+          "actual": "52.0",
+          "met": false
+        },
+        {
+          "signal": "save_rate_trend",
+          "source": "transcripts",
+          "op": "=",
+          "threshold": "falling",
+          "actual": "unknown",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-006"
+      ],
+      "match_rank": 3
+    },
+    {
+      "account_id": "ACC-006",
+      "play_id": "P4",
+      "play_name": "Proactive Outage Notifications (Cost to Serve)",
+      "trigger_logic": "ANY",
+      "is_match": false,
+      "signals_met": 0,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "outage_spike_month",
+          "source": "complaints",
+          "op": "exists",
+          "threshold": "true",
+          "actual": "false",
+          "met": false
+        },
+        {
+          "signal": "outage_callback_volume_6m",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "40",
+          "actual": "14",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-006"
+      ],
+      "match_rank": 4
+    },
+    {
+      "account_id": "ACC-006",
+      "play_id": "P5",
+      "play_name": "Competitive Renewal Defense: Value-Realized Review",
+      "trigger_logic": "ALL",
+      "is_match": false,
+      "signals_met": 0,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "competitor_mentioned_or_price_benchmark",
+          "source": "transcripts/renewals",
+          "op": "=",
+          "threshold": "true",
+          "actual": "false",
+          "met": false
+        },
+        {
+          "signal": "days_to_renewal",
+          "source": "renewals",
+          "op": "<",
+          "threshold": "120",
+          "actual": "238",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-006"
+      ],
+      "match_rank": 5
+    },
+    {
+      "account_id": "ACC-007",
+      "play_id": "P1",
+      "play_name": "First-Contact Resolution for Billing Disputes",
+      "trigger_logic": "ALL",
+      "is_match": true,
+      "signals_met": 1,
+      "signals_total": 1,
+      "signal_evaluations": [
+        {
+          "signal": "billing_dispute_repeat_rate",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "0.25",
+          "actual": "0.2642",
+          "met": true
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-007"
+      ],
+      "match_rank": 3
+    },
+    {
+      "account_id": "ACC-007",
+      "play_id": "P2",
+      "play_name": "Context-Preserving Transfers (IVR → Retention Desk)",
+      "trigger_logic": "ANY",
+      "is_match": true,
+      "signals_met": 2,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "transcript_mentions_transfer_or_reauth",
+          "source": "transcripts",
+          "op": "=",
+          "threshold": "true",
+          "actual": "true",
+          "met": true
+        },
+        {
+          "signal": "transfer_rate",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "0.2",
+          "actual": "0.3222",
+          "met": true
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-007",
+        "TR-0036",
+        "TR-0037",
+        "TR-0038",
+        "TR-0039",
+        "TR-0040",
+        "TR-0041"
+      ],
+      "match_rank": 1
+    },
+    {
+      "account_id": "ACC-007",
+      "play_id": "P3",
+      "play_name": "Agent Assist for Save Desk",
+      "trigger_logic": "ANY",
+      "is_match": false,
+      "signals_met": 0,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "agent_assist_adoption_pct",
+          "source": "accounts",
+          "op": "<",
+          "threshold": "50",
+          "actual": "60.0",
+          "met": false
+        },
+        {
+          "signal": "save_rate_trend",
+          "source": "transcripts",
+          "op": "=",
+          "threshold": "falling",
+          "actual": "unknown",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-007"
+      ],
+      "match_rank": 4
+    },
+    {
+      "account_id": "ACC-007",
+      "play_id": "P4",
+      "play_name": "Proactive Outage Notifications (Cost to Serve)",
+      "trigger_logic": "ANY",
+      "is_match": false,
+      "signals_met": 0,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "outage_spike_month",
+          "source": "complaints",
+          "op": "exists",
+          "threshold": "true",
+          "actual": "false",
+          "met": false
+        },
+        {
+          "signal": "outage_callback_volume_6m",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "40",
+          "actual": "11",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-007"
+      ],
+      "match_rank": 5
+    },
+    {
+      "account_id": "ACC-007",
+      "play_id": "P5",
+      "play_name": "Competitive Renewal Defense: Value-Realized Review",
+      "trigger_logic": "ALL",
+      "is_match": true,
+      "signals_met": 2,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "competitor_mentioned_or_price_benchmark",
+          "source": "transcripts/renewals",
+          "op": "=",
+          "threshold": "true",
+          "actual": "true",
+          "met": true
+        },
+        {
+          "signal": "days_to_renewal",
+          "source": "renewals",
+          "op": "<",
+          "threshold": "120",
+          "actual": "85",
+          "met": true
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-007",
+        "TR-0036",
+        "TR-0037",
+        "TR-0038",
+        "TR-0039",
+        "TR-0040",
+        "TR-0041",
+        "silver.renewals:ACC-007"
+      ],
+      "match_rank": 2
+    },
+    {
+      "account_id": "ACC-008",
+      "play_id": "P1",
+      "play_name": "First-Contact Resolution for Billing Disputes",
+      "trigger_logic": "ALL",
+      "is_match": false,
+      "signals_met": 0,
+      "signals_total": 1,
+      "signal_evaluations": [
+        {
+          "signal": "billing_dispute_repeat_rate",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "0.25",
+          "actual": "0.1064",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-008"
+      ],
+      "match_rank": 1
+    },
+    {
+      "account_id": "ACC-008",
+      "play_id": "P2",
+      "play_name": "Context-Preserving Transfers (IVR → Retention Desk)",
+      "trigger_logic": "ANY",
+      "is_match": false,
+      "signals_met": 0,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "transcript_mentions_transfer_or_reauth",
+          "source": "transcripts",
+          "op": "=",
+          "threshold": "true",
+          "actual": "false",
+          "met": false
+        },
+        {
+          "signal": "transfer_rate",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "0.2",
+          "actual": "0.1933",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-008"
+      ],
+      "match_rank": 2
+    },
+    {
+      "account_id": "ACC-008",
+      "play_id": "P3",
+      "play_name": "Agent Assist for Save Desk",
+      "trigger_logic": "ANY",
+      "is_match": false,
+      "signals_met": 0,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "agent_assist_adoption_pct",
+          "source": "accounts",
+          "op": "<",
+          "threshold": "50",
+          "actual": "70.0",
+          "met": false
+        },
+        {
+          "signal": "save_rate_trend",
+          "source": "transcripts",
+          "op": "=",
+          "threshold": "falling",
+          "actual": "unknown",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-008"
+      ],
+      "match_rank": 3
+    },
+    {
+      "account_id": "ACC-008",
+      "play_id": "P4",
+      "play_name": "Proactive Outage Notifications (Cost to Serve)",
+      "trigger_logic": "ANY",
+      "is_match": false,
+      "signals_met": 0,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "outage_spike_month",
+          "source": "complaints",
+          "op": "exists",
+          "threshold": "true",
+          "actual": "false",
+          "met": false
+        },
+        {
+          "signal": "outage_callback_volume_6m",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "40",
+          "actual": "12",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-008"
+      ],
+      "match_rank": 4
+    },
+    {
+      "account_id": "ACC-008",
+      "play_id": "P5",
+      "play_name": "Competitive Renewal Defense: Value-Realized Review",
+      "trigger_logic": "ALL",
+      "is_match": false,
+      "signals_met": 0,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "competitor_mentioned_or_price_benchmark",
+          "source": "transcripts/renewals",
+          "op": "=",
+          "threshold": "true",
+          "actual": "false",
+          "met": false
+        },
+        {
+          "signal": "days_to_renewal",
+          "source": "renewals",
+          "op": "<",
+          "threshold": "120",
+          "actual": "268",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-008"
+      ],
+      "match_rank": 5
+    },
+    {
+      "account_id": "ACC-009",
+      "play_id": "P1",
+      "play_name": "First-Contact Resolution for Billing Disputes",
+      "trigger_logic": "ALL",
+      "is_match": false,
+      "signals_met": 0,
+      "signals_total": 1,
+      "signal_evaluations": [
+        {
+          "signal": "billing_dispute_repeat_rate",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "0.25",
+          "actual": "0.1333",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-009"
+      ],
+      "match_rank": 2
+    },
+    {
+      "account_id": "ACC-009",
+      "play_id": "P2",
+      "play_name": "Context-Preserving Transfers (IVR → Retention Desk)",
+      "trigger_logic": "ANY",
+      "is_match": false,
+      "signals_met": 0,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "transcript_mentions_transfer_or_reauth",
+          "source": "transcripts",
+          "op": "=",
+          "threshold": "true",
+          "actual": "false",
+          "met": false
+        },
+        {
+          "signal": "transfer_rate",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "0.2",
+          "actual": "0.1733",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-009"
+      ],
+      "match_rank": 3
+    },
+    {
+      "account_id": "ACC-009",
+      "play_id": "P3",
+      "play_name": "Agent Assist for Save Desk",
+      "trigger_logic": "ANY",
+      "is_match": false,
+      "signals_met": 0,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "agent_assist_adoption_pct",
+          "source": "accounts",
+          "op": "<",
+          "threshold": "50",
+          "actual": "65.0",
+          "met": false
+        },
+        {
+          "signal": "save_rate_trend",
+          "source": "transcripts",
+          "op": "=",
+          "threshold": "falling",
+          "actual": "unknown",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-009"
+      ],
+      "match_rank": 4
+    },
+    {
+      "account_id": "ACC-009",
+      "play_id": "P4",
+      "play_name": "Proactive Outage Notifications (Cost to Serve)",
+      "trigger_logic": "ANY",
+      "is_match": false,
+      "signals_met": 0,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "outage_spike_month",
+          "source": "complaints",
+          "op": "exists",
+          "threshold": "true",
+          "actual": "false",
+          "met": false
+        },
+        {
+          "signal": "outage_callback_volume_6m",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "40",
+          "actual": "11",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-009"
+      ],
+      "match_rank": 5
+    },
+    {
+      "account_id": "ACC-009",
+      "play_id": "P5",
+      "play_name": "Competitive Renewal Defense: Value-Realized Review",
+      "trigger_logic": "ALL",
+      "is_match": false,
+      "signals_met": 1,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "competitor_mentioned_or_price_benchmark",
+          "source": "transcripts/renewals",
+          "op": "=",
+          "threshold": "true",
+          "actual": "false",
+          "met": false
+        },
+        {
+          "signal": "days_to_renewal",
+          "source": "renewals",
+          "op": "<",
+          "threshold": "120",
+          "actual": "115",
+          "met": true
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-009",
+        "silver.renewals:ACC-009"
+      ],
+      "match_rank": 1
+    },
+    {
+      "account_id": "ACC-010",
+      "play_id": "P1",
+      "play_name": "First-Contact Resolution for Billing Disputes",
+      "trigger_logic": "ALL",
+      "is_match": false,
+      "signals_met": 0,
+      "signals_total": 1,
+      "signal_evaluations": [
+        {
+          "signal": "billing_dispute_repeat_rate",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "0.25",
+          "actual": "0.05",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-010"
+      ],
+      "match_rank": 1
+    },
+    {
+      "account_id": "ACC-010",
+      "play_id": "P2",
+      "play_name": "Context-Preserving Transfers (IVR → Retention Desk)",
+      "trigger_logic": "ANY",
+      "is_match": false,
+      "signals_met": 0,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "transcript_mentions_transfer_or_reauth",
+          "source": "transcripts",
+          "op": "=",
+          "threshold": "true",
+          "actual": "false",
+          "met": false
+        },
+        {
+          "signal": "transfer_rate",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "0.2",
+          "actual": "0.1571",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-010"
+      ],
+      "match_rank": 2
+    },
+    {
+      "account_id": "ACC-010",
+      "play_id": "P3",
+      "play_name": "Agent Assist for Save Desk",
+      "trigger_logic": "ANY",
+      "is_match": false,
+      "signals_met": 0,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "agent_assist_adoption_pct",
+          "source": "accounts",
+          "op": "<",
+          "threshold": "50",
+          "actual": "72.0",
+          "met": false
+        },
+        {
+          "signal": "save_rate_trend",
+          "source": "transcripts",
+          "op": "=",
+          "threshold": "falling",
+          "actual": "unknown",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-010"
+      ],
+      "match_rank": 3
+    },
+    {
+      "account_id": "ACC-010",
+      "play_id": "P4",
+      "play_name": "Proactive Outage Notifications (Cost to Serve)",
+      "trigger_logic": "ANY",
+      "is_match": false,
+      "signals_met": 0,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "outage_spike_month",
+          "source": "complaints",
+          "op": "exists",
+          "threshold": "true",
+          "actual": "false",
+          "met": false
+        },
+        {
+          "signal": "outage_callback_volume_6m",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "40",
+          "actual": "11",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-010"
+      ],
+      "match_rank": 4
+    },
+    {
+      "account_id": "ACC-010",
+      "play_id": "P5",
+      "play_name": "Competitive Renewal Defense: Value-Realized Review",
+      "trigger_logic": "ALL",
+      "is_match": false,
+      "signals_met": 0,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "competitor_mentioned_or_price_benchmark",
+          "source": "transcripts/renewals",
+          "op": "=",
+          "threshold": "true",
+          "actual": "false",
+          "met": false
+        },
+        {
+          "signal": "days_to_renewal",
+          "source": "renewals",
+          "op": "<",
+          "threshold": "120",
+          "actual": "176",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-010"
+      ],
+      "match_rank": 5
+    },
+    {
+      "account_id": "ACC-011",
+      "play_id": "P1",
+      "play_name": "First-Contact Resolution for Billing Disputes",
+      "trigger_logic": "ALL",
+      "is_match": false,
+      "signals_met": 0,
+      "signals_total": 1,
+      "signal_evaluations": [
+        {
+          "signal": "billing_dispute_repeat_rate",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "0.25",
+          "actual": "0.1364",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-011"
+      ],
+      "match_rank": 1
+    },
+    {
+      "account_id": "ACC-011",
+      "play_id": "P2",
+      "play_name": "Context-Preserving Transfers (IVR → Retention Desk)",
+      "trigger_logic": "ANY",
+      "is_match": false,
+      "signals_met": 0,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "transcript_mentions_transfer_or_reauth",
+          "source": "transcripts",
+          "op": "=",
+          "threshold": "true",
+          "actual": "false",
+          "met": false
+        },
+        {
+          "signal": "transfer_rate",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "0.2",
+          "actual": "0.16",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-011"
+      ],
+      "match_rank": 2
+    },
+    {
+      "account_id": "ACC-011",
+      "play_id": "P3",
+      "play_name": "Agent Assist for Save Desk",
+      "trigger_logic": "ANY",
+      "is_match": false,
+      "signals_met": 0,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "agent_assist_adoption_pct",
+          "source": "accounts",
+          "op": "<",
+          "threshold": "50",
+          "actual": "68.0",
+          "met": false
+        },
+        {
+          "signal": "save_rate_trend",
+          "source": "transcripts",
+          "op": "=",
+          "threshold": "falling",
+          "actual": "unknown",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-011"
+      ],
+      "match_rank": 3
+    },
+    {
+      "account_id": "ACC-011",
+      "play_id": "P4",
+      "play_name": "Proactive Outage Notifications (Cost to Serve)",
+      "trigger_logic": "ANY",
+      "is_match": false,
+      "signals_met": 0,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "outage_spike_month",
+          "source": "complaints",
+          "op": "exists",
+          "threshold": "true",
+          "actual": "false",
+          "met": false
+        },
+        {
+          "signal": "outage_callback_volume_6m",
+          "source": "complaints",
+          "op": ">",
+          "threshold": "40",
+          "actual": "15",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-011"
+      ],
+      "match_rank": 4
+    },
+    {
+      "account_id": "ACC-011",
+      "play_id": "P5",
+      "play_name": "Competitive Renewal Defense: Value-Realized Review",
+      "trigger_logic": "ALL",
+      "is_match": false,
+      "signals_met": 0,
+      "signals_total": 2,
+      "signal_evaluations": [
+        {
+          "signal": "competitor_mentioned_or_price_benchmark",
+          "source": "transcripts/renewals",
+          "op": "=",
+          "threshold": "true",
+          "actual": "false",
+          "met": false
+        },
+        {
+          "signal": "days_to_renewal",
+          "source": "renewals",
+          "op": "<",
+          "threshold": "120",
+          "actual": "238",
+          "met": false
+        }
+      ],
+      "source_record_ids": [
+        "gold.account_360:ACC-011"
+      ],
+      "match_rank": 5
+    }
+  ]
+}

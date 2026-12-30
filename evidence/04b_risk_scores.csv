@@ -1,0 +1,13 @@
+account_id,account_name,renewal_risk_score,risk_band,designed_risk_profile,band_matches_designed,days_to_renewal_pts,competitor_pts,price_pressure_pts,repeat_contact_pts,agent_assist_pts,economic_buyer_pts,economic_buyer_engagement,difference_note,matched_plays
+ACC-001,Telco Norte MX,80.0,high,high,True,20,15,15,10,10,10,partial,,P1;P2;P3;P4;P5
+ACC-002,Red Movil Andina,87.0,high,high,True,12,15,15,10,15,20,absent,,P1;P2;P3
+ACC-003,Fibra Austral CL,67.0,high,high,True,12,15,15,15,10,0,engaged,,P1;P2;P3;P4;P5
+ACC-004,ConectaMX Digital,22.0,low,medium,False,12,0,0,5,5,0,engaged,"designed profile = test-data intent, not ground truth; differences explained by fixed rules. Driver: no competitor or price pressure (0 of 30) and an engaged economic buyer (0) keep it below 35 (days_to_renewal 12 + competitor 0 + price_pressure 0 + repeat_contact 5 + agent_assist 5 + economic_buyer 0 = 22)",P2
+ACC-005,Onda Telecom BR,20.0,low,medium,False,5,0,0,5,10,0,engaged,"designed profile = test-data intent, not ground truth; differences explained by fixed rules. Driver: no competitor or price pressure (0 of 30) and an engaged economic buyer (0) keep it below 35 (days_to_renewal 5 + competitor 0 + price_pressure 0 + repeat_contact 5 + agent_assist 10 + economic_buyer 0 = 20)",P1;P2;P3
+ACC-006,Caribe Link PR,40.0,medium,medium,True,5,0,0,10,5,20,absent,,P1;P2
+ACC-007,Sierra Wireless PE,65.0,high,medium,False,20,15,15,10,5,0,engaged,"designed profile = test-data intent, not ground truth; differences explained by fixed rules. Driver: competitor in play (15) + price pressure (15) + renewal within 90 days (20) lift it above 60 (days_to_renewal 20 + competitor 15 + price_pressure 15 + repeat_contact 10 + agent_assist 5 + economic_buyer 0 = 65)",P1;P2;P5
+ACC-008,Costa Datos CR,30.0,low,low,True,5,0,0,5,0,20,absent,,
+ACC-009,Metro Fibra AR,42.0,medium,low,False,12,0,0,5,5,20,absent,"designed profile = test-data intent, not ground truth; differences explained by fixed rules. Driver: economic buyer absent (20) lifts it into medium (days_to_renewal 12 + competitor 0 + price_pressure 0 + repeat_contact 5 + agent_assist 5 + economic_buyer 20 = 42)",
+ACC-010,Istmo Comunicaciones,12.0,low,low,True,12,0,0,0,0,0,engaged,,
+ACC-011,Altiplano Telecom BO,35.0,medium,low,False,5,0,0,5,5,20,absent,"designed profile = test-data intent, not ground truth; differences explained by fixed rules. Driver: economic buyer absent (20) lifts it into medium (days_to_renewal 5 + competitor 0 + price_pressure 0 + repeat_contact 5 + agent_assist 5 + economic_buyer 20 = 35)",
+ACC-012,Selva Net EC,,insufficient_data,insufficient_data,True,12,0,0,5,0,20,absent,,

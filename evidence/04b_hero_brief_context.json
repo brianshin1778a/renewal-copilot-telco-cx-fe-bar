@@ -1,0 +1,430 @@
+{
+  "generated_at": "2026-12-30T00:39:09+00:00",
+  "table": "gold.account_brief_context",
+  "note": "Hero row ACC-001 as the 04c agent will read it. Customer names are fictional.",
+  "row": {
+    "account_id": "ACC-001",
+    "account_name": "Telco Norte MX",
+    "country": "Mexico",
+    "region": "North",
+    "industry_segment": "convergent",
+    "as_of_date": "2027-01-05",
+    "contract_start_date": "2024-04-01",
+    "renewal_end_date": "2027-03-31",
+    "days_to_renewal": 85,
+    "arr_usd": "215000.00",
+    "seats": 120,
+    "proposed_uplift_pct": "5.00",
+    "proposed_renewal_arr_usd": "225750.00",
+    "competitor_name": "Nimbus Contact",
+    "competitor_quote_arr_usd": "176300.00",
+    "competitor_price_delta_pct": "-18.00",
+    "price_gap_vs_proposed_usd": "49450.00",
+    "agent_assist_adoption_pct": 35.0,
+    "ivr_containment_pct": 72.0,
+    "ivr_containment_trend": "flat",
+    "complaints_total": 400,
+    "complaints_last_90d": 85,
+    "repeat_contact_rate": 0.265,
+    "repeat_rate_billing_dispute": 0.3333,
+    "transferred_rate": 0.405,
+    "transfer_loop_rate": 0.13,
+    "resolution_rate": 0.69,
+    "complaint_trend_6m": [
+      {
+        "month": "2026-07-01",
+        "complaints": 24
+      },
+      {
+        "month": "2026-08-01",
+        "complaints": 30
+      },
+      {
+        "month": "2026-09-01",
+        "complaints": 99
+      },
+      {
+        "month": "2026-10-01",
+        "complaints": 27
+      },
+      {
+        "month": "2026-11-01",
+        "complaints": 40
+      },
+      {
+        "month": "2026-12-01",
+        "complaints": 23
+      }
+    ],
+    "complaints_6m_peak_month": "2026-09-01",
+    "complaints_6m_peak_count": 99,
+    "complaint_trend_6m_pct_change": "-4.2",
+    "outage_callback_volume_6m": 103,
+    "outage_spike_month": "2026-09",
+    "transcript_count": 2,
+    "last_call_date": "2026-11-18",
+    "data_sufficiency": "sufficient",
+    "abstain": false,
+    "abstain_reason": null,
+    "renewal_risk_score": 80.0,
+    "risk_band": "high",
+    "risk_components": {
+      "days_to_renewal_pts": 20,
+      "competitor_pts": 15,
+      "price_pressure_pts": 15,
+      "repeat_contact_pts": 10,
+      "agent_assist_pts": 10,
+      "economic_buyer_pts": 10
+    },
+    "competitor_in_play": true,
+    "price_pressure": true,
+    "economic_buyer_engagement": "partial",
+    "eb_transcript_attendance": [
+      "TR-0002: Miguel Estrada (Procurement Manager)"
+    ],
+    "eb_invite_detail": [
+      "INV-0001: Ricardo Navarro (VP Customer Care Operations, optional)",
+      "INV-0002: Miguel Estrada (Procurement Manager, required)",
+      "INV-0002: Ricardo Navarro (VP Customer Care Operations, required)",
+      "INV-0003: Miguel Estrada (Procurement Manager, required)",
+      "INV-0003: Ricardo Navarro (VP Customer Care Operations, required)"
+    ],
+    "eb_required_next_meeting": false,
+    "eb_optional_next_meeting": true,
+    "first_eb_required_invite_id": "INV-0002",
+    "competitors_mentioned": [
+      "Nimbus Contact"
+    ],
+    "transcript_mentions_transfer_or_reauth": true,
+    "save_rate_trend": "declining",
+    "transcript_insights": [
+      {
+        "call_date": "2026-10-14",
+        "transcript_id": "TR-0001",
+        "call_type": "QBR",
+        "summary": "The October QBR revealed that Aurora CX Cloud's telecom customer is experiencing declining save rates driven by repeat billing-dispute contacts (~33%), cold IVR transfers forcing re-authentication, transfer loops, and low agent-assist adoption (~40 of 120 seats). A September network outage further strained the retention desk due to lack of proactive customer notifications. Alejandra Ruiz warned that her leadership will evaluate alternatives if resolution metrics do not improve before renewal.",
+        "pain_points": [
+          "Repeat billing-dispute contacts at roughly a third within 30 days",
+          "Cold transfers from IVR force customers to re-authenticate and repeat their story",
+          "Transfer loops across multiple queues with worst satisfaction scores",
+          "Low agent assist adoption — only about a third of seats use it regularly",
+          "September network outage caused massive contact spike due to lack of proactive notifications",
+          "Long hold times during peak hours"
+        ],
+        "competitor_mentions": [],
+        "price_pressure": true,
+        "stakeholders": [
+          {
+            "name_role": "Alejandra Ruiz - retention desk leadership / save desk owner",
+            "sentiment": "negative"
+          },
+          {
+            "name_role": "Roberto Fuentes - retention desk floor supervisor / agent manager",
+            "sentiment": "negative"
+          },
+          {
+            "name_role": "Elena Duarte - retention desk analyst / reporting",
+            "sentiment": "negative"
+          },
+          {
+            "name_role": "Ricardo - care operations budget owner",
+            "sentiment": "neutral"
+          }
+        ],
+        "transcript_mentions_transfer_or_reauth": true,
+        "transfer_or_reauth_quote": "They type their account number and their PIN in the IVR, they wait in the queue, and the first thing my agent says is, can you please confirm your account number",
+        "save_rate_trend": "declining",
+        "save_rate_quote": "Our save rate has been sliding since the summer"
+      },
+      {
+        "call_date": "2026-11-18",
+        "transcript_id": "TR-0002",
+        "call_type": "Renewal discovery call",
+        "summary": "Aurora CX Cloud held an early renewal alignment call with its telecom customer. Procurement (Miguel Estrada) disclosed that Nimbus Contact has provided an indicative quote 15-20% below current costs, and finance is requiring market benchmarking before the end-of-February recommendation deadline. Operations lead Alejandra Ruiz stressed that unresolved issues with repeat billing disputes and transfers remain the key operational concerns, and that demonstrable improvement in save rate and resolution metrics is needed to defend the platform internally.",
+        "pain_points": [
+          "Repeat contacts on billing disputes",
+          "Excessive transfers in retention calls",
+          "Low adoption of agent assist (only about a third of seats)",
+          "No improvement on resolution since October QBR",
+          "Outage callbacks and high handle time",
+          "Save rate not improving"
+        ],
+        "competitor_mentions": [
+          "Nimbus Contact"
+        ],
+        "price_pressure": true,
+        "stakeholders": [
+          {
+            "name_role": "Miguel Estrada - Procurement",
+            "sentiment": "negative"
+          },
+          {
+            "name_role": "Alejandra Ruiz - Operations (care/retention)",
+            "sentiment": "mixed"
+          },
+          {
+            "name_role": "Ricardo - Care operations budget owner",
+            "sentiment": "neutral"
+          },
+          {
+            "name_role": "Elena - Retention metrics tracking",
+            "sentiment": "neutral"
+          },
+          {
+            "name_role": "Roberto - (mentioned re agent assist adoption)",
+            "sentiment": "neutral"
+          }
+        ],
+        "transcript_mentions_transfer_or_reauth": true,
+        "transfer_or_reauth_quote": "the share of retention calls that arrive by transfer",
+        "save_rate_trend": "unknown",
+        "save_rate_quote": null
+      }
+    ],
+    "n_upcoming_meetings": 3,
+    "next_invite_id": "INV-0001",
+    "upcoming_meetings": [
+      {
+        "meeting_seq": 1,
+        "invite_id": "INV-0001",
+        "title": "Telco Norte MX x Aurora CX Cloud – Retention metrics review",
+        "meeting_date": "2027-01-12",
+        "days_to_meeting": 7,
+        "organizer_role": "Director of Customer Retention",
+        "customer_attendees": [
+          {
+            "name": "Alejandra Ruiz",
+            "role": "Director of Customer Retention",
+            "optional": false
+          },
+          {
+            "name": "Roberto Fuentes",
+            "role": "Retention Team Lead",
+            "optional": false
+          },
+          {
+            "name": "Elena Duarte",
+            "role": "Retention Analyst",
+            "optional": false
+          },
+          {
+            "name": "Ricardo Navarro",
+            "role": "VP Customer Care Operations",
+            "optional": true
+          }
+        ]
+      },
+      {
+        "meeting_seq": 2,
+        "invite_id": "INV-0002",
+        "title": "Telco Norte MX x Aurora CX Cloud – Renewal planning session",
+        "meeting_date": "2027-01-26",
+        "days_to_meeting": 21,
+        "organizer_role": "Director of Customer Retention",
+        "customer_attendees": [
+          {
+            "name": "Alejandra Ruiz",
+            "role": "Director of Customer Retention",
+            "optional": false
+          },
+          {
+            "name": "Ricardo Navarro",
+            "role": "VP Customer Care Operations",
+            "optional": false
+          },
+          {
+            "name": "Miguel Estrada",
+            "role": "Procurement Manager",
+            "optional": false
+          }
+        ]
+      },
+      {
+        "meeting_seq": 3,
+        "invite_id": "INV-0003",
+        "title": "Telco Norte MX x Aurora CX Cloud – Executive sponsor sync",
+        "meeting_date": "2027-02-16",
+        "days_to_meeting": 42,
+        "organizer_role": "Director of Customer Retention",
+        "customer_attendees": [
+          {
+            "name": "Alejandra Ruiz",
+            "role": "Director of Customer Retention",
+            "optional": false
+          },
+          {
+            "name": "Ricardo Navarro",
+            "role": "VP Customer Care Operations",
+            "optional": false
+          },
+          {
+            "name": "Miguel Estrada",
+            "role": "Procurement Manager",
+            "optional": false
+          }
+        ]
+      }
+    ],
+    "matched_plays": [
+      {
+        "match_rank": 1,
+        "play_id": "P2",
+        "play_name": "Context-Preserving Transfers (IVR → Retention Desk)",
+        "persona": "Retention Team Lead / Director of Customer Retention",
+        "signals_met": 2,
+        "signals_total": 2,
+        "signal_evaluations": [
+          {
+            "signal": "transcript_mentions_transfer_or_reauth",
+            "source": "transcripts",
+            "op": "=",
+            "threshold": "true",
+            "actual": "true",
+            "met": true
+          },
+          {
+            "signal": "transfer_rate",
+            "source": "complaints",
+            "op": ">",
+            "threshold": "0.2",
+            "actual": "0.405",
+            "met": true
+          }
+        ],
+        "recommended_next_action": "Demo warm transfer with full context to retention leads. Quantify handle time saved per transfer.",
+        "source_record_ids": [
+          "gold.account_360:ACC-001",
+          "TR-0001",
+          "TR-0002"
+        ]
+      },
+      {
+        "match_rank": 2,
+        "play_id": "P3",
+        "play_name": "Agent Assist for Save Desk",
+        "persona": "Director of Customer Retention",
+        "signals_met": 2,
+        "signals_total": 2,
+        "signal_evaluations": [
+          {
+            "signal": "agent_assist_adoption_pct",
+            "source": "accounts",
+            "op": "<",
+            "threshold": "50",
+            "actual": "35.0",
+            "met": true
+          },
+          {
+            "signal": "save_rate_trend",
+            "source": "transcripts",
+            "op": "=",
+            "threshold": "falling",
+            "actual": "falling",
+            "met": true
+          }
+        ],
+        "recommended_next_action": "Propose a 30-day agent-assist adoption sprint with the retention director and a defined save-rate KPI.",
+        "source_record_ids": [
+          "gold.account_360:ACC-001",
+          "TR-0001",
+          "TR-0002"
+        ]
+      },
+      {
+        "match_rank": 3,
+        "play_id": "P4",
+        "play_name": "Proactive Outage Notifications (Cost to Serve)",
+        "persona": "VP Customer Care Operations",
+        "signals_met": 2,
+        "signals_total": 2,
+        "signal_evaluations": [
+          {
+            "signal": "outage_spike_month",
+            "source": "complaints",
+            "op": "exists",
+            "threshold": "true",
+            "actual": "true",
+            "met": true
+          },
+          {
+            "signal": "outage_callback_volume_6m",
+            "source": "complaints",
+            "op": ">",
+            "threshold": "40",
+            "actual": "103",
+            "met": true
+          }
+        ],
+        "recommended_next_action": "Build a cost-to-serve model: inbound calls deflected × cost per contact. Present it to the VP Care Ops.",
+        "source_record_ids": [
+          "gold.account_360:ACC-001",
+          "silver.complaints:ACC-001:outage_callback:6m"
+        ]
+      },
+      {
+        "match_rank": 4,
+        "play_id": "P5",
+        "play_name": "Competitive Renewal Defense: Value-Realized Review",
+        "persona": "Economic buyer (VP Care Ops) + Procurement",
+        "signals_met": 2,
+        "signals_total": 2,
+        "signal_evaluations": [
+          {
+            "signal": "competitor_mentioned_or_price_benchmark",
+            "source": "transcripts/renewals",
+            "op": "=",
+            "threshold": "true",
+            "actual": "true",
+            "met": true
+          },
+          {
+            "signal": "days_to_renewal",
+            "source": "renewals",
+            "op": "<",
+            "threshold": "120",
+            "actual": "85",
+            "met": true
+          }
+        ],
+        "recommended_next_action": "Executive value review within 2 weeks: realized KPIs, roadmap, and a multi-year price-protection option. Engage procurement and the economic buyer, not only the retention team.",
+        "source_record_ids": [
+          "gold.account_360:ACC-001",
+          "TR-0001",
+          "TR-0002",
+          "silver.renewals:ACC-001"
+        ]
+      },
+      {
+        "match_rank": 5,
+        "play_id": "P1",
+        "play_name": "First-Contact Resolution for Billing Disputes",
+        "persona": "Director of Customer Retention / Care Ops owner",
+        "signals_met": 1,
+        "signals_total": 1,
+        "signal_evaluations": [
+          {
+            "signal": "billing_dispute_repeat_rate",
+            "source": "complaints",
+            "op": ">",
+            "threshold": "0.25",
+            "actual": "0.3333",
+            "met": true
+          }
+        ],
+        "recommended_next_action": "Run a resolution workshop with the Care Ops owner. Baseline FCR and repeat contacts, and agree on a 90-day target.",
+        "source_record_ids": [
+          "gold.account_360:ACC-001"
+        ]
+      }
+    ],
+    "source_record_ids": [
+      "gold.account_360:ACC-001",
+      "TR-0001",
+      "TR-0002",
+      "INV-0001",
+      "INV-0002",
+      "INV-0003",
+      "silver.complaints:ACC-001:outage_callback:6m"
+    ]
+  }
+}

@@ -1,0 +1,95 @@
+run started: 2026-12-30T00:37:06+00:00
+catalog: serverless_stable_vlngbx_catalog | as_of_date: 2027-01-05
+repo root resolved: True | evidence dir: evidence/
+seller resolved: True | seller_hash: ecbdfd76
+== scoring rules ==
+  days_to_renewal            max 20: <=90 days: 20, <=180: 12, <=365: 5, else 0
+  competitor_in_play         max 15: 15 if the renewal record has a competitor in play or any transcript mentions a competitor
+  price_pressure             max 15: 15 if any transcript has price_pressure = true (04a extraction)
+  repeat_contact_rate        max 15: >=0.30: 15, >=0.20: 10, >=0.10: 5, else 0
+  agent_assist_adoption      max 15: <30%: 15, <50%: 10, <70%: 5, else 0
+  economic_buyer_engagement  max 20: economic buyer = customer role matching '^(VP |Vice President|Head of |Chief )|Procurement'. engaged (0): attended a transcript call AND is a required attendee of the next upcoming meeting; partial (10): attended a transcript call OR is a required attendee of any upcoming meeting (optional-only invites do not count); absent (20): neither
+  bands: {"high": ">= 60", "medium": "35-59", "low": "< 35", "insufficient_data": "data_sufficiency = insufficient -> abstain, score NULL"}
+== play signal definitions ==
+  save_rate_trend: extracted 'declining' is evaluated as the play vocabulary 'falling' ('improving' -> 'rising')
+  outage_spike_month: a month in the 6 full months before as_of_date where outage_callback complaints >= max(10, 2 x the 6-month monthly mean)
+  outage_callback_volume_6m: count of outage_callback complaints in the 6 full months before as_of_date
+  competitor_mentioned_or_price_benchmark: any transcript competitor mention OR price_pressure OR a competitor quote on the renewal record
+  transfer_rate: gold.account_360.transferred_rate
+[access] start-of-run cleanup: removed 0 leftover ENABLEMENT_LEADER row(s) for seller_hash ecbdfd76 (expected 0)
+[access] baseline visible accounts in gold.account_360: 4
+[access] added temporary ENABLEMENT_LEADER row for seller_hash ecbdfd76; leader rows now 1
+[access] with leader row: gold.account_360 visible accounts=12
+[build] gold.account_play_matches: 55 rows (leader view), row filter + 13 column comments + tags
+[build] gold.account_brief_context: 12 rows (leader view), row filter + 59 column comments + tags
+[access] finally: removed 1 ENABLEMENT_LEADER row(s); leader rows now 0; visible accounts back to 4
+[access] note: production would run this batch as a job under a service principal in the enablement_leaders group, not a temporary user row.
+
+== renewal risk (component points) ==
+account  band              score  days comp price rpt  aa  eb  eb_state  designed
+ACC-001  high                 80    20   15    15  10  10  10  partial   high
+ACC-002  high                 87    12   15    15  10  15  20  absent    high
+ACC-003  high                 67    12   15    15  15  10   0  engaged   high
+ACC-004  low                  22    12    0     0   5   5   0  engaged   medium
+ACC-005  low                  20     5    0     0   5  10   0  engaged   medium
+ACC-006  medium               40     5    0     0  10   5  20  absent    medium
+ACC-007  high                 65    20   15    15  10   5   0  engaged   medium
+ACC-008  low                  30     5    0     0   5   0  20  absent    low
+ACC-009  medium               42    12    0     0   5   5  20  absent    low
+ACC-010  low                  12    12    0     0   0   0   0  engaged   low
+ACC-011  medium               35     5    0     0   5   5  20  absent    low
+ACC-012  insufficient_data          12    0     0   5   0  20  absent    insufficient_data
+
+== band differences vs designed profile (designed profile = test-data intent, not ground truth; differences explained by fixed rules) ==
+  ACC-004: designed medium -> scored low. no competitor or price pressure (0 of 30) and an engaged economic buyer (0) keep it below 35 (days_to_renewal 12 + competitor 0 + price_pressure 0 + repeat_contact 5 + agent_assist 5 + economic_buyer 0 = 22)
+  ACC-005: designed medium -> scored low. no competitor or price pressure (0 of 30) and an engaged economic buyer (0) keep it below 35 (days_to_renewal 5 + competitor 0 + price_pressure 0 + repeat_contact 5 + agent_assist 10 + economic_buyer 0 = 20)
+  ACC-007: designed medium -> scored high. competitor in play (15) + price pressure (15) + renewal within 90 days (20) lift it above 60 (days_to_renewal 20 + competitor 15 + price_pressure 15 + repeat_contact 10 + agent_assist 5 + economic_buyer 0 = 65)
+  ACC-009: designed low -> scored medium. economic buyer absent (20) lifts it into medium (days_to_renewal 12 + competitor 0 + price_pressure 0 + repeat_contact 5 + agent_assist 5 + economic_buyer 20 = 42)
+  ACC-011: designed low -> scored medium. economic buyer absent (20) lifts it into medium (days_to_renewal 5 + competitor 0 + price_pressure 0 + repeat_contact 5 + agent_assist 5 + economic_buyer 20 = 35)
+
+== matched plays ==
+  ACC-001: ['P1', 'P2', 'P3', 'P4', 'P5']
+  ACC-002: ['P1', 'P2', 'P3']
+  ACC-003: ['P1', 'P2', 'P3', 'P4', 'P5']
+  ACC-004: ['P2']
+  ACC-005: ['P1', 'P2', 'P3']
+  ACC-006: ['P1', 'P2']
+  ACC-007: ['P1', 'P2', 'P5']
+  ACC-008: []
+  ACC-009: []
+  ACC-010: []
+  ACC-011: []
+  ACC-012: []
+  hero signal evaluations: {"P2": [["transcript_mentions_transfer_or_reauth", "true", true], ["transfer_rate", "0.405", true]], "P3": [["agent_assist_adoption_pct", "35.0", true], ["save_rate_trend", "falling", true]], "P4": [["outage_spike_month", "true", true], ["outage_callback_volume_6m", "103", true]], "P5": [["competitor_mentioned_or_price_benchmark", "true", true], ["days_to_renewal", "85", true]], "P1": [["billing_dispute_repeat_rate", "0.3333", true]]}
+
+== acceptance ==
+check                                                                            result  detail
+access: no leftover leader row at start                                          PASS    removed=0
+access: leader row exposes all 12 accounts                                       PASS    visible=12
+access: leader row removed in finally                                            PASS    leader_rows=0
+access: seller back to 4 visible accounts                                        PASS    visible=4
+hero: ACC-001 in high band                                                       PASS    score=80, components={"days_to_renewal_pts": 20, "competitor_pts": 15, "price_pressure_pts": 15, "repeat_contact_pts": 10, "agent_assist_pts": 10, "economic_buyer_pts": 10}
+score: independent Python recompute matches SQL                                  PASS    mismatches=[]
+score: components sum to score, range 0-100                                      PASS    n=11
+bands: 3 high / 4 medium / 4 low / 1 insufficient_data                           INFO    {"high": 4, "low": 4, "medium": 3, "insufficient_data": 1}; designed profile = test-data intent, not ground truth; differences explained by fixed rules
+bands: per-account agreement with designed_risk_profile                          INFO    5 differences=[('ACC-004', 'low', 'medium'), ('ACC-005', 'low', 'medium'), ('ACC-007', 'high', 'medium'), ('ACC-009', 'medium', 'low'), ('ACC-011', 'medium', 'low')]; designed profile = test-data intent, not ground truth; differences explained by fixed rules
+bands: every difference has a documented driver (no unexplained differences)     PASS    differences=['ACC-004', 'ACC-005', 'ACC-007', 'ACC-009', 'ACC-011'], documented=['ACC-004', 'ACC-005', 'ACC-007', 'ACC-009', 'ACC-011']
+rerun: identical to previous build (all columns except built_at)                 PASS    account_play_matches: prior=a7496c88149b new=a7496c88149b rows=55; account_brief_context: prior=719f03fe7225 new=719f03fe7225 rows=12
+hero EB: VP optional on INV-0001, Procurement first on INV-0002, procurement in TR-0002 PASS    engagement=partial, invites=['INV-0001: Ricardo Navarro (VP Customer Care Operations, optional)', 'INV-0002: Miguel Estrada (Procurement Manager, required)', 'INV-0002: Ricardo Navarro (VP Customer Care Operations, required)', 'INV-0003: Miguel Estrada (Procurement Manager, required)', 'INV-0003: Ricardo Navarro (VP Customer Care Operations, required)'], transcripts=['TR-0002: Miguel Estrada (Proc
+hero: brief has all upcoming meetings INV-0001..INV-0003                         PASS    ['INV-0001', 'INV-0002', 'INV-0003']
+plays: 55 evaluations (11 accounts x 5 plays)                                    PASS    rows=55
+plays: independent recompute matches every is_match                              PASS    mismatches=[]
+plays: 4 sufficient-data accounts match no play                                  INFO    no_match=['ACC-008', 'ACC-009', 'ACC-010', 'ACC-011']; the agent gives a generic renewal health check with play_id = null (04c)
+abstain: ACC-012 abstains (score NULL, band insufficient_data, no plays)         PASS    abstain=True, reason=Insufficient data: no call transcripts for this account; the agent must abstain and must not invent metrics.
+brief: one row per account, citable source ids present                           PASS    rows=12
+governance: seller view of account_brief_context limited to own accounts         PASS    rows=4, accounts=['ACC-001', 'ACC-003', 'ACC-005', 'ACC-008']
+governance: seller view of account_play_matches limited to own accounts          PASS    rows=20, accounts=['ACC-001', 'ACC-003', 'ACC-005', 'ACC-008']
+governance: every column of account_play_matches commented                       PASS    13/13
+governance: every column of account_brief_context commented                      PASS    59/59
+
+19/19 checks PASS | 3 INFO (documented deviations, not failures)
+[note] designed profile = test-data intent, not ground truth; differences explained by fixed rules (weights kept, not tuned).
+[note] 4 sufficient-data accounts match no play (ACC-008, ACC-009, ACC-010, ACC-011): 04c gives a brief plus a generic renewal health check, play_id = null, and states no play was triggered.
+[note] save_rate_trend is 'unknown' in 59/60 transcripts (04a), so play P3 effectively triggers on agent_assist_adoption_pct < 50 alone.
+[note] Extraction (04a) ran once and is stored; temperature 0 on system.ai.claude-opus-4-6 was not fully deterministic (TR-0001 probe vs batch), so 04b reads the stored batch and never re-calls the model.
+run finished: 2026-12-30T00:39:09+00:00

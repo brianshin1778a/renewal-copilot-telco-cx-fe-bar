@@ -1,0 +1,45 @@
+# rerun_reason: idempotency re-run: skip stored transcripts, expect 0 new extractions and no ai_query calls
+run started: 2026-12-30T00:34:10+00:00
+catalog: serverless_stable_vlngbx_catalog | endpoint: system.ai.claude-opus-4-6
+repo root resolved: True | evidence dir: evidence/
+seller resolved: True | seller_hash: ecbdfd76
+table ready: gold.transcript_insights | row filter: gold.fn_account_row_filter(account_id) | tags: rc_project, rc_layer, rc_governance
+[access] start-of-run cleanup: removed 0 leftover ENABLEMENT_LEADER row(s) for seller_hash ecbdfd76 (expected 0)
+[access] baseline visible accounts in gold.account_360: 4
+[access] added temporary ENABLEMENT_LEADER row for seller_hash ecbdfd76; leader rows now 1
+[access] with leader row: silver.transcripts visible rows=60 accounts=11
+[extract] 0 new extractions (transcripts already in gold.transcript_insights are skipped; ai_query is not called for them)
+[extract] ai_query calls made this run: 0
+[extract] status ok: 60
+[access] finally: removed 1 ENABLEMENT_LEADER row(s); leader rows now 0; visible accounts back to 4
+[access] note: production would run this batch as a job under a service principal in the enablement_leaders group, not a temporary user row.
+
+== distribution (ok rows) ==
+price_pressure true: 18 | transfer_or_reauth true: 13 | save_rate_trend: {'unknown': 59, 'declining': 1}
+competitors mentioned: {'Nimbus Contact': 4, 'Vertex Voice': 3, 'Helio CX': 3}
+
+== acceptance ==
+check                                                              result  detail
+access: no leftover leader row at start                            PASS    removed=0
+access: leader row exposes all transcripts                         PASS    rows=60, accounts=11
+access: leader row removed in finally                              PASS    leader_rows=0
+access: seller back to 4 visible accounts                          PASS    visible=4
+extract: 60 rows / 11 accounts                                     PASS    rows=60, accounts=11
+extract: per-row failures (endpoint_error/parse_error)             PASS    none
+extract: no nulls in required fields (ok rows)                     PASS    {"pain_points": 0, "competitor_mentions": 0, "price_pressure": 0, "stakeholders": 0, "summary": 0, "transcript_mentions_transfer_or_reauth": 0, "save_rate_trend": 0}
+extract: model_endpoint recorded on every row                      PASS    distinct=['system.ai.claude-opus-4-6']
+extract: save_rate_trend in allowed set                            PASS    bad=[]
+extract: stakeholder sentiment in allowed set                      PASS    n_stakeholders=123
+extract: spec additions have a quote when asserted                 PASS    missing=[]
+extract: evidence quotes are verbatim in the transcript            PASS    quotes=16, not_verbatim=[]
+hero: Nimbus Contact mentioned in a transcript                     PASS    competitors=['Nimbus Contact']
+hero: price_pressure in at least one transcript                    PASS    by transcript={'TR-0001': True, 'TR-0002': True}
+hero: transfer/re-auth and save-rate trend extracted               PASS    transfer={'TR-0001': True, 'TR-0002': True}, trend={'TR-0001': 'declining', 'TR-0002': 'unknown'}
+abstain: ACC-012 has no transcript insights                        PASS    rows=0
+governance: seller sees only own accounts in transcript_insights   PASS    rows=20, accounts=['ACC-001', 'ACC-003', 'ACC-005', 'ACC-008']
+governance: every column commented                                 PASS    18/18
+
+18/18 checks PASS
+[note] temperature 0 on system.ai.claude-opus-4-6 was not fully deterministic: a probe call on TR-0001 returned price_pressure=false, the stored batch row has true. Extraction therefore runs once and is stored; re-runs skip stored transcripts.
+[note] save_rate_trend is 'unknown' in 59/60 transcripts, so play P3 effectively triggers on agent_assist_adoption_pct < 50 alone.
+run finished: 2026-12-30T00:34:44+00:00

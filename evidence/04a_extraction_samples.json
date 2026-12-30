@@ -1,0 +1,207 @@
+{
+  "generated_at": "2026-12-30T00:19:38+00:00",
+  "notebook": "04a_extract",
+  "table": "gold.transcript_insights",
+  "model_endpoint": "system.ai.claude-opus-4-6",
+  "model_parameters": {
+    "temperature": 0.0,
+    "max_tokens": 2000
+  },
+  "spec_fields": [
+    "pain_points",
+    "competitor_mentions",
+    "price_pressure",
+    "stakeholders[{name_role, sentiment}]",
+    "summary"
+  ],
+  "spec_additions": [
+    "transcript_mentions_transfer_or_reauth (+ transfer_or_reauth_quote)",
+    "save_rate_trend (+ save_rate_quote)"
+  ],
+  "note": "Samples: hero ACC-001 (both transcripts) and the latest transcript of ACC-002 (high), ACC-006 (medium), ACC-010 (low) by designed profile. Customer names are fictional.",
+  "samples": [
+    {
+      "transcript_id": "TR-0001",
+      "account_id": "ACC-001",
+      "call_date": "2026-10-14",
+      "call_type": "QBR",
+      "pain_points": [
+        "Repeat billing-dispute contacts at roughly a third within 30 days",
+        "Cold transfers from IVR force customers to re-authenticate and repeat their story",
+        "Transfer loops across multiple queues with worst satisfaction scores",
+        "Low agent assist adoption — only about a third of seats use it regularly",
+        "September network outage caused massive contact spike due to lack of proactive notifications",
+        "Long hold times during peak hours"
+      ],
+      "competitor_mentions": [],
+      "price_pressure": true,
+      "stakeholders": [
+        {
+          "name_role": "Alejandra Ruiz - retention desk leadership / save desk owner",
+          "sentiment": "negative"
+        },
+        {
+          "name_role": "Roberto Fuentes - retention desk floor supervisor / agent manager",
+          "sentiment": "negative"
+        },
+        {
+          "name_role": "Elena Duarte - retention desk analyst / reporting",
+          "sentiment": "negative"
+        },
+        {
+          "name_role": "Ricardo - care operations budget owner",
+          "sentiment": "neutral"
+        }
+      ],
+      "summary": "The October QBR revealed that Aurora CX Cloud's telecom customer is experiencing declining save rates driven by repeat billing-dispute contacts (~33%), cold IVR transfers forcing re-authentication, transfer loops, and low agent-assist adoption (~40 of 120 seats). A September network outage further strained the retention desk due to lack of proactive customer notifications. Alejandra Ruiz warned that her leadership will evaluate alternatives if resolution metrics do not improve before renewal.",
+      "transcript_mentions_transfer_or_reauth": true,
+      "transfer_or_reauth_quote": "They type their account number and their PIN in the IVR, they wait in the queue, and the first thing my agent says is, can you please confirm your account number",
+      "save_rate_trend": "declining",
+      "save_rate_quote": "Our save rate has been sliding since the summer",
+      "extraction_status": "ok",
+      "model_endpoint": "system.ai.claude-opus-4-6"
+    },
+    {
+      "transcript_id": "TR-0002",
+      "account_id": "ACC-001",
+      "call_date": "2026-11-18",
+      "call_type": "Renewal discovery call",
+      "pain_points": [
+        "Repeat contacts on billing disputes",
+        "Excessive transfers in retention calls",
+        "Low adoption of agent assist (only about a third of seats)",
+        "No improvement on resolution since October QBR",
+        "Outage callbacks and high handle time",
+        "Save rate not improving"
+      ],
+      "competitor_mentions": [
+        "Nimbus Contact"
+      ],
+      "price_pressure": true,
+      "stakeholders": [
+        {
+          "name_role": "Miguel Estrada - Procurement",
+          "sentiment": "negative"
+        },
+        {
+          "name_role": "Alejandra Ruiz - Operations (care/retention)",
+          "sentiment": "mixed"
+        },
+        {
+          "name_role": "Ricardo - Care operations budget owner",
+          "sentiment": "neutral"
+        },
+        {
+          "name_role": "Elena - Retention metrics tracking",
+          "sentiment": "neutral"
+        },
+        {
+          "name_role": "Roberto - (mentioned re agent assist adoption)",
+          "sentiment": "neutral"
+        }
+      ],
+      "summary": "Aurora CX Cloud held an early renewal alignment call with its telecom customer. Procurement (Miguel Estrada) disclosed that Nimbus Contact has provided an indicative quote 15-20% below current costs, and finance is requiring market benchmarking before the end-of-February recommendation deadline. Operations lead Alejandra Ruiz stressed that unresolved issues with repeat billing disputes and transfers remain the key operational concerns, and that demonstrable improvement in save rate and resolution metrics is needed to defend the platform internally.",
+      "transcript_mentions_transfer_or_reauth": true,
+      "transfer_or_reauth_quote": "the share of retention calls that arrive by transfer",
+      "save_rate_trend": "unknown",
+      "save_rate_quote": null,
+      "extraction_status": "ok",
+      "model_endpoint": "system.ai.claude-opus-4-6"
+    },
+    {
+      "transcript_id": "TR-0010",
+      "account_id": "ACC-002",
+      "call_date": "2026-12-17",
+      "call_type": "Renewal discovery call",
+      "pain_points": [
+        "Finance pressure on all vendor costs",
+        "IVR containment has not improved this year",
+        "Few customers resolve anything in self-service",
+        "Price increase at renewal needs strong justification"
+      ],
+      "competitor_mentions": [
+        "Vertex Voice"
+      ],
+      "price_pressure": true,
+      "stakeholders": [
+        {
+          "name_role": "Valentina Ruiz - contact center lead or operations stakeholder",
+          "sentiment": "mixed"
+        },
+        {
+          "name_role": "Patricia Vega - contact center or product specialist",
+          "sentiment": "neutral"
+        }
+      ],
+      "summary": "Valentina Ruiz flagged that finance is pressuring all vendor costs and that any renewal price increase will require strong justification. IVR containment has stagnated, with few customers resolving issues via self-service. Procurement has requested a competitive quote from Vertex Voice, and Aurora's team committed to delivering a value-realized review and proposal with measurable metrics.",
+      "transcript_mentions_transfer_or_reauth": false,
+      "transfer_or_reauth_quote": null,
+      "save_rate_trend": "unknown",
+      "save_rate_quote": null,
+      "extraction_status": "ok",
+      "model_endpoint": "system.ai.claude-opus-4-6"
+    },
+    {
+      "transcript_id": "TR-0033",
+      "account_id": "ACC-006",
+      "call_date": "2026-11-30",
+      "call_type": "QBR",
+      "pain_points": [
+        "Callback queue explodes during network outages with repeat calls",
+        "No systematic proactive outage notifications to customers",
+        "Cold transfers between general care, billing and retention with no context passed",
+        "Customers must repeat their story to multiple agents after transfers",
+        "Long hold times during evening peak causing abandonment",
+        "Abandoned callers call back the next day adding repeat volume"
+      ],
+      "competitor_mentions": [],
+      "price_pressure": false,
+      "stakeholders": [
+        {
+          "name_role": "Carolina Molina - contact center lead/manager",
+          "sentiment": "negative"
+        },
+        {
+          "name_role": "Miguel Bravo - contact center team member",
+          "sentiment": "negative"
+        },
+        {
+          "name_role": "Oscar Salazar - contact center team member",
+          "sentiment": "neutral"
+        }
+      ],
+      "summary": "Aurora CX Cloud conducted a pre-renewal review with its telecom customer ahead of the 2027 renewal. The customer highlighted outage-driven call surges without proactive notifications, cold transfers forcing customers to repeat themselves across general care, billing, and retention queues, and long evening-peak hold times causing abandonment. Aurora committed to returning with a proposal and measurement metrics.",
+      "transcript_mentions_transfer_or_reauth": true,
+      "transfer_or_reauth_quote": "Calls bounce between general care, billing and retention, and customers end up repeating their story to two or three agents.",
+      "save_rate_trend": "unknown",
+      "save_rate_quote": null,
+      "extraction_status": "ok",
+      "model_endpoint": "system.ai.claude-opus-4-6"
+    },
+    {
+      "transcript_id": "TR-0052",
+      "account_id": "ACC-010",
+      "call_date": "2026-12-21",
+      "call_type": "Technical deep dive",
+      "pain_points": [
+        "Lack of built-in analytics for understanding contact reasons",
+        "Manual data export to spreadsheets for analysis"
+      ],
+      "competitor_mentions": [],
+      "price_pressure": false,
+      "stakeholders": [
+        {
+          "name_role": "Paula Torres - contact center operations lead",
+          "sentiment": "positive"
+        }
+      ],
+      "summary": "Aurora CX Cloud conducted a renewal review with their telecom customer. The customer reported improvements in first-contact resolution and agent ramp time via agent assist, but highlighted a need for better analytics to categorize contact reasons without manual spreadsheet exports. Aurora proposed the interaction analytics module and will follow up with a proposal and metrics.",
+      "transcript_mentions_transfer_or_reauth": false,
+      "transfer_or_reauth_quote": null,
+      "save_rate_trend": "unknown",
+      "save_rate_quote": null,
+      "extraction_status": "ok",
+      "model_endpoint": "system.ai.claude-opus-4-6"
+    }
+  ]
+}
